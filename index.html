@@ -50,433 +50,425 @@
     }
 
     // ============================================================================
-    // 1. COMPLETE SSC CGL 2024 SYLLABUS TAXONOMY & EXAM SHORTCUTS (13 CHAPTERS)
+    // 1. COMPLETE 104 GRANULAR SSC CGL 2024 MODELS & EXAM SHORTCUTS (13 CHAPTERS)
     // ============================================================================
     const SYLLABUS_MODELS = {
       "Number System & Simplification": {
         "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)": "Split composite divisors into co-prime factors: 72 = 8 × 9; 36 = 4 × 9; 88 = 8 × 11; 40 = 8 × 5. Check last 3 digits for 8, digit sum for 9, and alternating digit sum difference (0 or 11k) for 11.",
-        "Polynomial & Power Remainders": "Use negative remainders: (-1)^even = +1, (-1)^odd = -1. For polynomial f(x) divided by (x - a), remainder = f(a). For (77^77 + 77) ÷ 78, (-1)^77 + (-1) = -2 → 78 - 2 = 76.",
-        "VBODMAS & Fraction Comparison": "Follow Vinculum → Bracket → Of → Division → Multiplication → Addition → Subtraction strictly ('of' binds tighter than '÷'). For fractions, cross-multiply pairs to spot the largest.",
-        "HCF-LCM & Division Algorithm": "Dividend = (Divisor × Quotient) + Remainder. For paving a rectangular courtyard with minimum identical square tiles, tile side = HCF(Length, Breadth)."
+        "Polynomial & Power Remainders": "Use negative remainders: (-1)^even = +1, (-1)^odd = -1. For polynomial f(x) divided by (x - a), remainder = f(a). Example: (77^77 + 77) ÷ 78 → (-1)^77 + (-1) = -2 → 78 - 2 = 76.",
+        "VBODMAS & Nested Brackets": "Follow Vinculum → Bracket → Of → Division → Multiplication → Addition → Subtraction strictly ('of' binds tighter than '÷'). Simplify innermost brackets first.",
+        "Fraction Comparison & Surds": "Cross-multiply pairs of fractions (a/b vs c/d → ad vs bc) to spot the largest/smallest quickly. Rationalize surds using (a + b)(a - b) = a² - b².",
+        "Factors (Total, Odd, Even, Sum) & Trailing Zeros": "For N = p^a × q^b × r^c: Total factors = (a+1)(b+1)(c+1). Odd factors = ignore power of 2. Trailing zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋.",
+        "AP, GP & Special Series Sum": "For AP: n = [(Last - First)/d] + 1, Sum = (n/2)(First + Last). For telescoping series 1/[a(a+d)]: Sum = (1/d) × [1/First - 1/Last].",
+        "HCF-LCM & Square Tiles": "For paving a rectangular floor with minimum identical square tiles, tile side = HCF(Length, Breadth), and minimum tiles = (L × B) / HCF².",
+        "Division Algorithm (Divisor-Quotient-Remainder)": "Dividend = (Divisor × Quotient) + Remainder. When a number leaving remainder R1 is divided by a factor d of the first divisor, new remainder = R1 mod d.",
+        "Unit Digit & Prime Numbers": "Cyclicity of unit digits repeats every 4 powers (a^n → check n mod 4; if 0, use power 4). Remember 2 is the only even prime number."
       },
       "Percentage & Election": {
-        "Multi-Step Election (Invalid + Non-Voters)": "Total Enrolled × (% Cast) × (% Valid) × (Winner% - Loser%) = Victory Margin. Convert decimals like 59.375% = 19/32 to avoid heavy division.",
-        "Income, Expenditure & Savings Shift": "Apply Alligation between % change in Expenditure and % change in Savings around % change in Income; the ratio of weights equals Expenditure : Savings.",
-        "Price × Consumption = Expenditure": "If Price rises by +a%, Consumption must drop by [a / (100 + a)] × 100% for constant expenditure, or use multiplying factors (P1×C1 = P2×C2).",
-        "Successive % Increase / Decrease": "Net % = a + b + (ab/100). For 3 steps or non-integers, convert to fractions (e.g., 12.5% = 1/8, 66⅔% = 2/3)."
+        "Multi-Step Election (Not Voted + Invalid + % Valid)": "Total Enrolled × (% Cast) × (% Valid) × (Winner% - Loser%) = Victory Margin. Convert decimals like 59.375% = 19/32 for instant cancellation.",
+        "3-Candidate & Vote-Share Elections": "Set baseline candidate votes = 100x, express other candidates relative to 100x, equate vote margin to actual difference, then scale up by (% Cast × % Valid).",
+        "Income, Expenditure & Savings Shift": "Apply Alligation between % change in Expenditure and % change in Savings around % change in Income; ratio of weights = Expenditure : Savings.",
+        "Price × Consumption = Expenditure": "If Price rises by +a%, Consumption must drop by [a / (100 + a)] × 100% for constant expenditure, or use ratio P1×C1 : P2×C2.",
+        "Successive % Increase / Decrease": "Net % = a + b + (ab/100). For 3 steps or mixed fractions, multiply fractional factors (e.g., +20% → 6/5, -15% → 17/20).",
+        "Exam Marks, Pass/Fail & Population": "Difference in % marks = Sum of fail shortfall and pass surplus (when one fails by m1 and another passes by m2). Total Marks = (m1 + m2) / (% diff).",
+        "Demographics, Gender & Literacy Splits": "Build a clean 100-unit tree: split into Male/Female first, then apply Literate/Illiterate % to each branch before taking ratios.",
+        "Direct % Comparison & Fraction Conversion": "'A is what % more/less than B' → Always put B (the 'than' / 'of' reference value) in the denominator: [(A - B)/B] × 100."
       },
       "Profit, Loss & Discount": {
-        "Dishonest Dealer (Faulty Weight)": "Net Multiplier = (True Weight / False Weight) × (Claimed SP / Claimed CP). E.g., selling at CP with 870g instead of 1000g gives gain = (130 / 870) × 100 = 14.94%.",
-        "Gain/Loss as Fraction of SP": "If Gain = 1/6 of SP, set SP = 6, Profit = 1 → CP = 6 - 1 = 5 → Actual Profit% = (1/5) × 100 = 20%.",
-        "CP : MP Ratio & Markup-Discount": "Direct Ratio Formula: CP / MP = (100 - Discount%) / (100 + Profit%).",
-        "Successive Discounts & Free Articles": "'Buy X Get Y Free' → Discount% = [Y / (X + Y)] × 100. Combine with additional cash discount via multiplying factors."
+        "Dishonest Dealer (Faulty Weight)": "Net Profit Factor = (True Weight / False Weight) × (Claimed SP / Claimed CP). E.g., selling at CP using 870g for 1000g → gain = (130 / 870) × 100 = 14.94%.",
+        "Gain/Loss as Fraction of SP": "If Gain = 1/6 of SP, set SP = 6, Profit = 1 → CP = 6 - 1 = 5 → Actual Profit% on CP = (1/5) × 100 = 20%.",
+        "CP : MP Ratio & Markup-Discount": "Direct Ratio Formula: CP / MP = (100 - Discount%) / (100 + Profit%). Works even when fractional discounts/profits are given.",
+        "Successive Discounts & Single Equivalent": "Single equivalent discount for d1% and d2% = d1 + d2 - (d1×d2)/100. For 3 discounts, multiply (1 - d1)(1 - d2)(1 - d3).",
+        "Buy X Get Y Free & Discount Schemes": "'Buy X Get Y Free' → Effective Discount% = [Y / (X + Y)] × 100. Compare schemes by converting all to net SP% of MP.",
+        "Basic CP-SP & Reverse Profit/Loss": "SP1 / (100 ± P1) = SP2 / (100 ± P2). Use direct proportion to skip finding CP in two-step selling price questions.",
+        "Same SP, Equal/Different % Gain & Loss": "When SP is identical and Profit% = Loss% = x%, there is ALWAYS a net loss of (x² / 100)%. When percentages differ, equalize SP units in ratio.",
+        "Shifting CP & SP (Cross-Product)": "Set original CP = 100x, compute new CP and new SP from given % shifts, and equate the difference to the rupee shift.",
+        "Part-wise Selling & Weighted Profit": "Overall Profit/Loss% = (Fraction1 × P1%) + (Fraction2 × P2%) + ... (use negative sign for loss parts).",
+        "Two-Hand / Chain Selling": "Treat chain sales like successive percentage changes: Final SP = Initial CP × (1 + P1/100) × (1 + P2/100)."
       },
       "Simple & Compound Interest": {
-        "2-Year Partial Principal Repayment (2024 Special)": "Year 1 SI = P1 × R%. Remaining Principal P2 = P1 - Repaid Amount. Final Dues at Year 2 End = P2 + (P2 × R%) + Year 1 SI.",
-        "Basic SI, Rate-Time & Multiples": "SI = (P × R × T) / 100. If sum becomes n times in T years, (n - 1) × 100 = R × T.",
-        "SI & Cash Down Payment Installments": "For cash down payment schemes: Interest is charged ONLY on the financed balance (Cash Price - Down Payment) for the exact repayment duration.",
-        "Equal SI / Two-Part Investment": "Use Alligation between R1% and R2% around overall effective annual rate R_avg% to split the total principal."
+        "2-Year Partial Principal Repayment (2024 Special)": "Year 1 SI = P1 × R%. Remaining Principal P2 = P1 - Repaid Amount. Final Payment at Year 2 End = P2 + (P2 × R%) + Year 1 SI.",
+        "Basic SI, Rate-Time & Equivalence": "SI = (P × R × T) / 100. When R = T numerically and SI = (a/b)P, then R = T = √[(a/b) × 100].",
+        "Sum Becomes N Times (SI vs CI)": "At SI: (n - 1) / T is constant. At CI: If sum becomes k times in T years, it becomes k^m times in m × T years.",
+        "SI Installments & Cash Down Payment Rate": "Annual SI installment = (100 × Debt) / [100t + R × t(t - 1)/2]. For cash down payment, charge interest ONLY on (Cash Price - Down Payment).",
+        "Two-Part Investment & Equal SI": "Use Alligation between R1% and R2% around overall effective rate R_avg% to split Principal. If SI is equal, P1 : P2 = 1/(R1T1) : 1/(R2T2).",
+        "2-Year & 3-Year CI-SI Difference": "For 2 years: Diff = P(R/100)². For 3 years: Diff = P(R/100)² × (300 + R)/100.",
+        "Compounding Frequency (Half-Yearly, Quarterly, Fractional)": "Half-yearly: Rate = R/2, Time = 2T. Quarterly: Rate = R/4, Time = 4T. For 2 yrs 4 mos at R%, apply R% twice and (R/3)% once.",
+        "CI Consecutive Year Ratio & CI Installments": "Rate = [(A_{n+1} - A_n) / A_n] × 100. For 2 equal CI installments at R% = a/b: Principal ratio = b/(a+b) + b²/(a+b)²."
       },
       "Ratio, Ages & Partnership": {
-        "Linked-Ratio Ages (2024 Signature)": "Start assuming the variable from the person who has a direct multiplier (e.g., Beena = 2×Charu → let Charu = y) to eliminate fractions completely.",
-        "Past-Future Ratio & Constant Difference": "Equalize the difference between ratio terms across past and future periods before equating 1 unit to the year gap.",
-        "Coins & Denominations (Value vs Count)": "Multiply coin count ratio by face value (₹10, ₹5, ₹2, ₹1) to convert into rupee value ratio, then equate sum to total amount.",
-        "Combining Ratios, Proportionals & Variation": "Mean proportional = √(ab); Third = b²/a; Fourth = bc/a. Diamond breaking loss: Value ∝ Weight²."
+        "Linked-Ratio Ages (2024 Signature)": "Start assuming the variable from the person who has a direct integer multiplier (e.g., Ravi = 4×Soham → let Soham = y) to avoid fractions completely.",
+        "Past-Future Ratio & Constant Difference": "Multiply ratios so the gap between two persons' age units is identical in both time periods, then equate 1 unit to the year shift.",
+        "Coins & Denominations (Value vs Count)": "Multiply coin count ratio by face value (₹10, ₹5, ₹2, ₹1) to form the rupee value ratio, then equate total units to total rupees.",
+        "Combining & Balancing Ratios (A:B:C:D)": "Align common terms (B, C) using LCM or neighbor-filling method. If kA = mB = nC, then A : B : C = 1/k : 1/m : 1/n.",
+        "Mean, Third & Fourth Proportional": "Mean proportional of a, b = √(ab); Third proportional = b²/a; Fourth proportional of a, b, c = bc/a.",
+        "Income-Expenditure Cross Multiplication": "Arrange Income ratio on top, Expenditure ratio in middle, Savings at bottom: 1 unit = |Cross-diff of bottom| / |Cross-diff of top|.",
+        "Partnership (Capital × Time & Charity Split)": "Profit Ratio = (C1 × T1) : (C2 × T2). Deduct charity/salary % from total profit first, then distribute remaining profit in capital-time ratio.",
+        "Direct & Inverse Variation (Diamond Breaking)": "Direct: x/y = k; Inverse: xy = k. Diamond breaking value ∝ Weight² → Loss = (Total Weight)² - Sum of (Piece Weights)²."
       },
       "Average & Mixture": {
-        "Weighted Average & Group Split": "Deviation Method around smaller group average A1: Overall Avg = A1 + [n2 × (A2 - A1)] / (n1 + n2).",
-        "Overlapping / Replacement / Series": "Replacement: New Member = Old Member ± (N × ΔAvg). Squares of first n natural numbers Avg = (n + 1)(2n + 1) / 6.",
-        "Mixture & Alligation (Price / Concentration)": "Keep the untouched ingredient's ratio units constant when adding only water/milk, or use Alligation on % concentration."
+        "Weighted Average & Group Split": "Deviation Method around smaller group average A1: Overall Avg = A1 + [n2 × (A2 - A1)] / (n1 + n2), or use Alligation for group ratio.",
+        "Overlapping Numbers & Temperature": "Compare first p and last q averages against overall average; add/subtract net deviation directly to the overall average for the overlapping term.",
+        "Inclusion, Exclusion & Replacement": "Inclusion: New Member = Old Avg + (New Count × ΔAvg). Replacement: New Member = Replaced Member ± (Total Count × ΔAvg).",
+        "Number Series & Squares/Cubes Average": "AP Avg = (First + Last)/2. Squares of first n natural numbers Avg = (n + 1)(2n + 1)/6. Cubes Avg = n(n + 1)²/4.",
+        "Wrong Entry & Batting/Bowling Average": "Correct Avg = Wrong Avg + (Correct Value - Wrong Value)/N. Batting: New Avg = Score - (Old Innings × ΔAvg).",
+        "Mixture & Alligation (Price & Concentration)": "Alligation cross-difference gives the exact quantity/weight ratio of the two ingredients being mixed.",
+        "Adding/Removing One Component (Milk-Water)": "Keep the untouched component's ratio units constant (e.g., if water is added, make milk units equal before and after).",
+        "Repeated Removal & Replacement": "Final Pure Quantity = Initial × (1 - x / V)^n, where x is drawn & replaced n times from volume V."
       },
       "Time & Work / Pipes & Cisterns": {
-        "Pipes Closing Before Overflow / Obstruction": "Add the hypothetical work of any pipe that left t minutes before completion back to Total LCM Work, then divide by combined efficiency.",
-        "Efficiency Ratio & Alternate Hours/Days": "Calculate 2-turn cycle work (A + B), jump to the nearest multiple below Total Work, then finish remaining units turn-by-turn.",
-        "Inlet + Outlet Leak Problems": "Net Rate = Fill Rate - Leak Rate. If a leak delays filling from T1 to T2 hours, Leak alone empties full tank in (T1 × T2) / (T2 - T1)."
+        "Pipes Closing Before Overflow": "Add the hypothetical work of any pipe closed t minutes before completion back to Total LCM Work, then divide by combined efficiency.",
+        "Obstruction & Reduced Flow Rate": "Find actual work done in the final unobstructed minutes first; subtract from Total Work to find work done during obstructed flow.",
+        "Inlet + Outlet Leak Problems": "Net Efficiency = Fill Rate - Leak Rate. If a leak delays filling from T1 to T2 hours, Leak alone empties full tank in (T1 × T2) / (T2 - T1).",
+        "Basic LCM Method (2 or 3 Workers/Pipes)": "Assume Total Work = LCM of individual times. Daily/Hourly Efficiency = Total Work / Individual Time.",
+        "Efficiency Ratio & Multiplier (k Times Faster)": "If A is k times as fast as B, Efficiency A : B = k : 1, and Time A : B = 1 : k. Total Work = (k + 1) × Combined Time.",
+        "Alternate Hours / Alternate Days": "Compute 2-turn cycle work (A + B), multiply cycles up to just below Total Work, then finish remaining units turn-by-turn.",
+        "Joining & Leaving Before/After Completion": "Subtract work of workers who leave after t days; add work of workers who leave t days before completion.",
+        "MDH Chain Rule, Man-Woman-Boy & Wages": "(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2. Wages are ALWAYS divided in the ratio of actual work done (or efficiency if days are equal)."
       },
       "Time, Speed & Distance / Races": {
-        "Circular Track Meetings": "First meeting anywhere: Track / (S1 ∓ S2). First meeting at starting point: LCM(T1, T2). Distinct meeting points = |a ∓ b| (reduced ratio).",
-        "Policeman & Thief Chase": "Catch Time = Initial Distance / (S_police - S_thief). Distance run by thief = Catch Time × S_thief.",
-        "Boats & Streams": "Still water speed B = (Downstream + Upstream)/2; Stream speed S = (Downstream - Upstream)/2.",
-        "Trains & Linear Races": "Convert km/h to m/s via × (5/18). In a linear race, if A beats B by d meters or t seconds, B's speed = d / t."
+        "Circular Track Meetings (Same & Opposite)": "First meeting anywhere: Track / (S1 ∓ S2). First meeting at starting point: LCM(T1, T2). Distinct points = |a ∓ b| (reduced speed ratio).",
+        "Linear Races (Head Start in Meters & Seconds)": "If A beats B by d meters or t seconds, B's speed = d / t. Equate time or distance ratios from start to finish line.",
+        "Policeman & Thief Chase": "Catch Time = Initial Gap / (S_police - S_thief). Distance run by thief = Catch Time × S_thief.",
+        "Boats & Streams (Upstream & Downstream)": "Still water speed B = (Downstream + Upstream)/2; Stream speed S = (Downstream - Upstream)/2.",
+        "Trains Crossing Pole, Platform & Moving Train": "Convert km/h to m/s via × (5/18). Crossing platform: (L_train + L_plat) / Speed. Two trains: (L1 + L2) / (S1 ∓ S2).",
+        "Average Speed & Equal Distance Parts": "For 2 equal distances: 2xy / (x + y). For 3 equal distances: 3xyz / (xy + yz + zx). Otherwise: Total Distance / Total Time.",
+        "Early/Late Reaching & Speed-Time Inverse Ratio": "Distance = [(S1 × S2) / |S1 - S2|] × ΔTime (in hours). For fixed distance, Speed Ratio = Inverse of Time Ratio.",
+        "Relative Speed & Stoppages": "Stoppage minutes per hour = [(Speed_no_stop - Speed_with_stop) / Speed_no_stop] × 60."
       },
       "Algebra & Linear Equations": {
-        "x + 1/x Powers & Identities": "If x + 1/x = k → x² + 1/x² = k² - 2; x³ + 1/x³ = k³ - 3k. If x + 1/x = 2, put x = 1; if x + 1/x = -2, put x = -1.",
-        "a³ + b³ ± c³ Identities": "a³ + b³ + c³ - 3abc = (a + b + c)[(a - b)² + (b - c)² + (c - a)²]/2. If a + b + c = 0, then a³ + b³ + c³ = 3abc.",
-        "Parallel / No Solution / Infinite Solutions": "For a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0: No solution (parallel) → a1/a2 = b1/b2 ≠ c1/c2; Infinite solutions → a1/a2 = b1/b2 = c1/c2."
+        "x + 1/x Powers (x², x³, x⁵, x⁶) & Sign Flip": "If x + 1/x = k → x² + 1/x² = k² - 2; x³ + 1/x³ = k³ - 3k; x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) - (x + 1/x). Sign flip: x - 1/x = √(k² - 4).",
+        "Special Values (x + 1/x = ±1, ±2, ±√3)": "x + 1/x = 2 → x = 1; x + 1/x = -2 → x = -1; x + 1/x = 1 → x³ = -1; x + 1/x = -1 → x³ = 1; x + 1/x = √3 → x⁶ = -1.",
+        "a³ + b³ ± c³ - 3abc Identities": "a³ + b³ + c³ - 3abc = (a + b + c)[(a - b)² + (b - c)² + (c - a)²]/2. If a + b + c = 0, then a³ + b³ + c³ = 3abc.",
+        "Quadratic Rearrangement & Polynomial Division": "Divide ax² + bx + c = 0 by x to convert into x + c/(ax) = -b/a. By Remainder Theorem, remainder on dividing f(x) by (x - r) is f(r).",
+        "Parallel / No Solution / Infinite Solutions": "For a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0: No solution (parallel) → a1/a2 = b1/b2 ≠ c1/c2; Infinite solutions → a1/a2 = b1/b2 = c1/c2.",
+        "Solving 2 & 3 Linear Equations": "Add or subtract equations symmetrically to isolate (x + y + z) first before solving individual variables.",
+        "Algebraic Simplification (a²-b², (a±b)²)": "Recognize (a³ - b³)/(a² + ab + b²) = a - b and (a³ + b³)/(a² - ab + b²) = a + b to solve decimal cubes in 3 seconds.",
+        "Symmetric & Degree-Based Value Putting": "When variables outnumber equations and expression is symmetric, set extra variables to 0 or 1 (avoiding 0/0 denominator)."
       },
       "Trigonometry": {
-        "Complementary Angles & Standard Values": "When A + B = 90°: sinA = cosB, tanA·tanB = 1, sin²A + sin²B = 1, cos²A + cos²B = 1.",
-        "Triplet Ratio & Identity Simplification": "Use secθ + tanθ = x ⇔ secθ - tanθ = 1/x. Memorize triplets: (3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29).",
-        "Maxima & Minima": "Max of (a·sinθ + b·cosθ) = √(a² + b²), Min = -√(a² + b²). Max of (sin⁴θ + cos⁴θ) = 1."
+        "Complementary Angles (A + B = 90°)": "When A + B = 90°: sinA = cosB, tanA·tanB = 1, cotA·cotB = 1, sin²A + sin²B = 1, cos²A + cos²B = 1.",
+        "Triplet Ratio Conversion (sin, cos, tan, sec, cosec)": "Draw right triangle using triplets: (3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29). Use secθ + tanθ = x ⇔ secθ - tanθ = 1/x.",
+        "Identity Simplification (sec²-tan², cosec²-cot²)": "Use sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, 1 + cot²θ = cosec²θ. Convert everything to sinθ and cosθ when stuck.",
+        "Standard Angles & Equation Solving": "Memorize 0°, 30°, 45°, 60°, 90° table. When tanθ + cotθ = 2, immediately put θ = 45°.",
+        "Maxima & Minima (a·sinθ + b·cosθ, sin⁴+cos⁴)": "Max of (a·sinθ + b·cosθ) = √(a² + b²), Min = -√(a² + b²). Max of (sin⁴θ + cos⁴θ) = 1 (at 0° or 90°), Min = 1/2 (at 45°).",
+        "a·sinθ + b·cosθ = c Coefficient Match": "If a² + b² = c², then sinθ = a/c, cosθ = b/c, and tanθ = a/b directly!",
+        "Angle Value Putting (0°, 30°, 45°, 60°, 90°)": "For identity verification options, put θ = 45° (if tan/cot present without 0/0) or θ = 30°/60° to match options.",
+        "Heights & Distances (Angle of Elevation/Depression)": "30°-60°-90° sides = 1 : √3 : 2; 45°-45°-90° sides = 1 : 1 : √2. Distance between 30° and 45° points = h(√3 - 1)."
       },
       "Geometry": {
-        "Circle Tangents, Secants & Common Tangents": "DCT = √[d² - (R - r)²]; TCT = √[d² - (R + r)²]. Externally touching circles DCT = 2√(Rr). Secant-Tangent: PA × PB = PT².",
-        "Chords & Cyclic Quadrilaterals": "Perpendicular from center bisects chord: r² = d² + (c/2)². Opposite angles of a cyclic quadrilateral sum to 180°.",
-        "Triangle Congruence, Similarity & Centers": "Incenter ∠BIC = 90° + ∠A/2. Similar triangles Area ratio = (Side ratio)². Right-angle altitude: BD² = AD × CD."
+        "Direct & Transverse Common Tangents": "DCT = √[d² - (R - r)²]; TCT = √[d² - (R + r)²]. Externally touching circles DCT = 2√(Rr).",
+        "Tangent-Secant Theorem & External Point Tangents": "Tangents from external point are equal (PA = PB) and ∠AOB + ∠APB = 180°. Secant-Tangent: PA × PB = PT²; Two Secants: PA × PB = PC × PD.",
+        "Parallel Chords & Perpendicular Distance from Center": "Perpendicular from center bisects chord: r² = d² + (c/2)². Same side chords distance = |d1 - d2|; opposite sides = d1 + d2.",
+        "Cyclic Quadrilaterals & Circle Angle Properties": "Angle at center = 2 × Angle at circumference. Angle in semicircle = 90°. Opposite angles of cyclic quad sum to 180°.",
+        "Triangle Congruence (SAS, ASA, SSS, RHS) & Inequalities": "AAA proves similarity, NOT congruence. Triangle inequality: |a - b| < c < a + b (number of integer triangles = 2×min(a,b) - 1).",
+        "Similarity, BPT & Mid-Point Theorem": "If DE ∥ BC, AD/DB = AE/EC and Area(△ADE)/Area(△ABC) = (AD/AB)². Mid-point triangle area = ¼ Area(△ABC).",
+        "Triangle Centers (Incenter, Centroid, Circumcenter, Orthocenter)": "Incenter ∠BIC = 90° + ∠A/2. Centroid divides median in 2:1. Circumcenter ∠BOC = 2∠A. Orthocenter ∠BHC = 180° - ∠A.",
+        "Right-Angled Triangle Altitude & Median Theorems": "In right △ABC (∠B=90°, BD⊥AC): BD² = AD × CD, AB² = AD × AC, BD = (AB × BC)/AC. Apollonius: AB² + AC² = 2(AD² + BD²).",
+        "Quadrilaterals (Rhombus, Parallelogram, Kite) & Polygons": "Rhombus diagonals bisect at 90°. Kite has two pairs of adjacent equal sides. Regular n-gon interior angle = (n - 2)×180°/n; diagonals = n(n - 3)/2."
       },
       "Mensuration 2D & 3D": {
         "Circle Sector (Arc Length, Area & Perimeter)": "Arc l = (θ/360) × 2πr; Sector Area = (θ/360) × πr² = ½ × l × r; Sector Perimeter = l + 2r.",
-        "Cylinder, Cone, Sphere & Cube Volume/SA": "Cone V = ⅓πr²h, CSA = πrl. Cylinder V = πr²h, CSA = 2πrh. Joining n cubes end-to-end creates cuboid of length n·a.",
-        "Triangles, Rhombus & Pathways": "Equilateral area = (√3/4)a², altitude = (√3/2)a. Rhombus area = ½ × d1 × d2, side² = (d1/2)² + (d2/2)²."
+        "Circle, Concentric Ring & Wheel Revolutions": "Ring Area = π(R² - r²). If a chord of outer circle touches inner circle, Ring Area = π(Chord/2)². Distance = N × 2πr.",
+        "Triangles (Equilateral, Isosceles, Heron's, Scalene)": "Equilateral Area = (√3/4)a², Height = (√3/2)a. Heron's Area = √[s(s - a)(s - b)(s - c)].",
+        "Quadrilaterals (Rectangle, Square, Rhombus, Parallelogram)": "Square Area = a² = d²/2. Parallelogram Area = Base × Height. Rhombus Area = ½ × d1 × d2.",
+        "Cylinder (Volume, CSA, TSA & Paper Rolling)": "Cylinder V = πr²h, CSA = 2πrh, TSA = 2πr(r + h). Rolling L × B sheet along L → 2πr = L, h = B.",
+        "Cone (Volume, Slant Height & Triangle Rotation)": "Cone V = ⅓πr²h, CSA = πrl, TSA = πr(r + l), l = √(r² + h²). Rotating right triangle about side a → h = a, r = b.",
+        "Cube & Cuboid (Diagonal, Melting & Joining Cubes)": "Cuboid Diagonal = √(l² + b² + h²). Cube Diagonal = a√3. Joining n cubes end-to-end → cuboid of length n·a.",
+        "Sphere, Hemisphere & Hollow Shapes": "Sphere V = (4/3)πr³, SA = 4πr². Hemisphere V = (2/3)πr³, CSA = 2πr², TSA = 3πr²."
       },
-      "Data Interpretation (DI)": {
-        "Tables, Bar Graphs & Pie Charts": "100% = 360° → 1% = 3.6° and 10% = 36°. Always cancel common zeros/factors before computing ratios or percentage differences."
+      "Data Interpretation (DI) & Statistics": {
+        "Multi-Year / Multi-Company Tables": "Scan row/column totals first; use approximation and ratio cancellation before full multi-digit division.",
+        "Single & Clustered Bar Graphs": "Read bar labels carefully (thousands vs lakhs); compare growth rates by checking (Diff / Base) fractions.",
+        "Pie Charts (Percentage & Degree Central Angle)": "100% = 360° → 1% = 3.6° and 10% = 36°. Convert degree differences directly via (Δθ / 360) × Total.",
+        "Missing Value & Ratio-Based Tables": "Work backward from given sub-group counts (e.g., Male:Female ratio) to reconstruct missing total entries.",
+        "Income-Expenditure-Profit Formula DI": "Income = Expenditure × (1 + Profit%/100). If Expenditure is not given, Income cannot be determined from Profit% alone.",
+        "Mean, Median, Mode & Frequency Distribution": "Empirical Relation: Mode = 3×Median - 2×Mean. Standard Deviation = √Variance (scales by |k| when multiplied by k)."
       }
     };
 
     // ============================================================================
-    // 2. CURATED SEED PYQs FROM SSC CGL PRE 2024 (22 VERIFIED QUESTIONS)
-    // ============================================================================
-    const SEED_QUESTIONS = [
-      {
-        id: "2024-0909-S1-Q1",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 1,
-        chapter: "Profit, Loss & Discount",
-        model: "Dishonest Dealer (Faulty Weight)",
-        question: "A grocer professes to sell rice at the cost price, but uses a fake weight of 870 g for 1 kg. Find his profit percentage (correct to two decimal places).",
-        options: ["11.11%", "14.94%", "15.11%", "18.21%"],
-        answer: 1,
-        solution: "Actual weight given = 870 g for 1000 g price. Profit = 1000 - 870 = 130 g. Profit% = (130 / 870) × 100 = 1300 / 87 = 14.94%."
-      },
-      {
-        id: "2024-0909-S1-Q2",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 2,
-        chapter: "Trigonometry",
-        model: "Complementary Angles & Standard Values",
-        question: "The value of cos²29° + cos²61° is:",
-        options: ["√3 / 2", "2", "0", "1"],
-        answer: 3,
-        solution: "Since 29° + 61° = 90°, cos 61° = sin 29°. Therefore, cos²29° + sin²29° = 1."
-      },
-      {
-        id: "2024-0909-S1-Q3",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 3,
-        chapter: "Time, Speed & Distance / Races",
-        model: "Circular Track Meetings",
-        question: "In a circular race of 840 m, A and B start running in the same direction at the same time from the same point at the speeds of 6 m/s and 12 m/s, respectively. After how much time will they meet next?",
-        options: ["140 s", "40 s", "70 s", "20 s"],
-        answer: 0,
-        solution: "Running in the same direction → Relative Speed = 12 - 6 = 6 m/s. Time to meet next = Track Length / Relative Speed = 840 / 6 = 140 s."
-      },
-      {
-        id: "2024-0909-S1-Q4",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 4,
-        chapter: "Geometry",
-        model: "Chords & Cyclic Quadrilaterals",
-        question: "Let O be the centre of the circle and AB and CD are two parallel chords on the same side of the radius. OP is perpendicular to AB and OQ is perpendicular to CD. If AB = 10 cm, CD = 24 cm and PQ = 7 cm, then the diameter (in cm) of the circle is equal to:",
-        options: ["24", "13", "12", "26"],
-        answer: 3,
-        solution: "Half-chords: PB = 5 cm and QD = 12 cm. Since chords are on the same side and PQ = 7 cm (which matches 12 - 5 = 7), the right triangle has legs 5 and 12 → Radius = 13 cm → Diameter = 26 cm."
-      },
-      {
-        id: "2024-0909-S1-Q9",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 9,
-        chapter: "Ratio, Ages & Partnership",
-        model: "Coins & Denominations (Value vs Count)",
-        question: "R pays ₹100 to P with ₹5, ₹2 and ₹1 coins. The total number of coins used for paying are 40. What is the number of coins of denomination ₹5 in the payment?",
-        options: ["13", "17", "16", "18"],
-        answer: 0,
-        solution: "Let counts be x, y, z: x + y + z = 40 and 5x + 2y + z = 100. Subtracting gives 4x + y = 60. Since y > 0 and z > 0, if x = 13 → y = 8 and z = 19 (all valid positive integers)."
-      },
-      {
-        id: "2024-0909-S1-Q10",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 10,
-        chapter: "Mensuration 2D & 3D",
-        model: "Cylinder, Cone, Sphere & Cube Volume/SA",
-        question: "The radii of the two cones are in the ratio of 2 : 5 and their volumes are in the ratio of 3 : 5. What is the ratio of their heights?",
-        options: ["13 : 11", "4 : 11", "11 : 15", "15 : 4"],
-        answer: 3,
-        solution: "V1 / V2 = (r1² h1) / (r2² h2) → 3/5 = (4/25) × (h1/h2) → h1/h2 = (3 × 25) / (5 × 4) = 15 : 4."
-      },
-      {
-        id: "2024-0909-S1-Q11",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 11,
-        chapter: "Number System & Simplification",
-        model: "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)",
-        question: "Which of the following can be the value of 'k' so that the number 217924k is divisible by 6?",
-        options: ["2", "6", "0", "4"],
-        answer: 0,
-        solution: "Divisible by 6 means divisible by both 2 (k must be even) and 3 (digit sum divisible by 3). Sum = 2+1+7+9+2+4+k = 25 + k. For k = 2, sum = 27 (divisible by 3 and even!)."
-      },
-      {
-        id: "2024-0909-S1-Q12",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 12,
-        chapter: "Percentage & Election",
-        model: "Multi-Step Election (Invalid + Non-Voters)",
-        question: "In an election between two candidates, y% of the voters did not vote. 10% of the votes cast were declared invalid, while all the valid votes were cast in favour of either of the two candidates. The candidate who got 59.375% of the valid votes cast was declared elected by 2484 votes. If the number of people eligible to vote in that election was 16,000, what is the value of y?",
-        options: ["8", "8.4", "7.5", "7.2"],
-        answer: 0,
-        solution: "59.375% = 19/32. Margin = (19 - 13)/32 = 6/32 = 3/16 of valid votes. Valid votes = 2484 × (16/3) = 13,248. Cast votes = 13,248 / 0.9 = 14,720. Did not vote = 16,000 - 14,720 = 1,280 → y = (1280 / 16000) × 100 = 8%."
-      },
-      {
-        id: "2024-0909-S1-Q17",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 17,
-        chapter: "Geometry",
-        model: "Circle Tangents, Secants & Common Tangents",
-        question: "The distance between the centres of two circles of radii 22 cm and 10 cm is 37 cm. If the points of contact of a direct common tangent to these circles are M and Q, then find the length of the line segment MQ.",
-        options: ["39 cm", "29 cm", "35 cm", "25 cm"],
-        answer: 2,
-        solution: "DCT = √[d² - (R - r)²] = √[37² - (22 - 10)²] = √[37² - 12²] = 35 cm (using Pythagorean triplet 12, 35, 37)."
-      },
-      {
-        id: "2024-0909-S1-Q19",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 19,
-        chapter: "Average & Mixture",
-        model: "Weighted Average & Group Split",
-        question: "The average marks (out of 100) of boys and girls in an examination are 75 and 80, respectively. If the average marks of all the students in that examination are 78. Find the ratio of the number of boys to the number of girls.",
-        options: ["1 : 3", "2 : 3", "1 : 2", "3 : 4"],
-        answer: 1,
-        solution: "By Alligation: Boys (75) and Girls (80) around Mean (78) → Ratio = (80 - 78) : (78 - 75) = 2 : 3."
-      },
-      {
-        id: "2024-0909-S1-Q25",
-        shift: "09.09.2024 Shift - 1",
-        qNo: 25,
-        chapter: "Simple & Compound Interest",
-        model: "2-Year Partial Principal Repayment (2024 Special)",
-        question: "Mohan borrows a sum of ₹4,22,092 at the rate of 20% per annum simple interest. At the end of the first year, he repays ₹21,679 towards return of principal amount borrowed. If Mohan clears all pending dues at the end of the second year, including interest payment that accrued during the first year, how much does he pay (in ₹) at the end of the second year?",
-        options: ["561347", "564914", "558380", "556367"],
-        answer: 1,
-        solution: "Year 1 SI = 422092 × 20% = 84,418.4. Remaining Principal = 422092 - 21679 = 400,413. Year 2 SI = 400413 × 20% = 80,082.6. Total Payment = 400413 + 84418.4 + 80082.6 = ₹5,64,914."
-      },
-      {
-        id: "2024-0909-S2-Q9",
-        shift: "09.09.2024 Shift - 2",
-        qNo: 9,
-        chapter: "Average & Mixture",
-        model: "Overlapping / Replacement / Series",
-        question: "The average temperature of a city for the first sixteen days of January is 22°C, and the average temperature for the last sixteen days of the same month is 26°C. If the average temperature for the entire month is 24°C, what is the temperature on the sixteenth day?",
-        options: ["23°C", "24°C", "25°C", "22°C"],
-        answer: 1,
-        solution: "Deviation Method around 24°C: First 16 days = 16 × (-2) = -32; Last 16 days = 16 × (+2) = +32. Net deviation = 0 → 16th day temp = 24 + 0 = 24°C."
-      },
-      {
-        id: "2024-0909-S2-Q19",
-        shift: "09.09.2024 Shift - 2",
-        qNo: 19,
-        chapter: "Mensuration 2D & 3D",
-        model: "Circle Sector (Arc Length, Area & Perimeter)",
-        question: "From a circle with the radius of 15.75 cm, a sector with the arc length of 11 cm is cut off. Find the area (in cm²) of this sector.",
-        options: ["86.625", "86.875", "86.525", "86.125"],
-        answer: 0,
-        solution: "Sector Area = ½ × l × r = ½ × 11 × 15.75 = 5.5 × 15.75 = 86.625 cm²."
-      },
-      {
-        id: "2024-0909-S2-Q25",
-        shift: "09.09.2024 Shift - 2",
-        qNo: 25,
-        chapter: "Time & Work / Pipes & Cisterns",
-        model: "Pipes Closing Before Overflow / Obstruction",
-        question: "Pipes M, N and S can fill a tank in 25, 50 and 100 minutes, respectively. Initially, pipes N and S are kept open for 10 minutes, and then pipe N is shut while pipe M is opened. Pipe S is closed 15 minutes before the tank overflows. How much time (in minutes) will it take to fill the tank if the three pipes work in this pattern?",
-        options: ["27", "42", "30", "33"],
-        answer: 0,
-        solution: "LCM(25, 50, 100) = 100 units → M = 4/min, N = 2/min, S = 1/min. First 10 min (N + S) = 10 × 3 = 30 units. Remaining = 70 units. Add S's last 15 min work (15 × 1 = 15) → 85 units by (M + S = 5/min) = 17 min. Total = 10 + 17 = 27 min."
-      },
-      {
-        id: "2024-0909-S3-Q15",
-        shift: "09.09.2024 Shift - 3",
-        qNo: 15,
-        chapter: "Algebra & Linear Equations",
-        model: "Parallel / No Solution / Infinite Solutions",
-        question: "If the equations 4x + (k - 2)y + 3 = 0 and (k - 2)x + 9y - 5 = 0 (k > 0) are parallel, then find the value of k² + 6.",
-        options: ["72", "68", "70", "64"],
-        answer: 2,
-        solution: "Parallel lines → 4 / (k - 2) = (k - 2) / 9 → (k - 2)² = 36 → k - 2 = 6 (since k > 0) → k = 8 → k² + 6 = 64 + 6 = 70."
-      },
-      {
-        id: "2024-1009-S1-Q11",
-        shift: "10.09.2024 Shift - 1",
-        qNo: 11,
-        chapter: "Ratio, Ages & Partnership",
-        model: "Linked-Ratio Ages (2024 Signature)",
-        question: "The ages of two friends, Ram and Ravi, differ by 7 years. Ram's mother Mayadevi is three times as old as Ram, and Ravi is four times as old as his brother Soham. The ages of Mayadevi and Soham differ by 65 years. Find the age of Mayadevi (in years).",
-        options: ["45", "69", "36", "85"],
-        answer: 1,
-        solution: "Fraction-Free Shortcut: Let Soham = y → Ravi = 4y. If Ram = 4y + 7, Mayadevi = 3(4y + 7) = 12y + 21. Difference: (12y + 21) - y = 65 → 11y = 44 → y = 4. Mayadevi = 12(4) + 21 = 69 years."
-      },
-      {
-        id: "2024-1009-S3-Q8",
-        shift: "10.09.2024 Shift - 3",
-        qNo: 8,
-        chapter: "Average & Mixture",
-        model: "Overlapping / Replacement / Series",
-        question: "The average of the squares of the first 45 natural numbers is:",
-        options: ["699.67", "697.67", "696.67", "698.67"],
-        answer: 1,
-        solution: "Average of squares of first n natural numbers = (n + 1)(2n + 1) / 6 = (46 × 91) / 6 = 4186 / 6 = 697.67."
-      },
-      {
-        id: "2024-1209-S1-Q11",
-        shift: "12.09.2024 Shift - 1",
-        qNo: 11,
-        chapter: "Average & Mixture",
-        model: "Overlapping / Replacement / Series",
-        question: "The average of 12 numbers is 48. The average of the first 5 numbers is 45 and the average of next 4 numbers is 52. If the 10th number is 10 less than the 11th number and is 5 more than the 12th number, then the average of the 11th and 12th numbers is:",
-        options: ["48.5", "47.5", "46.5", "50.5"],
-        answer: 0,
-        solution: "Deviation on remaining 3 numbers: 3(48) + 5(+3) + 4(-4) = 144 + 15 - 16 = 143. Let 10th = x → 11th = x + 10, 12th = x - 5. Sum = 3x + 5 = 143 → x = 46. 11th = 56, 12th = 41 → Avg = (56 + 41)/2 = 48.5."
-      },
-      {
-        id: "2024-1809-S2-Q19",
-        shift: "18.09.2024 Shift - 2",
-        qNo: 19,
-        chapter: "Average & Mixture",
-        model: "Overlapping / Replacement / Series",
-        question: "The average weight of 10 students is increased by half a kg when one of the students weighing 51 kg is replaced by a new student. Find the weight of the new student.",
-        options: ["45 kg", "56 kg", "66 kg", "75 kg"],
-        answer: 1,
-        solution: "New Weight = Replaced Weight + (Total Count × Increase in Avg) = 51 + (10 × 0.5) = 56 kg."
-      },
-      {
-        id: "2024-1809-S3-Q21",
-        shift: "18.09.2024 Shift - 3",
-        qNo: 21,
-        chapter: "Trigonometry",
-        model: "Maxima & Minima",
-        question: "The maximum value of (2 sin θ + 3 cos θ) is:",
-        options: ["9", "√17", "√11", "√13"],
-        answer: 3,
-        solution: "Maximum value of (a sin θ + b cos θ) = √(a² + b²) = √(2² + 3²) = √(4 + 9) = √13."
-      },
-      {
-        id: "2024-2309-S3-Q1",
-        shift: "23.09.2024 Shift - 3",
-        qNo: 1,
-        chapter: "Average & Mixture",
-        model: "Overlapping / Replacement / Series",
-        question: "In a team of seven members, the average age of six of the members is 42 years while the age of the seventh member of the team is 36 years more than the average age of all the seven members taken together. Find the age (in years) of the seventh member of the team.",
-        options: ["84", "78", "80", "90"],
-        answer: 0,
-        solution: "Hostel/Team Expense Shortcut: The 36 extra years of the 7th member are distributed equally among the other 6 members → 36 / 6 = +6 years above 42 → Overall Avg = 42 + 6 = 48. 7th member = 48 + 36 = 84 years."
-      }
-    ];
-
-    // ============================================================================
-    // 3. SMART RULE-BASED AUTO-CLASSIFIER FOR ALL 900 QUESTIONS
+    // 3. GRANULAR 104-MODEL AUTO-CLASSIFIER FOR ALL 900 QUESTIONS
     // ============================================================================
     function classifyQuestion(text) {
       const t = text.toLowerCase();
-      if (/table|bar graph|pie chart|pie-chart|histogram|following graph|given graph|chart shows|study the below|study the given/.test(t)) {
-        return { chapter: "Data Interpretation (DI)", model: "Tables, Bar Graphs & Pie Charts" };
+
+      // 1. Data Interpretation (DI) & Statistics (6 Models)
+      if (/table|bar graph|bar-graph|pie chart|pie-chart|histogram|following graph|given graph|chart shows|study the below|study the given|refer the below|displays the number/.test(t)) {
+        if (/income\s*=\s*expenditure|percentage profit of these companies/.test(t))
+          return { chapter: "Data Interpretation (DI) & Statistics", model: "Income-Expenditure-Profit Formula DI" };
+        if (/missing|indicated by|\.\.\.\.\.\./.test(t))
+          return { chapter: "Data Interpretation (DI) & Statistics", model: "Missing Value & Ratio-Based Tables" };
+        if (/pie chart|pie-chart|central angle|sector representing/.test(t))
+          return { chapter: "Data Interpretation (DI) & Statistics", model: "Pie Charts (Percentage & Degree Central Angle)" };
+        if (/bar graph|bar-graph|bar chart/.test(t))
+          return { chapter: "Data Interpretation (DI) & Statistics", model: "Single & Clustered Bar Graphs" };
+        if (/mean and mode|median|mode|variance|standard deviation/.test(t))
+          return { chapter: "Data Interpretation (DI) & Statistics", model: "Mean, Median, Mode & Frequency Distribution" };
+        return { chapter: "Data Interpretation (DI) & Statistics", model: "Multi-Year / Multi-Company Tables" };
       }
-      if (/sin|cos|tan|cot|sec|cosec/.test(t)) {
+      if (/median|mode|variance|standard deviation/.test(t) && !/triangle|medians/.test(t)) {
+        return { chapter: "Data Interpretation (DI) & Statistics", model: "Mean, Median, Mode & Frequency Distribution" };
+      }
+
+      // 2. Trigonometry (8 Models)
+      if (/sin|cos|tan|cot|sec|cosec|pole.*wall|angle of elevation|angle of depression/.test(t)) {
+        if (/pole|wall|ladder|elevation|depression|cliff|tower/.test(t))
+          return { chapter: "Trigonometry", model: "Heights & Distances (Angle of Elevation/Depression)" };
         if (/maximum|minimum|greatest value|least value/.test(t))
-          return { chapter: "Trigonometry", model: "Maxima & Minima" };
-        if (/1\+|1-|sec\^2|cosec\^2|tan\^2|cot\^2|sin\^2|cos\^2|sin2|cos2/.test(t))
-          return { chapter: "Trigonometry", model: "Triplet Ratio & Identity Simplification" };
-        return { chapter: "Trigonometry", model: "Complementary Angles & Standard Values" };
+          return { chapter: "Trigonometry", model: "Maxima & Minima (a·sinθ + b·cosθ, sin⁴+cos⁴)" };
+        if (/3\s*sin.*4\s*cos.*5|5\s*sin.*12\s*cos.*13|8\s*sin.*15\s*cos.*17/.test(t))
+          return { chapter: "Trigonometry", model: "a·sinθ + b·cosθ = c Coefficient Match" };
+        if (/29°|61°|58°|32°|55°|35°|65°|25°|56°|34°|74°|16°|31°|59°|26°|64°|54°|36°|41°|49°|72°|27°|13°|90\s*[-–]\s*θ|90-0/.test(t))
+          return { chapter: "Trigonometry", model: "Complementary Angles (A + B = 90°)" };
+        if (/15°|30°|45°|60°|90°|tan\s*θ\s*\+\s*cot\s*θ\s*=\s*2|tane\+cote=2|tan\s*a\s*\+\s*cota\s*=\s*2/.test(t))
+          return { chapter: "Trigonometry", model: "Standard Angles & Equation Solving" };
+        if (/=\s*\d+\s*\/\s*\d+|tan\s*\(?[a-zθ]\)?\s*=|cot\s*\(?[a-zθ]\)?\s*=|sin\s*\(?[a-zθ]\)?\s*=|cos\s*\(?[a-zθ]\)?\s*=|sec\s*\(?[a-zθ]\)?\s*=|cosec\s*\(?[a-zθ]\)?\s*=/.test(t))
+          return { chapter: "Trigonometry", model: "Triplet Ratio Conversion (sin, cos, tan, sec, cosec)" };
+        if (/when\s*a\s*=|acute angle.*equal to|equivalent to/.test(t))
+          return { chapter: "Trigonometry", model: "Angle Value Putting (0°, 30°, 45°, 60°, 90°)" };
+        return { chapter: "Trigonometry", model: "Identity Simplification (sec²-tan², cosec²-cot²)" };
       }
-      if (/circle|chord|tangent|secant|triangle|congruent|similar|rhombus|parallelogram|cyclic|polygon|angle|∠|kite/.test(t)) {
-        if (/sector|arc|perimeter of the sector|annular|track|wheel/.test(t))
+
+      // 3. Mensuration 2D & 3D (8 Models)
+      if (/sector|arc|annular|wheel|cylinder|cone|sphere|hemisphere|cube|cuboid|volume|surface area|slant height|levelling|walls of the room|pizza|buckets/.test(t)) {
+        if (/sector|arc|pizza/.test(t))
           return { chapter: "Mensuration 2D & 3D", model: "Circle Sector (Arc Length, Area & Perimeter)" };
+        if (/annular|wheel|circumference is equal to the sum|circumference and diameter/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Circle, Concentric Ring & Wheel Revolutions" };
+        if (/cylinder|cylindrical|rolling the paper|well.*dug|bucket/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Cylinder (Volume, CSA, TSA & Paper Rolling)" };
+        if (/cone|conical|rotated about/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Cone (Volume, Slant Height & Triangle Rotation)" };
+        if (/sphere|hemisphere/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Sphere, Hemisphere & Hollow Shapes" };
+        if (/cube|cuboid|cubical|cuboidal|longest stick|longest diagonal|walls of the room|identical largest cubes/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Cube & Cuboid (Diagonal, Melting & Joining Cubes)" };
+      }
+
+      // 4. Geometry (9 Models)
+      if (/circle|chord|tangent|secant|triangle|congruent|similar|rhombus|parallelogram|cyclic|polygon|angle|∠|kite|inscribed|circumcircle|bisector|median/.test(t)) {
+        if (/direct common tangent|transverse common tangent|common external tangent|common internal tangent|common tangent/.test(t))
+          return { chapter: "Geometry", model: "Direct & Transverse Common Tangents" };
         if (/tangent|secant/.test(t))
-          return { chapter: "Geometry", model: "Circle Tangents, Secants & Common Tangents" };
-        if (/chord|cyclic|diameter/.test(t))
-          return { chapter: "Geometry", model: "Chords & Cyclic Quadrilaterals" };
-        return { chapter: "Geometry", model: "Triangle Congruence, Similarity & Centers" };
+          return { chapter: "Geometry", model: "Tangent-Secant Theorem & External Point Tangents" };
+        if (/parallel chords|chord.*distance|distance.*chord|concentric circles.*chord|longest chord|common chord/.test(t))
+          return { chapter: "Geometry", model: "Parallel Chords & Perpendicular Distance from Center" };
+        if (/cyclic|inscribed in a circle|circumference of the circle|circumcircle|diameter.*subtends/.test(t))
+          return { chapter: "Geometry", model: "Cyclic Quadrilaterals & Circle Angle Properties" };
+        if (/congruent|≅|congruence|possible integer values|scalene|isosceles|obtuse|acute/.test(t))
+          return { chapter: "Geometry", model: "Triangle Congruence (SAS, ASA, SSS, RHS) & Inequalities" };
+        if (/similar|mid-point|midpoint|de\s*\|\|\s*bc|de\|\|bc/.test(t))
+          return { chapter: "Geometry", model: "Similarity, BPT & Mid-Point Theorem" };
+        if (/bisectors of.*meet|incenter|centroid|circumcenter|orthocenter/.test(t))
+          return { chapter: "Geometry", model: "Triangle Centers (Incenter, Centroid, Circumcenter, Orthocenter)" };
+        if (/median|perpendicular on ab|right-angled triangle.*area|hypotenuse/.test(t))
+          return { chapter: "Geometry", model: "Right-Angled Triangle Altitude & Median Theorems" };
+        if (/rhombus|parallelogram|kite|polygon|trapezium|rectangle|square/.test(t)) {
+          if (/area|perimeter|diagonal.*long/.test(t) && !/∠|degree/.test(t))
+            return { chapter: "Mensuration 2D & 3D", model: "Quadrilaterals (Rectangle, Square, Rhombus, Parallelogram)" };
+          return { chapter: "Geometry", model: "Quadrilaterals (Rhombus, Parallelogram, Kite) & Polygons" };
+        }
+        if (/area.*triangle|equilateral triangle.*area|altitude/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Triangles (Equilateral, Isosceles, Heron's, Scalene)" };
+        return { chapter: "Geometry", model: "Triangle Congruence (SAS, ASA, SSS, RHS) & Inequalities" };
       }
-      if (/cylinder|cone|sphere|cube|cuboid|volume|surface area|slant height|radius|perimeter/.test(t)) {
-        if (/sector|arc/.test(t))
-          return { chapter: "Mensuration 2D & 3D", model: "Circle Sector (Arc Length, Area & Perimeter)" };
-        if (/equilateral|rhombus|garden|rectangular field|room/.test(t))
-          return { chapter: "Mensuration 2D & 3D", model: "Triangles, Rhombus & Pathways" };
-        return { chapter: "Mensuration 2D & 3D", model: "Cylinder, Cone, Sphere & Cube Volume/SA" };
-      }
-      if (/divisible|remainder|digit|quotient|divisor|hcf|lcm|composite|prime|multiple of/.test(t)) {
+
+      // 5. Number System & Simplification (9 Models)
+      if (/divisible|remainder|digit|quotient|divisor|hcf|lcm|composite|prime|multiple of|unit digit|factors/.test(t)) {
         if (/divisible|multiple of/.test(t))
           return { chapter: "Number System & Simplification", model: "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)" };
         if (/remainder/.test(t))
           return { chapter: "Number System & Simplification", model: "Polynomial & Power Remainders" };
-        return { chapter: "Number System & Simplification", model: "HCF-LCM & Division Algorithm" };
+        if (/quotient|dividend|divisor/.test(t))
+          return { chapter: "Number System & Simplification", model: "Division Algorithm (Divisor-Quotient-Remainder)" };
+        if (/tile|hcf|lcm/.test(t))
+          return { chapter: "Number System & Simplification", model: "HCF-LCM & Square Tiles" };
+        if (/factor|zero/.test(t))
+          return { chapter: "Number System & Simplification", model: "Factors (Total, Odd, Even, Sum) & Trailing Zeros" };
+        return { chapter: "Number System & Simplification", model: "Unit Digit & Prime Numbers" };
       }
-      if (/simplify|evaluate|largest|smallest/.test(t) && !/sin|cos|tan/.test(t)) {
-        return { chapter: "Number System & Simplification", model: "VBODMAS & Fraction Comparison" };
+      if (/simplify|evaluate|largest|smallest|fraction/.test(t) && !/sin|cos|tan|x\+|1\/x/.test(t)) {
+        if (/largest|smallest|fraction/.test(t))
+          return { chapter: "Number System & Simplification", model: "Fraction Comparison & Surds" };
+        if (/\([0-9.]+\)\^?3|\([0-9.]+\)×|\(x\^|\(a|\(5a|\(3x|\(g-h|\(4x/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "Algebraic Simplification (a²-b², (a±b)²)" };
+        return { chapter: "Number System & Simplification", model: "VBODMAS & Nested Brackets" };
       }
-      if (/no solution|infinite|infinitely many|unique solution|coinciding|parallel|inconsistent/.test(t)) {
-        return { chapter: "Algebra & Linear Equations", model: "Parallel / No Solution / Infinite Solutions" };
+
+      // 6. Algebra & Linear Equations (8 Models)
+      if (/no solution|infinite|infinitely many|unique solution|coinciding|parallel|inconsistent|unknowns|satisfy the equations|chairs.*people|biscuits.*chocolate|chairs and.*tables|apples and.*oranges/.test(t)) {
+        if (/no solution|infinite|infinitely many|unique solution|coinciding|parallel/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "Parallel / No Solution / Infinite Solutions" };
+        return { chapter: "Algebra & Linear Equations", model: "Solving 2 & 3 Linear Equations" };
       }
-      if (/x\+|1\/x|a\^3|b\^3|c\^3|abc|x2|x3|a2|b2/.test(t)) {
-        if (/a\^3|b\^3|c\^3|abc|cubes/.test(t))
-          return { chapter: "Algebra & Linear Equations", model: "a³ + b³ ± c³ Identities" };
-        return { chapter: "Algebra & Linear Equations", model: "x + 1/x Powers & Identities" };
+      if (/x\+|1\/x|a\^3|b\^3|c\^3|abc|x2|x3|a2|b2|x\^2|a\^2|m\+n|x\+2y/.test(t)) {
+        if (/x\s*\+\s*1\/x\s*=\s*2|x\^2\s*\+\s*1\s*=\s*x|x\+\s*1\/x\s*=\s*1/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "Special Values (x + 1/x = ±1, ±2, ±√3)" };
+        if (/1\/x|1\/a|1\/9x|1\/3t|a\^-6/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "x + 1/x Powers (x², x³, x⁵, x⁶) & Sign Flip" };
+        if (/a\^3|b\^3|c\^3|abc|cubes|8a3|27a3/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "a³ + b³ ± c³ - 3abc Identities" };
+        if (/x\^2.*=\s*0|x2.*=\s*0|subtracted from.*divisible/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "Quadratic Rearrangement & Polynomial Division" };
+        if (/a\+b\+c\s*=\s*0|a\+b\s*=\s*c|m\+n\s*=\s*24|a\+b\s*=\s*1/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "Symmetric & Degree-Based Value Putting" };
+        return { chapter: "Algebra & Linear Equations", model: "Algebraic Simplification (a²-b², (a±b)²)" };
       }
-      if (/simple interest|compound interest|borrowed|borrows|instalment|installment|principal|lent|maturity|owes/.test(t)) {
+
+      // 7. Simple & Compound Interest (8 Models)
+      if (/simple interest|compound interest|borrowed|borrows|instalment|installment|principal|lent|maturity|owes|cash down|scheme a/.test(t)) {
         if (/repay|pending dues|accrued during the first year/.test(t))
           return { chapter: "Simple & Compound Interest", model: "2-Year Partial Principal Repayment (2024 Special)" };
         if (/instalment|installment|cash down/.test(t))
-          return { chapter: "Simple & Compound Interest", model: "SI & Cash Down Payment Installments" };
-        return { chapter: "Simple & Compound Interest", model: "Basic SI, Rate-Time & Multiples" };
+          return { chapter: "Simple & Compound Interest", model: "SI Installments & Cash Down Payment Rate" };
+        if (/seven times|becomes.*times|double|triple/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "Sum Becomes N Times (SI vs CI)" };
+        if (/two persons|two parts|scheme a|raju and ravi|different banks/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "Two-Part Investment & Equal SI" };
+        if (/difference between.*compound|ci and si/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "2-Year & 3-Year CI-SI Difference" };
+        if (/half-yearly|quarterly|months|extension/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "Compounding Frequency (Half-Yearly, Quarterly, Fractional)" };
+        return { chapter: "Simple & Compound Interest", model: "Basic SI, Rate-Time & Equivalence" };
       }
-      if (/marked price|discount|cost price|selling price|profit|loss|gain|faulty weight|fake weight|gram|gm|cheating/.test(t)) {
-        if (/weight|gram|gm|false|fake|cheating/.test(t))
+
+      // 8. Profit, Loss & Discount (10 Models)
+      if (/marked price|discount|cost price|selling price|profit|loss|gain|faulty weight|fake weight|gram|gm|cheating|article|shopkeeper|grocer|vendor|merchant/.test(t)) {
+        if (/weight|gram|gm|false|fake|cheating|19 cookies/.test(t))
           return { chapter: "Profit, Loss & Discount", model: "Dishonest Dealer (Faulty Weight)" };
         if (/of the selling price/.test(t))
           return { chapter: "Profit, Loss & Discount", model: "Gain/Loss as Fraction of SP" };
-        if (/successive|scheme|free|series/.test(t))
-          return { chapter: "Profit, Loss & Discount", model: "Successive Discounts & Free Articles" };
-        return { chapter: "Profit, Loss & Discount", model: "CP : MP Ratio & Markup-Discount" };
+        if (/buy.*get.*free|schemes|scheme/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Buy X Get Y Free & Discount Schemes" };
+        if (/successive discount|discount series|series discount/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Successive Discounts & Single Equivalent" };
+        if (/marked.*more|marked.*above|marked at.*discount|ratio of the cost price to marked|marked price of.*equal to/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "CP : MP Ratio & Markup-Discount" };
+        if (/passing through two hands|first dealer|second dealer/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Two-Hand / Chain Selling" };
+        if (/of his articles|half of them|damaged|water seepage|rest at/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Part-wise Selling & Weighted Profit" };
+        if (/two.*sold at|another keyboard|table and a sofa/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Same SP, Equal/Different % Gain & Loss" };
+        return { chapter: "Profit, Loss & Discount", model: "Basic CP-SP & Reverse Profit/Loss" };
       }
-      if (/election|voters|valid votes|invalid|income|expenditure|savings|consumption|salary/.test(t)) {
-        if (/election|voters/.test(t))
-          return { chapter: "Percentage & Election", model: "Multi-Step Election (Invalid + Non-Voters)" };
-        if (/income|expenditure|savings/.test(t))
+
+      // 9. Percentage & Election (8 Models)
+      if (/election|voters|valid votes|invalid|income|expenditure|savings|consumption|salary|constituency|literate|illiterate|misses the target|more than.*income/.test(t)) {
+        if (/three candidates|30% more votes than/.test(t))
+          return { chapter: "Percentage & Election", model: "3-Candidate & Vote-Share Elections" };
+        if (/election|voters|valid votes/.test(t))
+          return { chapter: "Percentage & Election", model: "Multi-Step Election (Not Voted + Invalid + % Valid)" };
+        if (/income|expenditure|savings|spending/.test(t))
           return { chapter: "Percentage & Election", model: "Income, Expenditure & Savings Shift" };
-        return { chapter: "Percentage & Election", model: "Price × Consumption = Expenditure" };
+        if (/consumption|tomatoes|rice and.*wheat/.test(t))
+          return { chapter: "Percentage & Election", model: "Price × Consumption = Expenditure" };
+        if (/constituency|literate|illiterate|employees.*decreased/.test(t))
+          return { chapter: "Percentage & Election", model: "Demographics, Gender & Literacy Splits" };
+        if (/first increased|twice successively|salary was increased|rose by/.test(t))
+          return { chapter: "Percentage & Election", model: "Successive % Increase / Decrease" };
+        if (/misses the target|score/.test(t))
+          return { chapter: "Percentage & Election", model: "Exam Marks, Pass/Fail & Population" };
+        return { chapter: "Percentage & Election", model: "Direct % Comparison & Fraction Conversion" };
       }
+
+      // 10. Time & Work / Pipes & Cisterns (8 Models)
       if (/pipe|cistern|tank|leak|emptied|fill|inlet|outlet/.test(t)) {
-        if (/leak|empty|emptied/.test(t))
+        if (/obstruction|5\/8|3\/5|reduced to/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Obstruction & Reduced Flow Rate" };
+        if (/before the tank|closed.*before|turned off/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Pipes Closing Before Overflow" };
+        if (/leak|empty|emptied|outlet/.test(t))
           return { chapter: "Time & Work / Pipes & Cisterns", model: "Inlet + Outlet Leak Problems" };
-        return { chapter: "Time & Work / Pipes & Cisterns", model: "Pipes Closing Before Overflow / Obstruction" };
+        if (/alternate/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Alternate Hours / Alternate Days" };
+        if (/times faster|times as fast|as quickly/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Efficiency Ratio & Multiplier (k Times Faster)" };
+        return { chapter: "Time & Work / Pipes & Cisterns", model: "Basic LCM Method (2 or 3 Workers/Pipes)" };
       }
-      if (/work|days|efficient|alternate|complete a job/.test(t)) {
-        return { chapter: "Time & Work / Pipes & Cisterns", model: "Efficiency Ratio & Alternate Hours/Days" };
+      if (/work|days|efficient|alternate|complete a job|printing/.test(t)) {
+        if (/alternate/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Alternate Hours / Alternate Days" };
+        if (/wages|men|women|hours\/day/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "MDH Chain Rule, Man-Woman-Boy & Wages" };
+        if (/leaves|left|before completion/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Joining & Leaving Before/After Completion" };
+        return { chapter: "Time & Work / Pipes & Cisterns", model: "Basic LCM Method (2 or 3 Workers/Pipes)" };
       }
-      if (/circular|race|thief|policeman|boat|stream|upstream|downstream|train|speed|km\/h|m\/s/.test(t)) {
+
+      // 11. Time, Speed & Distance / Races (8 Models)
+      if (/circular|race|thief|policeman|boat|stream|upstream|downstream|train|speed|km\/h|m\/s|motorboat|row/.test(t)) {
         if (/circular/.test(t))
-          return { chapter: "Time, Speed & Distance / Races", model: "Circular Track Meetings" };
-        if (/thief|policeman/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Circular Track Meetings (Same & Opposite)" };
+        if (/head-start|head start|beats him|race/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Linear Races (Head Start in Meters & Seconds)" };
+        if (/thief|policeman|police/.test(t))
           return { chapter: "Time, Speed & Distance / Races", model: "Policeman & Thief Chase" };
         if (/boat|stream|upstream|downstream|motorboat|row/.test(t))
-          return { chapter: "Time, Speed & Distance / Races", model: "Boats & Streams" };
-        return { chapter: "Time, Speed & Distance / Races", model: "Trains & Linear Races" };
+          return { chapter: "Time, Speed & Distance / Races", model: "Boats & Streams (Upstream & Downstream)" };
+        if (/train|platform/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Trains Crossing Pole, Platform & Moving Train" };
+        if (/average speed|initially at a speed/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Average Speed & Equal Distance Parts" };
+        if (/early|late|usual speed/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Early/Late Reaching & Speed-Time Inverse Ratio" };
+        return { chapter: "Time, Speed & Distance / Races", model: "Relative Speed & Stoppages" };
       }
-      if (/average|mean|replaced|mixture|mixed|litres|acid|milk|water|alcohol|solution/.test(t)) {
-        if (/mixed|mixture|acid|milk|alcohol|solution/.test(t))
-          return { chapter: "Average & Mixture", model: "Mixture & Alligation (Price / Concentration)" };
-        if (/replaced|squares|natural|sixteenth|10th/.test(t))
-          return { chapter: "Average & Mixture", model: "Overlapping / Replacement / Series" };
+
+      // 12. Average & Mixture (8 Models)
+      if (/average|mean|replaced|mixture|mixed|litres|acid|milk|water|alcohol|solution|consecutive/.test(t)) {
+        if (/mixed|mixture|acid|milk|alcohol|solution|tea powder|wheat/.test(t)) {
+          if (/added|how many litres|to be mixed/.test(t))
+            return { chapter: "Average & Mixture", model: "Adding/Removing One Component (Milk-Water)" };
+          return { chapter: "Average & Mixture", model: "Mixture & Alligation (Price & Concentration)" };
+        }
+        if (/replaced|joining|leaves/.test(t))
+          return { chapter: "Average & Mixture", model: "Inclusion, Exclusion & Replacement" };
+        if (/sixteenth|10th number|temperature/.test(t))
+          return { chapter: "Average & Mixture", model: "Overlapping Numbers & Temperature" };
+        if (/squares|natural numbers|consecutive|prime numbers lying/.test(t))
+          return { chapter: "Average & Mixture", model: "Number Series & Squares/Cubes Average" };
+        if (/batsman|matches|innings|misread/.test(t))
+          return { chapter: "Average & Mixture", model: "Wrong Entry & Batting/Bowling Average" };
         return { chapter: "Average & Mixture", model: "Weighted Average & Group Split" };
       }
-      if (/age|years ago|older|elder|ratio|proportional|coin|denomination|diamond|varies|invest/.test(t)) {
+
+      // 13. Ratio, Ages & Partnership (8 Models)
+      if (/age|years ago|older|elder|ratio|proportional|coin|denomination|notes|diamond|varies|invest|charity|marbles/.test(t)) {
         if (/coin|denomination|notes/.test(t))
           return { chapter: "Ratio, Ages & Partnership", model: "Coins & Denominations (Value vs Count)" };
-        if (/age|years ago|older|elder|born/.test(t))
+        if (/mayadevi|differ by.*years.*times as old|combined age/.test(t))
           return { chapter: "Ratio, Ages & Partnership", model: "Linked-Ratio Ages (2024 Signature)" };
-        return { chapter: "Ratio, Ages & Partnership", model: "Combining Ratios, Proportionals & Variation" };
+        if (/age|years ago|years back|older|elder|born/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Past-Future Ratio & Constant Difference" };
+        if (/mean proportional|fourth proportional|third proportional/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Mean, Third & Fourth Proportional" };
+        if (/varies|diamond/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Direct & Inverse Variation (Diamond Breaking)" };
+        if (/invest|charity|business/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Partnership (Capital × Time & Charity Split)" };
+        if (/incomes.*expenditures.*ratio|leave.*join/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Income-Expenditure Cross Multiplication" };
+        return { chapter: "Ratio, Ages & Partnership", model: "Combining & Balancing Ratios (A:B:C:D)" };
       }
-      return { chapter: "Algebra & Linear Equations", model: "x + 1/x Powers & Identities" };
+
+      return { chapter: "Algebra & Linear Equations", model: "Solving 2 & 3 Linear Equations" };
     }
 
     // ============================================================================
-    // 4. SPATIAL 2-COLUMN PDF EXTRACTOR + FALLBACK PARSER
+    // 4. UPGRADED 900-QUESTION FULL-CAPTURE PDF EXTRACTOR + SHIFT AUDIT
     // ============================================================================
     function reconstructSpatialPageText(items, viewportWidth) {
-      const midX = viewportWidth * 0.48;
+      const validItems = items.filter(it => it.str && it.str.trim());
+      if (validItems.length === 0) return "";
+
+      // Detect if page has wide table spans across center; otherwise split into 2 columns
+      const midX = viewportWidth * 0.485;
       const leftItems = [];
       const rightItems = [];
 
-      items.forEach(item => {
-        if (!item.str || !item.str.trim()) return;
+      validItems.forEach(item => {
         const x = item.transform[4];
         const y = item.transform[5];
         const entry = { str: item.str, x, y };
@@ -485,11 +477,10 @@
       });
 
       const sortColumn = (col) => {
-        // Sort top-to-bottom (higher Y is higher on PDF page)
         col.sort((a, b) => b.y - a.y);
         const lines = [];
         for (const item of col) {
-          const existingLine = lines.find(l => Math.abs(l.y - item.y) < 6);
+          const existingLine = lines.find(l => Math.abs(l.y - item.y) < 7);
           if (existingLine) {
             existingLine.items.push(item);
           } else {
@@ -513,43 +504,71 @@
       const shiftRegex = /SSC\s*CGL\s*Pre\.?\s*2024[,\s-]*(\d{1,2}\.\d{2}\.\d{4})\s*Shift\s*[-–]?\s*(\d)/gi;
       const shiftMatches = [...fullText.matchAll(shiftRegex)];
       const extracted = [];
+      const shiftAudit = {};
 
       const extractFromBlock = (block, shiftLabel) => {
-        // Normalize line breaks and option markers
+        if (!shiftAudit[shiftLabel]) shiftAudit[shiftLabel] = 0;
+
         const cleanBlock = block
           .replace(/---\s*PAGE\s*\d+\s*---/g, "\n")
           .replace(/Click here to follow[^\n]*/gi, "")
           .replace(/Maths Mania/gi, "")
           .replace(/mathsmaniassc/gi, "")
-          .replace(/mm\.abhishekrai/gi, "");
+          .replace(/mm\.abhishekrai/gi, "")
+          // Normalize OCR quirks like "20.If" -> "20. If", "Q.17" -> "17.", "(e)" -> "(c)"
+          .replace(/(\b(?:[1-9]|1\d|2[0-5]))\.([A-Za-z])/g, "$1. $2")
+          .replace(/\bQ\.?\s*([1-9]|1\d|2[0-5])\b/g, "$1.");
 
-        // Match questions starting with 1. to 25. (or Q.1 to Q.25)
-        const qRegex = /(?:^|\n)\s*(?:Q\.?\s*)?([1-9]|1\d|2[0-5])\.\s+([\s\S]*?)(?=(?:\n\s*(?:Q\.?\s*)?(?:[1-9]|1\d|2[0-5])\.\s)|$)/g;
+        // Match question numbers 1. to 25. at start of line or after option/solution boundary
+        const qRegex = /(?:^|\n|\s{2,})([1-9]|1\d|2[0-5])\.\s+([\s\S]*?)(?=(?:\n\s*(?:[1-9]|1\d|2[0-5])\.\s)|$)/g;
         let m;
+
         while ((m = qRegex.exec(cleanBlock)) !== null) {
           const qNo = parseInt(m[1], 10);
           const body = m[2].trim();
 
-          const optMatch = body.match(
-            /([\s\S]*?)\(\s*a\s*\)\s*([\s\S]*?)\(\s*b\s*\)\s*([\s\S]*?)\(\s*c\s*\)\s*([\s\S]*?)\(\s*d\s*\)\s*([\s\S]*)/i
+          // Support BOTH (a)(b)(c)(d) AND (1)(2)(3)(4) AND OCR (e) for (c)
+          let optMatch = body.match(
+            /([\s\S]*?)\(\s*a\s*\)\s*([\s\S]*?)\(\s*b\s*\)\s*([\s\S]*?)\(\s*[ce]\s*\)\s*([\s\S]*?)\(\s*d\s*\)\s*([\s\S]*)/i
           );
-          if (!optMatch) continue;
-
-          const qText = optMatch[1].replace(/\s+/g, " ").trim();
-          if (qText.length < 10) continue;
-
-          const cleanOpt = (s) => s.split(/Sol\./i)[0].replace(/\s+/g, " ").trim();
-          const optA = cleanOpt(optMatch[2]);
-          const optB = cleanOpt(optMatch[3]);
-          const optC = cleanOpt(optMatch[4]);
-          const optD_raw = optMatch[5];
-          const solMatch = optD_raw.match(/Sol\.?\s*\(\s*([a-d])\s*\)\s*([^\n]*)/i);
-          const optD = cleanOpt(optD_raw);
-
-          let ansIdx = 0;
-          if (solMatch) {
-            ansIdx = { a: 0, b: 1, c: 2, d: 3 }[solMatch[1].toLowerCase()] ?? 0;
+          if (!optMatch) {
+            optMatch = body.match(
+              /([\s\S]*?)\(\s*1\s*\)\s*([\s\S]*?)\(\s*2\s*\)\s*([\s\S]*?)\(\s*3\s*\)\s*([\s\S]*?)\(\s*4\s*\)\s*([\s\S]*)/i
+            );
           }
+
+          let qText = "";
+          let options = ["Option A", "Option B", "Option C", "Option D"];
+          let ansIdx = 0;
+          let solNote = "Apply the Model Formula & Shortcut banner above to solve step-by-step.";
+
+          if (optMatch) {
+            qText = optMatch[1].replace(/\s+/g, " ").trim();
+            const cleanOpt = (s) => s.split(/Sol\./i)[0].replace(/\s+/g, " ").trim();
+            options = [
+              cleanOpt(optMatch[2]) || "Option A",
+              cleanOpt(optMatch[3]) || "Option B",
+              cleanOpt(optMatch[4]) || "Option C",
+              cleanOpt(optMatch[5]) || "Option D"
+            ];
+            const solMatch = optMatch[5].match(/Sol\.?\s*\(\s*([a-d1-4])\s*\)\s*([^\n]*)/i);
+            if (solMatch) {
+              const key = solMatch[1].toLowerCase();
+              ansIdx = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 }[key] ?? 0;
+              solNote = `Verified PDF Key: (${key}) ${solMatch[2]?.trim() || ""} — Use the Model Formula banner above for the fast exam method.`;
+            }
+          } else {
+            // Second-Pass Recovery: capture question even if options got split across a table/page break
+            qText = body.split(/Sol\./i)[0].replace(/\s+/g, " ").trim();
+            const solFallback = body.match(/Sol\.?\s*\(\s*([a-d1-4])\s*\)\s*([^\n]*)/i);
+            if (solFallback) {
+              const key = solFallback[1].toLowerCase();
+              ansIdx = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 }[key] ?? 0;
+              solNote = `Verified PDF Key: (${key}) ${solFallback[2]?.trim() || ""}`;
+            }
+          }
+
+          if (qText.length < 12) continue;
 
           const { chapter, model } = classifyQuestion(qText);
           const uid = `2024-${shiftLabel.replace(/[^0-9S]/g, "")}-Q${qNo}-${extracted.length}`;
@@ -561,12 +580,11 @@
             chapter,
             model,
             question: qText,
-            options: [optA || "Option A", optB || "Option B", optC || "Option C", optD || "Option D"],
+            options,
             answer: ansIdx,
-            solution: solMatch
-              ? `Verified PDF Key: (${solMatch[1].toLowerCase()}) ${solMatch[2]?.trim() || ""} — Apply the Model Formula banner above for the 15-second shortcut.`
-              : "Apply the Model Formula & Shortcut banner above to solve step-by-step."
+            solution: solNote
           });
+          shiftAudit[shiftLabel]++;
         }
       };
 
@@ -580,12 +598,136 @@
           extractFromBlock(fullText.slice(startIdx, endIdx), shiftLabel);
         }
       } else {
-        // Fallback: extract all numbered questions even if shift headers were formatted differently
         extractFromBlock(fullText, "SSC CGL 2024 Pre (Imported)");
       }
 
-      return { extracted, shiftCount: shiftMatches.length };
+      return { extracted, shiftCount: shiftMatches.length, shiftAudit };
     }
+
+    // Curated Seed PYQs so the app works immediately before uploading the PDF
+    const SEED_QUESTIONS = [
+      {
+        id: "2024-09092024S1-Q1",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 1,
+        chapter: "Profit, Loss & Discount",
+        model: "Dishonest Dealer (Faulty Weight)",
+        question: "A grocer professes to sell rice at the cost price, but uses a fake weight of 870 g for 1 kg. Find his profit percentage (correct to two decimal places).",
+        options: ["11.11%", "14.94%", "15.11%", "18.21%"],
+        answer: 1,
+        solution: "Profit = 1000 - 870 = 130 g on actual weight 870 g. Profit% = (130 / 870) × 100 = 14.94%."
+      },
+      {
+        id: "2024-09092024S1-Q3",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 3,
+        chapter: "Time, Speed & Distance / Races",
+        model: "Circular Track Meetings (Same & Opposite)",
+        question: "In a circular race of 840 m, A and B start running in the same direction at the same time from the same point at the speeds of 6 m/s and 12 m/s, respectively. After how much time will they meet next?",
+        options: ["140 s", "40 s", "70 s", "20 s"],
+        answer: 0,
+        solution: "Same direction relative speed = 12 - 6 = 6 m/s. Time to meet next = 840 / 6 = 140 seconds."
+      },
+      {
+        id: "2024-09092024S1-Q4",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 4,
+        chapter: "Geometry",
+        model: "Parallel Chords & Perpendicular Distance from Center",
+        question: "Let O be the centre of the circle and AB and CD are two parallel chords on the same side of the radius. OP is perpendicular to AB and OQ is perpendicular to CD. If AB = 10 cm, CD = 24 cm and PQ = 7 cm, then the diameter (in cm) of the circle is equal to:",
+        options: ["24", "13", "12", "26"],
+        answer: 3,
+        solution: "Half-chords are 5 cm and 12 cm. Distance PQ = 7 cm (12 - 5 = 7) → Pythagorean triplet 5, 12, 13 → Radius = 13 cm → Diameter = 26 cm."
+      },
+      {
+        id: "2024-09092024S1-Q9",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 9,
+        chapter: "Ratio, Ages & Partnership",
+        model: "Coins & Denominations (Value vs Count)",
+        question: "R pays ₹100 to P with ₹5, ₹2 and ₹1 coins. The total number of coins used for paying are 40. What is the number of coins of denomination ₹5 in the payment?",
+        options: ["13", "17", "16", "18"],
+        answer: 0,
+        solution: "x + y + z = 40 and 5x + 2y + z = 100 → 4x + y = 60. Testing options: x = 13 gives y = 8, z = 19."
+      },
+      {
+        id: "2024-09092024S1-Q12",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 12,
+        chapter: "Percentage & Election",
+        model: "Multi-Step Election (Not Voted + Invalid + % Valid)",
+        question: "In an election between two candidates, y% of the voters did not vote. 10% of the votes cast were declared invalid, while all the valid votes were cast in favour of either of the two candidates. The candidate who got 59.375% of the valid votes cast was declared elected by 2484 votes. If the number of people eligible to vote in that election was 16,000, what is the value of y?",
+        options: ["8", "8.4", "7.5", "7.2"],
+        answer: 0,
+        solution: "59.375% = 19/32. Margin = 6/32 = 3/16 of valid votes = 2484 → Valid = 13,248 → Cast = 13,248 / 0.9 = 14,720 → Not voted = 1280 → y = 8%."
+      },
+      {
+        id: "2024-09092024S1-Q17",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 17,
+        chapter: "Geometry",
+        model: "Direct & Transverse Common Tangents",
+        question: "The distance between the centres of two circles of radii 22 cm and 10 cm is 37 cm. If the points of contact of a direct common tangent to these circles are M and Q, then find the length of the line segment MQ.",
+        options: ["39 cm", "29 cm", "35 cm", "25 cm"],
+        answer: 2,
+        solution: "DCT = √[37² - (22 - 10)²] = √[37² - 12²] = 35 cm (12-35-37 triplet)."
+      },
+      {
+        id: "2024-09092024S1-Q25",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 25,
+        chapter: "Simple & Compound Interest",
+        model: "2-Year Partial Principal Repayment (2024 Special)",
+        question: "Mohan borrows a sum of ₹4,22,092 at the rate of 20% per annum simple interest. At the end of the first year, he repays ₹21,679 towards return of principal amount borrowed. If Mohan clears all pending dues at the end of the second year, including interest payment that accrued during the first year, how much does he pay (in ₹) at the end of the second year?",
+        options: ["561347", "564914", "558380", "556367"],
+        answer: 1,
+        solution: "Year 1 SI = 84418.4. Remaining P2 = 422092 - 21679 = 400413. Year 2 SI = 80082.6. Total due = 400413 + 84418.4 + 80082.6 = ₹5,64,914."
+      },
+      {
+        id: "2024-09092024S2-Q9",
+        shift: "09.09.2024 Shift - 2",
+        qNo: 9,
+        chapter: "Average & Mixture",
+        model: "Overlapping Numbers & Temperature",
+        question: "The average temperature of a city for the first sixteen days of January is 22°C, and the average temperature for the last sixteen days of the same month is 26°C. If the average temperature for the entire month is 24°C, what is the temperature on the sixteenth day?",
+        options: ["23°C", "24°C", "25°C", "22°C"],
+        answer: 1,
+        solution: "Deviation method: 16(-2) + 16(+2) = 0 → 16th day temp = 24 + 0 = 24°C."
+      },
+      {
+        id: "2024-10092024S1-Q11",
+        shift: "10.09.2024 Shift - 1",
+        qNo: 11,
+        chapter: "Ratio, Ages & Partnership",
+        model: "Linked-Ratio Ages (2024 Signature)",
+        question: "The ages of two friends, Ram and Ravi, differ by 7 years. Ram's mother Mayadevi is three times as old as Ram, and Ravi is four times as old as his brother Soham. The ages of Mayadevi and Soham differ by 65 years. Find the age of Mayadevi (in years).",
+        options: ["45", "69", "36", "85"],
+        answer: 1,
+        solution: "Let Soham = y → Ravi = 4y → Ram = 4y + 7 → Mayadevi = 12y + 21. (12y + 21) - y = 65 → 11y = 44 → y = 4 → Mayadevi = 69 years."
+      },
+      {
+        id: "2024-10092024S3-Q8",
+        shift: "10.09.2024 Shift - 3",
+        qNo: 8,
+        chapter: "Average & Mixture",
+        model: "Number Series & Squares/Cubes Average",
+        question: "The average of the squares of the first 45 natural numbers is:",
+        options: ["699.67", "697.67", "696.67", "698.67"],
+        answer: 1,
+        solution: "Formula: (n + 1)(2n + 1) / 6 = (46 × 91) / 6 = 4186 / 6 = 697.67."
+      },
+      {
+        id: "2024-18092024S2-Q19",
+        shift: "18.09.2024 Shift - 2",
+        qNo: 19,
+        chapter: "Average & Mixture",
+        model: "Inclusion, Exclusion & Replacement",
+        question: "The average weight of 10 students is increased by half a kg when one of the students weighing 51 kg is replaced by a new student. Find the weight of the new student.",
+        options: ["45 kg", "56 kg", "66 kg", "75 kg"],
+        answer: 1,
+        solution: "New weight = Old weight + (Total count × ΔAvg) = 51 + (10 × 0.5) = 56 kg."
+      }
+    ];
 
     // ============================================================================
     // 5. MAIN STUDIO APPLICATION
@@ -646,6 +788,7 @@
       const [statusToast, setStatusToast] = useState("");
       const [pasteModalOpen, setPasteModalOpen] = useState(false);
       const [rawPasteText, setRawPasteText] = useState("");
+      const [auditModalOpen, setAuditModalOpen] = useState(false);
 
       // Firebase & Magic Share State
       const [fbModalOpen, setFbModalOpen] = useState(false);
@@ -876,13 +1019,17 @@
             fullText += `\n--- PAGE ${p} ---\n` + pageText;
           }
 
-          setStatusToast("Auto-classifying extracted questions into 13 chapters & 43 models...");
+          setStatusToast("Auto-classifying extracted questions into 13 chapters & 104 models...");
           const { extracted, shiftCount } = parseExtractedTextToQuestions(fullText);
 
           if (extracted.length > 0) {
             const map = new Map();
             extracted.forEach(item => map.set(item.id, item));
-            SEED_QUESTIONS.forEach(item => map.set(item.id, item));
+            SEED_QUESTIONS.forEach(item => {
+              const existingKey = Array.from(map.keys()).find(k => k.startsWith(`2024-${item.shift.replace(/[^0-9S]/g, "")}-Q${item.qNo}-`));
+              if (existingKey) map.delete(existingKey);
+              map.set(item.id, item);
+            });
             const merged = Array.from(map.values());
 
             setQuestions(merged);
@@ -891,7 +1038,7 @@
               setStatusToast(`Syncing ${merged.length} questions to Firebase (${fbStatus})...`);
               await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
             }
-            setStatusToast(`Success! Extracted & segregated ${merged.length} PYQs across ${shiftCount || "all"} shifts.`);
+            setStatusToast(`Success! Extracted & segregated ${merged.length} PYQs across ${shiftCount || "all"} shifts into 104 models.`);
           } else {
             setStatusToast("0 text items found — if this PDF is image-only scanned, use 'Paste Text' or export OCR text.");
           }
@@ -945,6 +1092,19 @@
       useEffect(() => {
         setFocusIndex(0);
       }, [selectedChapter, selectedModel, selectedShift, showBookmarksOnly, searchQuery]);
+
+      const displayedQuestions = useMemo(() => {
+        if (cardLayout === "FOCUS") {
+          return filteredQuestions.length > 0 ? [filteredQuestions[Math.min(focusIndex, filteredQuestions.length - 1)]] : [];
+        }
+        return filteredQuestions;
+      }, [cardLayout, filteredQuestions, focusIndex]);
+
+      const formatTime = (sec) => {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      };
 
       const activeShortcut = useMemo(() => {
         if (selectedChapter !== "ALL" && selectedModel !== "ALL") {
@@ -1031,19 +1191,15 @@
         }
       };
 
-      const formatTime = (sec) => {
-        const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      };
+          const totalModelsCount = Object.values(SYLLABUS_MODELS).reduce((acc, m) => acc + Object.keys(m).length, 0);
 
-      const displayedQuestions = useMemo(() => {
-        if (cardLayout === "FOCUS" && filteredQuestions.length > 0) {
-          const safeIdx = Math.min(focusIndex, filteredQuestions.length - 1);
-          return [filteredQuestions[safeIdx]];
-        }
-        return filteredQuestions;
-      }, [cardLayout, filteredQuestions, focusIndex]);
+      const shiftAuditSummary = useMemo(() => {
+        const counts = {};
+        questions.forEach(q => {
+          counts[q.shift] = (counts[q.shift] || 0) + 1;
+        });
+        return Object.entries(counts).sort((a, b) => a[0].localeCompare(b[0]));
+      }, [questions]);
 
       return (
         <div className="min-h-screen flex flex-col">
@@ -1060,14 +1216,18 @@
                 <div>
                   <div className="flex items-center gap-2">
                     <h1 className="text-base md:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                      SSC CGL 2024 <span className="text-indigo-600 dark:text-indigo-400">Quant Studio</span>
+                      SSC CGL 2024 <span className="text-indigo-600 dark:text-indigo-400">Quant Engine</span>
                     </h1>
-                    <span className="px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800">
-                      {questions.length} PYQs
-                    </span>
+                    <button
+                      onClick={() => setAuditModalOpen(true)}
+                      className="px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800 hover:bg-indigo-100 transition"
+                      title="Click to inspect shift-by-shift extraction counts"
+                    >
+                      {questions.length} PYQs • Audit ↗
+                    </button>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    13 Chapters • 43 Exam Models • {Object.values(bookmarked).filter(Boolean).length} Saved
+                    13 Chapters • {totalModelsCount} Exam Models • {Object.values(bookmarked).filter(Boolean).length} Saved
                   </p>
                 </div>
               </div>
@@ -1323,7 +1483,7 @@
                   <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                     <div className="text-xs font-bold uppercase text-slate-400">Total PYQ Bank</div>
                     <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{questions.length}</div>
-                    <div className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">13 Chapters • 43 Models</div>
+                    <div className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">13 Chapters • {totalModelsCount} Models</div>
                   </div>
                   <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
                     <div className="text-xs font-bold uppercase text-slate-400">Attempted</div>
@@ -1758,6 +1918,53 @@
                   >
                     Parse & Classify
                   </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ===================================================================== */}
+          {/* MODAL 4: SHIFT-BY-SHIFT EXTRACTION AUDIT DRAWER                       */}
+          {/* ===================================================================== */}
+          {auditModalOpen && (
+            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h2 className="text-base font-extrabold">36-Shift Extraction Coverage Audit</h2>
+                    <p className="text-xs text-slate-500">
+                      Total Loaded: <strong>{questions.length} PYQs</strong> across <strong>{shiftAuditSummary.length} Shifts</strong>
+                    </p>
+                  </div>
+                  <button onClick={() => setAuditModalOpen(false)} className="text-slate-400 hover:text-slate-700 font-bold">
+                    ✕
+                  </button>
+                </div>
+
+                <div className="overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 pr-1">
+                  {shiftAuditSummary.map(([shiftName, cnt]) => (
+                    <button
+                      key={shiftName}
+                      onClick={() => {
+                        setSelectedShift(shiftName);
+                        setSelectedChapter("ALL");
+                        setSelectedModel("ALL");
+                        setAuditModalOpen(false);
+                      }}
+                      className="text-left p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 hover:border-indigo-500 flex items-center justify-between transition"
+                    >
+                      <span className="text-xs font-medium truncate pr-2">{shiftName}</span>
+                      <span
+                        className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full ${
+                          cnt >= 23
+                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                            : "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
+                        }`}
+                      >
+                        {cnt}/25
+                      </span>
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
