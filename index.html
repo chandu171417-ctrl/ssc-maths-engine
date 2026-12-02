@@ -194,8 +194,8 @@
         throw new Error("No Gemini API Key found. Open 'Local Mode / Cloud' in the top-right bar and paste your free Google AI Studio key.");
       }
 
-      // Use gemini-2.5-flash first (higher free-tier RPM/TPM quota), falling back to gemini-2.0-flash if rate-limited
-      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      // Use current active Gemini models (gemini-2.5-flash / 2.0-flash were retired for new API keys)
+      const models = ["gemini-3-flash-preview", "gemini-2.5-flash-lite"];
       const parts = [{ text: promptText }];
       if (base64Png) {
         parts.push({
