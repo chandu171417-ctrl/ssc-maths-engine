@@ -782,6 +782,7 @@
       const [selectedShift, setSelectedShift] = useState("ALL");
       const [searchQuery, setSearchQuery] = useState("");
       const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
+      const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
       // PDF & Text Import State
       const [isParsing, setIsParsing] = useState(false);
@@ -1206,10 +1207,19 @@
           {/* ===================================================================== */}
           {/* TOP COMMAND STUDIO BAR                                                */}
           {/* ===================================================================== */}
-          <header className="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+          <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
               {/* Brand & Live Counter */}
               <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
+                  className="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition"
+                  title="Toggle Chapters Sidebar"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
                 <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-xl shadow-sm">
                   Σ
                 </div>
@@ -1294,273 +1304,348 @@
           )}
 
           {/* ===================================================================== */}
-          {/* HORIZONTAL CHAPTER TABS & MODE SWITCHER                               */}
+          {/* COMPACT TOP FILTER & MODE BAR                                         */}
           {/* ===================================================================== */}
           <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-            <div className="max-w-7xl mx-auto px-4 pt-3 pb-2 space-y-3">
-              {/* Top Row: View Mode Switcher + Search + Shift Filter */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <button
-                    onClick={() => { setActiveView("PRACTICE"); setExamSubmitted(false); }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                      activeView === "PRACTICE"
-                        ? "bg-white dark:bg-slate-950 text-indigo-600 dark:text-indigo-400 shadow-sm"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    Model Practice
-                  </button>
-                  <button
-                    onClick={() => { setActiveView("EXAM"); setExamSubmitted(false); setExamSeconds(3600); }}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                      activeView === "EXAM"
-                        ? "bg-amber-500 text-white shadow-sm"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    TCS Mock (+2 / -0.5)
-                  </button>
-                  <button
-                    onClick={() => setActiveView("ANALYTICS")}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                      activeView === "ANALYTICS"
-                        ? "bg-indigo-600 text-white shadow-sm"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    }`}
-                  >
-                    Weak-Model Analytics
-                  </button>
-                </div>
-
-                {/* Search, Shift & Layout Controls */}
-                <div className="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={e => setSearchQuery(e.target.value)}
-                    placeholder="Search keyword (e.g., 870 g, chord, circular)..."
-                    className="w-full sm:w-56 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500"
-                  />
-
-                  <select
-                    value={selectedShift}
-                    onChange={e => setSelectedShift(e.target.value)}
-                    className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-indigo-500"
-                  >
-                    {shifts.map(s => (
-                      <option key={s} value={s}>
-                        {s === "ALL" ? `All Shifts (${shifts.length - 1})` : s}
-                      </option>
-                    ))}
-                  </select>
-
-                  <button
-                    onClick={() => setShowBookmarksOnly(!showBookmarksOnly)}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
-                      showBookmarksOnly
-                        ? "bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300"
-                        : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
-                    }`}
-                  >
-                    {showBookmarksOnly ? "★ Saved Only" : "☆ Saved"}
-                  </button>
-
-                  {activeView !== "ANALYTICS" && (
-                    <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                      <button
-                        onClick={() => setCardLayout("FEED")}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                          cardLayout === "FEED"
-                            ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm"
-                            : "text-slate-500"
-                        }`}
-                      >
-                        List View
-                      </button>
-                      <button
-                        onClick={() => setCardLayout("FOCUS")}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                          cardLayout === "FOCUS"
-                            ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm"
-                            : "text-slate-500"
-                        }`}
-                      >
-                        1-by-1 Card
-                      </button>
-                    </div>
-                  )}
-                </div>
+            <div className="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              {/* View Mode Switcher */}
+              <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+                <button
+                  onClick={() => { setActiveView("PRACTICE"); setExamSubmitted(false); }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeView === "PRACTICE"
+                      ? "bg-white dark:bg-slate-950 text-indigo-600 dark:text-indigo-400 shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  Model Practice
+                </button>
+                <button
+                  onClick={() => { setActiveView("EXAM"); setExamSubmitted(false); setExamSeconds(3600); }}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeView === "EXAM"
+                      ? "bg-amber-500 text-white shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  TCS Mock (+2 / -0.5)
+                </button>
+                <button
+                  onClick={() => setActiveView("ANALYTICS")}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeView === "ANALYTICS"
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                  }`}
+                >
+                  Weak-Model Analytics
+                </button>
               </div>
 
-              {/* Horizontal Chapter Strip */}
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              {/* Search, Shift & Layout Controls */}
+              <div className="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Search keyword (e.g., 870 g, chord, circular)..."
+                  className="w-full sm:w-56 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-500"
+                />
+
+                <select
+                  value={selectedShift}
+                  onChange={e => setSelectedShift(e.target.value)}
+                  className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-indigo-500"
+                >
+                  {shifts.map(s => (
+                    <option key={s} value={s}>
+                      {s === "ALL" ? `All Shifts (${shifts.length - 1})` : s}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  onClick={() => setShowBookmarksOnly(!showBookmarksOnly)}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
+                    showBookmarksOnly
+                      ? "bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300"
+                      : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                  }`}
+                >
+                  {showBookmarksOnly ? "★ Saved Only" : "☆ Saved"}
+                </button>
+
+                {activeView !== "ANALYTICS" && (
+                  <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                    <button
+                      onClick={() => setCardLayout("FEED")}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                        cardLayout === "FEED"
+                          ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      List View
+                    </button>
+                    <button
+                      onClick={() => setCardLayout("FOCUS")}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                        cardLayout === "FOCUS"
+                          ? "bg-white dark:bg-slate-950 text-slate-900 dark:text-white shadow-sm"
+                          : "text-slate-500"
+                      }`}
+                    >
+                      1-by-1 Card
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* ===================================================================== */}
+          {/* SIDEBAR + MAIN CONTENT WORKSPACE                                      */}
+          {/* ===================================================================== */}
+          <div className="flex-1 max-w-7xl w-full mx-auto flex relative">
+            {/* Mobile Drawer Backdrop */}
+            {mobileSidebarOpen && (
+              <div
+                onClick={() => setMobileSidebarOpen(false)}
+                className="fixed inset-0 z-30 bg-black/50 backdrop-blur-xs lg:hidden"
+              />
+            )}
+
+            {/* Left Side Menu: Chapters & Collapsible Models */}
+            <aside
+              className={`fixed lg:sticky top-0 lg:top-[113px] left-0 z-40 lg:z-10 w-80 shrink-0 h-screen lg:h-[calc(100vh-113px)] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-200 ease-out ${
+                mobileSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+              }`}
+            >
+              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Syllabus Navigator
+                  </span>
+                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    13 Chapters • {totalModelsCount} Models
+                  </div>
+                </div>
+                <button
+                  onClick={() => setMobileSidebarOpen(false)}
+                  className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
                 {chapters.map(ch => {
                   const count =
                     ch === "ALL"
                       ? questions.length
                       : questions.filter(q => q.chapter === ch).length;
-                  const active = selectedChapter === ch;
+                  const isActiveChapter = selectedChapter === ch;
+                  const chapterModels = ch !== "ALL" ? Object.keys(SYLLABUS_MODELS[ch] || {}) : [];
 
                   return (
-                    <button
-                      key={ch}
-                      onClick={() => {
-                        setSelectedChapter(ch);
-                        setSelectedModel("ALL");
-                        if (activeView === "ANALYTICS") setActiveView("PRACTICE");
-                      }}
-                      className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-2 ${
-                        active
-                          ? "bg-indigo-600 border-indigo-600 text-white shadow-sm"
-                          : "bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-indigo-400"
-                      }`}
-                    >
-                      <span>{ch === "ALL" ? "All Chapters" : ch}</span>
-                      <span
-                        className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                          active
-                            ? "bg-white/20 text-white"
-                            : "bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+                    <div key={ch} className="space-y-1">
+                      <button
+                        onClick={() => {
+                          setSelectedChapter(ch);
+                          setSelectedModel("ALL");
+                          if (activeView === "ANALYTICS") setActiveView("PRACTICE");
+                          if (ch === "ALL") setMobileSidebarOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-between gap-2 ${
+                          isActiveChapter
+                            ? "bg-indigo-600 text-white shadow-sm"
+                            : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80"
                         }`}
                       >
-                        {count}
-                      </span>
-                    </button>
+                        <div className="flex items-center gap-2 min-w-0">
+                          {ch !== "ALL" && (
+                            <span className="text-[10px] opacity-80 shrink-0">
+                              {isActiveChapter ? "▾" : "▸"}
+                            </span>
+                          )}
+                          <span className="truncate">{ch === "ALL" ? "All Chapters (Complete Bank)" : ch}</span>
+                        </div>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full shrink-0 ${
+                            isActiveChapter
+                              ? "bg-white/20 text-white"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+
+                      {/* Nested Models Accordion inside Side Menu */}
+                      {isActiveChapter && ch !== "ALL" && (
+                        <div className="ml-3 pl-2.5 border-l-2 border-indigo-200 dark:border-indigo-900 space-y-1 py-1">
+                          <button
+                            onClick={() => {
+                              setSelectedModel("ALL");
+                              setMobileSidebarOpen(false);
+                            }}
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition flex items-center justify-between ${
+                              selectedModel === "ALL"
+                                ? "bg-indigo-50 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300 font-bold"
+                                : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                            }`}
+                          >
+                            <span>All {chapterModels.length} Models</span>
+                            <span className="font-mono text-[10px] opacity-75">{count}</span>
+                          </button>
+
+                          {chapterModels.map((mod, mIdx) => {
+                            const mCount = questions.filter(
+                              q => q.chapter === ch && q.model === mod
+                            ).length;
+                            const isActiveMod = selectedModel === mod;
+
+                            return (
+                              <button
+                                key={mod}
+                                onClick={() => {
+                                  setSelectedModel(mod);
+                                  setMobileSidebarOpen(false);
+                                }}
+                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] transition flex items-start justify-between gap-2 ${
+                                  isActiveMod
+                                    ? "bg-indigo-50 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300 font-bold ring-1 ring-indigo-300 dark:ring-indigo-800"
+                                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                                }`}
+                              >
+                                <span className="leading-snug">
+                                  <span className="font-mono text-[10px] opacity-60 mr-1">M{mIdx + 1}.</span>
+                                  {mod}
+                                </span>
+                                <span
+                                  className={`font-mono text-[10px] px-1.5 py-0.2 rounded shrink-0 mt-0.5 ${
+                                    isActiveMod
+                                      ? "bg-indigo-600 text-white"
+                                      : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                                  }`}
+                                >
+                                  {mCount}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
               </div>
+            </aside>
 
-              {/* Sub-Model Pills Row (when a specific chapter is chosen) */}
-              {selectedChapter !== "ALL" && (
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-slate-100 dark:border-slate-800">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">
-                    Models:
+            {/* Main Content Area */}
+            <main className="flex-1 min-w-0 px-4 md:px-6 py-5 space-y-5">
+              {/* Active Breadcrumb Header */}
+              {activeView !== "ANALYTICS" && (
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 shadow-xs">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <button
+                      onClick={() => setMobileSidebarOpen(true)}
+                      className="lg:hidden font-bold text-indigo-600 dark:text-indigo-400 mr-1 underline"
+                    >
+                      Chapters ▾
+                    </button>
+                    <span className="font-bold text-slate-800 dark:text-slate-200">
+                      {selectedChapter === "ALL" ? "All 13 Chapters" : selectedChapter}
+                    </span>
+                    {selectedModel !== "ALL" && (
+                      <>
+                        <span className="text-slate-400">/</span>
+                        <span className="font-bold text-indigo-600 dark:text-indigo-400">{selectedModel}</span>
+                      </>
+                    )}
+                  </div>
+                  <span className="text-xs font-mono font-semibold text-slate-500">
+                    Showing {filteredQuestions.length} PYQs
                   </span>
-                  <button
-                    onClick={() => setSelectedModel("ALL")}
-                    className={`shrink-0 px-3 py-1 rounded-lg text-xs font-semibold transition ${
-                      selectedModel === "ALL"
-                        ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
-                    }`}
-                  >
-                    All ({questions.filter(q => q.chapter === selectedChapter).length})
-                  </button>
-                  {Object.keys(SYLLABUS_MODELS[selectedChapter] || {}).map(mod => {
-                    const mCount = questions.filter(
-                      q => q.chapter === selectedChapter && q.model === mod
-                    ).length;
-                    const activeMod = selectedModel === mod;
-                    return (
-                      <button
-                        key={mod}
-                        onClick={() => setSelectedModel(mod)}
-                        className={`shrink-0 px-3 py-1 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
-                          activeMod
-                            ? "bg-indigo-50 dark:bg-indigo-950 border-indigo-500 text-indigo-700 dark:text-indigo-300"
-                            : "bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-indigo-400"
-                        }`}
-                      >
-                        <span>{mod}</span>
-                        <span className="text-[10px] font-mono opacity-75">({mCount})</span>
-                      </button>
-                    );
-                  })}
                 </div>
               )}
-            </div>
-          </div>
 
-          {/* ===================================================================== */}
-          {/* MAIN CONTENT CONTAINER                                                */}
-          {/* ===================================================================== */}
-          <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
-            {activeView === "ANALYTICS" ? (
-              /* VIEW 3: ACCURACY & WEAK-MODEL TRACKER */
-              <div className="space-y-6">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                    <div className="text-xs font-bold uppercase text-slate-400">Total PYQ Bank</div>
-                    <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">{questions.length}</div>
-                    <div className="text-xs text-indigo-600 dark:text-indigo-400 mt-1">13 Chapters • {totalModelsCount} Models</div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                    <div className="text-xs font-bold uppercase text-slate-400">Attempted</div>
-                    <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">{analytics.totalAttempted}</div>
-                    <div className="text-xs text-slate-500 mt-1">
-                      {questions.length ? Math.round((analytics.totalAttempted / questions.length) * 100) : 0}% Coverage
+              {activeView === "ANALYTICS" ? (
+                <div className="space-y-6 pb-12">
+                  {/* Overall Summary Cards */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                      <div className="text-xs text-slate-500 font-semibold">Total Attempted</div>
+                      <div className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+                        {analytics.totalAttempted} <span className="text-xs font-normal text-slate-400">/ {questions.length}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                    <div className="text-xs font-bold uppercase text-slate-400">Accuracy</div>
-                    <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
-                      {analytics.totalAttempted
-                        ? Math.round((analytics.totalCorrect / analytics.totalAttempted) * 100)
-                        : 0}%
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                      <div className="text-xs text-slate-500 font-semibold">Correct Answers</div>
+                      <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
+                        {analytics.totalCorrect}
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-500 mt-1">
-                      {analytics.totalCorrect} Right / {analytics.totalAttempted - analytics.totalCorrect} Wrong
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                      <div className="text-xs text-slate-500 font-semibold">Overall Accuracy</div>
+                      <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400 mt-1">
+                        {analytics.totalAttempted > 0
+                          ? Math.round((analytics.totalCorrect / analytics.totalAttempted) * 100)
+                          : 0}%
+                      </div>
                     </div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
-                    <div className="text-xs font-bold uppercase text-slate-400">Bookmarked</div>
-                    <div className="text-2xl font-black text-amber-500 mt-1">
-                      {Object.values(bookmarked).filter(Boolean).length}
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                      <div className="text-xs text-slate-500 font-semibold">Saved for Revision</div>
+                      <div className="text-2xl font-black text-amber-500 mt-1">
+                        {Object.values(bookmarked).filter(Boolean).length}
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-500 mt-1">Saved for final revision</div>
-                  </div>
-                </div>
-
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-base font-extrabold">Chapter & Model Mastery Matrix</h2>
-                    <button
-                      onClick={() => setUserAnswers({})}
-                      className="text-xs font-semibold text-rose-600 hover:underline"
-                    >
-                      Reset Attempt History
-                    </button>
                   </div>
 
+                  {/* Chapter & Model Breakdown */}
                   <div className="space-y-4">
-                    {Object.entries(analytics.chapterBreakdown).map(([chName, chData]) => {
-                      const acc = chData.attempted ? Math.round((chData.correct / chData.attempted) * 100) : 0;
+                    {Object.entries(analytics.chapterBreakdown).map(([ch, chData]) => {
+                      const chAcc = chData.attempted > 0 ? Math.round((chData.correct / chData.attempted) * 100) : 0;
                       return (
-                        <div key={chName} className="border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                        <div
+                          key={ch}
+                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3"
+                        >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                              <h3 className="text-sm font-bold">{chName}</h3>
+                              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">{ch}</h3>
                               <p className="text-xs text-slate-500">
-                                {chData.total} PYQs • {chData.attempted} Solved • {acc}% Accuracy
+                                {chData.total} PYQs • {chData.correct}/{chData.attempted} Solved ({chAcc}% Accuracy)
                               </p>
                             </div>
                             <button
                               onClick={() => {
-                                setSelectedChapter(chName);
+                                setSelectedChapter(ch);
                                 setSelectedModel("ALL");
                                 setActiveView("PRACTICE");
                               }}
-                              className="text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 px-3 py-1.5 rounded-lg hover:bg-indigo-100"
+                              className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
                             >
                               Practice Chapter →
                             </button>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
                             {Object.entries(chData.models).map(([mName, mData]) => {
-                              const mAcc = mData.attempted ? Math.round((mData.correct / mData.attempted) * 100) : 0;
+                              const mAcc = mData.attempted > 0 ? Math.round((mData.correct / mData.attempted) * 100) : 0;
                               return (
                                 <button
                                   key={mName}
                                   onClick={() => {
-                                    setSelectedChapter(chName);
+                                    setSelectedChapter(ch);
                                     setSelectedModel(mName);
                                     setActiveView("PRACTICE");
                                   }}
-                                  className="text-left bg-slate-50 dark:bg-slate-800/60 hover:bg-indigo-50/50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2.5 flex items-center justify-between gap-2 transition"
+                                  className="text-left p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 flex items-center justify-between gap-2 transition"
                                 >
-                                  <span className="text-xs font-medium truncate">{mName}</span>
+                                  <span className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
+                                    {mName}
+                                  </span>
                                   <span className="text-[11px] font-mono text-slate-500 shrink-0">
                                     {mData.total}Q • {mData.correct}/{mData.attempted} ({mAcc}%)
                                   </span>
@@ -1573,8 +1658,7 @@
                     })}
                   </div>
                 </div>
-              </div>
-            ) : (
+              ) : (
               <>
                 {/* TIMED TCS iON EXAM HEADER */}
                 {activeView === "EXAM" && (
@@ -1765,7 +1849,8 @@
                 )}
               </>
             )}
-          </main>
+            </main>
+          </div>
 
           {/* ===================================================================== */}
           {/* MODAL 1: 1-CLICK MAGIC SHARE LINK FOR STUDY FRIEND                    */}
