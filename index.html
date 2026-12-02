@@ -856,6 +856,7 @@
       const [aiUseOnPdf, setAiUseOnPdf] = useState(true);
       const [fixingQuestionId, setFixingQuestionId] = useState(null);
       const [isGeneratingDrill, setIsGeneratingDrill] = useState(false);
+      const [isBatchVerifying, setIsBatchVerifying] = useState(false);
 
       // Exam Mode State
       const [examSeconds, setExamSeconds] = useState(3600);
@@ -1037,6 +1038,16 @@
       async function handlePdfUpload(e) {
         const file = e.target.files?.[0];
         if (!file) return;
+
+        // Prevent silent fallback to inaccurate regex on Vercel if no API key is configured
+        const isCanvasEnv = window.location.hostname.includes("googleusercontent") || window.location.hostname.includes("localhost");
+        if (aiUseOnPdf && !geminiApiKey.trim() && !isCanvasEnv) {
+          setFbModalOpen(true);
+          setFbError("Please paste your free Google AI Studio Gemini API Key first so AI can accurately solve and verify all answers (instead of falling back to basic regex).");
+          e.target.value = "";
+          return;
+        }
+
         setIsParsing(true);
         setStatusToast("Loading PDF into extraction engine...");
 
@@ -1058,7 +1069,7 @@
           let detectedShifts = 0;
 
           if (aiUseOnPdf) {
-            // AI-Powered Batch Page Reconstruction & Model Segregation
+            // AI-Powered Batch Page Reconstruction & Math Verification
             const taxonomySummary = Object.entries(SYLLABUS_MODELS)
               .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
               .join("\n");
@@ -1074,63 +1085,61 @@
                   model: { type: "STRING" },
                   question: { type: "STRING" },
                   options: { type: "ARRAY", items: { type: "STRING" } },
-                  answer: { type: "INTEGER" },
+                  stepByStepWork: { type: "STRING" },
+                  correctOptionLetter: { type: "STRING" },
                   solution: { type: "STRING" }
                 },
-                required: ["shift", "qNo", "chapter", "model", "question", "options", "answer", "solution"]
+                required: ["shift", "qNo", "chapter", "model", "question", "options", "stepByStepWork", "correctOptionLetter", "solution"]
               }
             };
 
             let activeShift = "09.09.2024 Shift - 1";
-            // Process in 2-page batches for fast, high-accuracy extraction
-            for (let i = 0; i < pageTexts.length; i += 2) {
-              const batch = pageTexts.slice(i, i + 2);
-              const batchRaw = batch.map(b => `=== PAGE ${b.pageNum} ===\n${b.text}`).join("\n\n");
-              if (batchRaw.trim().length < 60) continue;
+            // Process 1 page at a time for maximum mathematical accuracy and zero truncation
+            for (let i = 0; i < pageTexts.length; i++) {
+              const pageObj = pageTexts[i];
+              if (pageObj.text.trim().length < 60) continue;
 
-              setStatusToast(`✨ Gemini AI framing & classifying Pages ${batch[0].pageNum}–${batch[batch.length - 1].pageNum} of ${pdf.numPages}...`);
+              setStatusToast(`✨ Gemini AI solving & classifying Page ${pageObj.pageNum} of ${pdf.numPages}...`);
 
-              const prompt = `You are an expert SSC CGL Mathematics exam editor. Extract EVERY math question from these raw 2-column PDF pages cleanly.
+              const prompt = `You are a gold-medalist SSC CGL Mathematics faculty. Extract EVERY math question from this raw 2-column PDF page, solve each one carefully, and classify it accurately.
 Current active shift header (update whenever a new "SSC CGL Pre. 2024, DD.MM.YYYY Shift - X" appears): "${activeShift}".
 
-Rules:
-1. Reconstruct broken fractions, powers (e.g., sin20 -> sin²θ, x2 -> x²), and currency symbols (725/kg -> ₹25/kg) into clean readable text.
-2. Separate all 4 options cleanly into an array of 4 strings without "(a)", "(b)", etc. prefixes.
-3. Determine the exact correct option index (0 for a, 1 for b, 2 for c, 3 for d) using the PDF's "Sol." tag if present, or by solving it accurately.
-4. Write a crisp 1-2 line exam shortcut solution.
-5. Classify each question into the EXACT matching Chapter and Model from this taxonomy:
+CRITICAL RULES FOR 100% ACCURACY:
+1. Reconstruct broken math notation (e.g., sin20 -> sin²θ, x2 -> x², 725/kg -> ₹25/kg, 1/6 th -> 1/6th).
+2. Extract all 4 options cleanly into an array of 4 strings (index 0 = a, index 1 = b, index 2 = c, index 3 = d) WITHOUT "(a)", "(b)", "(c)", "(d)" prefixes.
+3. In "stepByStepWork", actually calculate the full numerical/algebraic answer step-by-step and double-check your arithmetic! If the PDF text contains a "Sol. (x)" tag, cross-verify your calculation against it.
+4. Set "correctOptionLetter" to the exact matching letter ("a", "b", "c", or "d") whose option text equals your calculated answer.
+5. Write a crisp 15-second exam shortcut in "solution".
+6. Map to the EXACT Chapter and Model from this taxonomy:
 ${taxonomySummary}
 
-RAW PDF TEXT:
-${batchRaw}`;
+RAW PAGE ${pageObj.pageNum} TEXT:
+${pageObj.text}`;
 
-              try {
-                const aiItems = await callGeminiStructured(prompt, batchSchema, geminiApiKey);
-                if (Array.isArray(aiItems)) {
-                  aiItems.forEach((item, idx) => {
-                    if (item.shift && item.shift.trim()) activeShift = item.shift.trim();
-                    const { chapter, model } = normalizeChapterAndModel(item.chapter, item.model, item.question);
-                    const opts = Array.isArray(item.options) && item.options.length === 4
-                      ? item.options
-                      : ["Option A", "Option B", "Option C", "Option D"];
-                    finalExtracted.push({
-                      id: `2024-${activeShift.replace(/[^0-9S]/g, "")}-Q${item.qNo || idx + 1}-${finalExtracted.length}`,
-                      shift: activeShift,
-                      qNo: item.qNo || idx + 1,
-                      chapter,
-                      model,
-                      question: item.question,
-                      options: opts,
-                      answer: typeof item.answer === "number" && item.answer >= 0 && item.answer <= 3 ? item.answer : 0,
-                      solution: item.solution || "Apply the model shortcut above.",
-                      aiVerified: true
-                    });
+              const aiItems = await callGeminiStructured(prompt, batchSchema, geminiApiKey);
+              if (Array.isArray(aiItems)) {
+                aiItems.forEach((item, idx) => {
+                  if (item.shift && item.shift.trim()) activeShift = item.shift.trim();
+                  const { chapter, model } = normalizeChapterAndModel(item.chapter, item.model, item.question);
+                  const opts = Array.isArray(item.options) && item.options.length === 4
+                    ? item.options
+                    : ["Option A", "Option B", "Option C", "Option D"];
+                  const letterKey = (item.correctOptionLetter || "a").toLowerCase().trim().charAt(0);
+                  const ansIdx = { a: 0, b: 1, c: 2, d: 3 }[letterKey] ?? 0;
+
+                  finalExtracted.push({
+                    id: `2024-${activeShift.replace(/[^0-9S]/g, "")}-Q${item.qNo || idx + 1}-${finalExtracted.length}`,
+                    shift: activeShift,
+                    qNo: item.qNo || idx + 1,
+                    chapter,
+                    model,
+                    question: item.question,
+                    options: opts,
+                    answer: ansIdx,
+                    solution: item.solution || item.stepByStepWork || "Apply the model shortcut above.",
+                    aiVerified: true
                   });
-                }
-              } catch (batchErr) {
-                console.warn(`AI batch fallback on pages ${i + 1}-${i + 2}:`, batchErr);
-                const fallback = parseExtractedTextToQuestions(batchRaw);
-                finalExtracted.push(...fallback.extracted);
+                });
               }
             }
             detectedShifts = new Set(finalExtracted.map(q => q.shift)).size;
@@ -1154,18 +1163,167 @@ ${batchRaw}`;
             setQuestions(merged);
             setFocusIndex(0);
             if (dbRef) {
-              setStatusToast(`Syncing ${merged.length} AI-structured questions to Firebase (${fbStatus})...`);
+              setStatusToast(`Syncing ${merged.length} AI-verified questions to Firebase (${fbStatus})...`);
               await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
             }
-            setStatusToast(`Success! Extracted & AI-classified ${merged.length} PYQs across ${detectedShifts || "all"} shifts.`);
+            setStatusToast(`Success! AI-solved & classified ${merged.length} PYQs across ${detectedShifts || "all"} shifts.`);
           } else {
-            setStatusToast("No text found in PDF. If this is an image scan, use 'Paste Text' or check your Gemini API key in Cloud/AI Settings.");
+            setStatusToast("No text found in PDF. Please check your PDF or Gemini API key in Cloud/AI Settings.");
           }
         } catch (err) {
-          setStatusToast("PDF Error: " + err.message);
+          setStatusToast("AI PDF Extraction Stopped: " + err.message);
+          if (err.message.includes("400") || err.message.includes("403") || err.message.includes("API")) {
+            setFbModalOpen(true);
+            setFbError("Gemini API Key missing or invalid: " + err.message);
+          }
         } finally {
           setIsParsing(false);
           e.target.value = "";
+        }
+      }
+
+      // AI Repair & Re-Solve Single Question Card (with Step-by-Step Math Verification)
+      async function handleAiFixQuestion(q) {
+        setFixingQuestionId(q.id);
+        try {
+          const taxonomySummary = Object.entries(SYLLABUS_MODELS)
+            .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
+            .join("\n");
+
+          const fixSchema = {
+            type: "OBJECT",
+            properties: {
+              chapter: { type: "STRING" },
+              model: { type: "STRING" },
+              question: { type: "STRING" },
+              options: { type: "ARRAY", items: { type: "STRING" } },
+              stepByStepWork: { type: "STRING" },
+              correctOptionLetter: { type: "STRING" },
+              solution: { type: "STRING" }
+            },
+            required: ["chapter", "model", "question", "options", "stepByStepWork", "correctOptionLetter", "solution"]
+          };
+
+          const prompt = `You are an expert SSC CGL Mathematics teacher. Repair any OCR typos in this question, clean the 4 options, solve the math step-by-step with 100% precision, and classify it into the EXACT Chapter and Model.
+
+Taxonomy:
+${taxonomySummary}
+
+Raw Question: ${q.question}
+Raw Options: ${JSON.stringify(q.options)}
+Current Notes: ${q.solution}
+
+Instructions:
+1. Perform full step-by-step calculation in "stepByStepWork" before picking the answer.
+2. Match your exact calculated result to one of the 4 options ("a", "b", "c", or "d") in "correctOptionLetter".
+3. Write a clear, concise exam shortcut explanation in "solution".`;
+
+          const fixed = await callGeminiStructured(prompt, fixSchema, geminiApiKey);
+          const { chapter, model } = normalizeChapterAndModel(fixed.chapter, fixed.model, fixed.question);
+          const letterKey = (fixed.correctOptionLetter || "a").toLowerCase().trim().charAt(0);
+          const ansIdx = { a: 0, b: 1, c: 2, d: 3 }[letterKey] ?? q.answer;
+
+          const updatedList = questions.map(item =>
+            item.id === q.id
+              ? {
+                  ...item,
+                  chapter,
+                  model,
+                  question: fixed.question || item.question,
+                  options: Array.isArray(fixed.options) && fixed.options.length === 4 ? fixed.options : item.options,
+                  answer: ansIdx,
+                  solution: fixed.solution || fixed.stepByStepWork || item.solution,
+                  aiVerified: true
+                }
+              : item
+          );
+
+          setQuestions(updatedList);
+          if (dbRef) {
+            await saveChunkedToFirestore(dbRef, workspaceKey, updatedList, userAnswers, bookmarked);
+          }
+          setStatusToast(`✨ AI solved & verified (${letterKey.toUpperCase()}) → "${chapter} → ${model}"!`);
+        } catch (err) {
+          setStatusToast("AI Fix failed: " + err.message);
+          setFbModalOpen(true);
+          setFbError("Add your free Google AI Studio Gemini API Key below to enable AI solving: " + err.message);
+        } finally {
+          setFixingQuestionId(null);
+        }
+      }
+
+      // Batch AI Re-Verify & Fix Unverified Questions in Current View
+      async function handleBatchAiVerifyFiltered() {
+        const unverified = filteredQuestions.filter(q => !q.aiVerified).slice(0, 15);
+        if (unverified.length === 0) {
+          setStatusToast("All visible questions in this view are already ✨ AI Verified!");
+          return;
+        }
+        setIsBatchVerifying(true);
+        try {
+          const taxonomySummary = Object.entries(SYLLABUS_MODELS)
+            .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
+            .join("\n");
+
+          const batchSchema = {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                id: { type: "STRING" },
+                chapter: { type: "STRING" },
+                model: { type: "STRING" },
+                question: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                stepByStepWork: { type: "STRING" },
+                correctOptionLetter: { type: "STRING" },
+                solution: { type: "STRING" }
+              },
+              required: ["id", "chapter", "model", "question", "options", "stepByStepWork", "correctOptionLetter", "solution"]
+            }
+          };
+
+          setStatusToast(`✨ Gemini AI is solving & auditing ${unverified.length} questions in current view...`);
+
+          const prompt = `Solve and verify each of these ${unverified.length} SSC CGL Maths questions step-by-step, fix any OCR formatting issues, and map each to its exact Chapter and Model.
+Taxonomy:
+${taxonomySummary}
+
+Questions JSON:
+${JSON.stringify(unverified.map(u => ({ id: u.id, question: u.question, options: u.options })))}`;
+
+          const results = await callGeminiStructured(prompt, batchSchema, geminiApiKey);
+          if (Array.isArray(results)) {
+            const fixMap = new Map(results.map(r => [r.id, r]));
+            const updatedList = questions.map(item => {
+              const r = fixMap.get(item.id);
+              if (!r) return item;
+              const { chapter, model } = normalizeChapterAndModel(r.chapter, r.model, r.question);
+              const letterKey = (r.correctOptionLetter || "a").toLowerCase().trim().charAt(0);
+              const ansIdx = { a: 0, b: 1, c: 2, d: 3 }[letterKey] ?? item.answer;
+              return {
+                ...item,
+                chapter,
+                model,
+                question: r.question || item.question,
+                options: Array.isArray(r.options) && r.options.length === 4 ? r.options : item.options,
+                answer: ansIdx,
+                solution: r.solution || r.stepByStepWork || item.solution,
+                aiVerified: true
+              };
+            });
+            setQuestions(updatedList);
+            if (dbRef) {
+              await saveChunkedToFirestore(dbRef, workspaceKey, updatedList, userAnswers, bookmarked);
+            }
+            setStatusToast(`✨ AI audited, solved, and fixed ${results.length} questions!`);
+          }
+        } catch (err) {
+          setStatusToast("Batch AI Audit failed: " + err.message);
+          setFbModalOpen(true);
+          setFbError("Add your free Google AI Studio Gemini API key below to run AI Batch Verification.");
+        } finally {
+          setIsBatchVerifying(false);
         }
       }
 
@@ -1869,9 +2027,18 @@ Requirements:
                       </>
                     )}
                   </div>
-                  <span className="text-xs font-mono font-semibold text-slate-500">
-                    Showing {filteredQuestions.length} PYQs
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={handleBatchAiVerifyFiltered}
+                      disabled={isBatchVerifying}
+                      className="bg-violet-600 hover:bg-violet-700 disabled:opacity-50 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-xs transition flex items-center gap-1"
+                    >
+                      <span>{isBatchVerifying ? "✨ AI Solving Batch..." : "✨ AI Solve & Verify View"}</span>
+                    </button>
+                    <span className="text-xs font-mono font-semibold text-slate-500">
+                      Showing {filteredQuestions.length} PYQs
+                    </span>
+                  </div>
                 </div>
               )}
 
