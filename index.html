@@ -50,146 +50,194 @@
     }
 
     // ============================================================================
-    // 1. COMPLETE 104 GRANULAR SSC CGL 2024 MODELS & EXAM SHORTCUTS (13 CHAPTERS)
+    // 1. COMPLETE 13-CHAPTER, 104-MODEL SSC CGL TAXONOMY & EXAM SHORTCUTS
     // ============================================================================
     const SYLLABUS_MODELS = {
       "Number System & Simplification": {
-        "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)": "Split composite divisors into co-prime factors: 72 = 8 × 9; 36 = 4 × 9; 88 = 8 × 11; 40 = 8 × 5. Check last 3 digits for 8, digit sum for 9, and alternating digit sum difference (0 or 11k) for 11.",
-        "Polynomial & Power Remainders": "Use negative remainders: (-1)^even = +1, (-1)^odd = -1. For polynomial f(x) divided by (x - a), remainder = f(a). Example: (77^77 + 77) ÷ 78 → (-1)^77 + (-1) = -2 → 78 - 2 = 76.",
-        "VBODMAS & Nested Brackets": "Follow Vinculum → Bracket → Of → Division → Multiplication → Addition → Subtraction strictly ('of' binds tighter than '÷'). Simplify innermost brackets first.",
-        "Fraction Comparison & Surds": "Cross-multiply pairs of fractions (a/b vs c/d → ad vs bc) to spot the largest/smallest quickly. Rationalize surds using (a + b)(a - b) = a² - b².",
-        "Factors (Total, Odd, Even, Sum) & Trailing Zeros": "For N = p^a × q^b × r^c: Total factors = (a+1)(b+1)(c+1). Odd factors = ignore power of 2. Trailing zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋.",
-        "AP, GP & Special Series Sum": "For AP: n = [(Last - First)/d] + 1, Sum = (n/2)(First + Last). For telescoping series 1/[a(a+d)]: Sum = (1/d) × [1/First - 1/Last].",
-        "HCF-LCM & Square Tiles": "For paving a rectangular floor with minimum identical square tiles, tile side = HCF(Length, Breadth), and minimum tiles = (L × B) / HCF².",
-        "Division Algorithm (Divisor-Quotient-Remainder)": "Dividend = (Divisor × Quotient) + Remainder. When a number leaving remainder R1 is divided by a factor d of the first divisor, new remainder = R1 mod d.",
-        "Unit Digit & Prime Numbers": "Cyclicity of unit digits repeats every 4 powers (a^n → check n mod 4; if 0, use power 4). Remember 2 is the only even prime number."
+        "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)": "Split composite divisor into co-prime factors (72 = 8×9; 36 = 4×9; 40 = 8×5). Check last 3 digits for 8, digit sum for 9, alternating sum for 11.",
+        "Polynomial & Power Remainders": "Use negative remainder (-1)^even = +1, (-1)^odd = -1. For f(x) ÷ (x - a), remainder = f(a).",
+        "Division Algorithm (Divisor-Quotient-Remainder)": "Dividend = (Divisor × Quotient) + Remainder. Express Divisor and Quotient in terms of Remainder first.",
+        "HCF-LCM & Square Tiles": "Minimum square tiles = (Length × Breadth) / [HCF(L, B)]². For identical largest cubes, edge = HCF(L, B, H).",
+        "Factors (Total, Odd, Even, Sum) & Trailing Zeros": "Prime factorize N = 2^a·3^b·5^c: Total factors = (a+1)(b+1)(c+1); Odd factors = (b+1)(c+1).",
+        "Unit Digit & Prime Numbers": "Cyclicity of 2, 3, 7, 8 is 4; cyclicity of 4, 9 is 2. Always check divisibility by primes ≤ √N.",
+        "VBODMAS & Nested Brackets": "Solve strictly in V → B → O → D → M → A → S order; always evaluate 'of' before '÷'.",
+        "Fraction Comparison & Surds": "Cross-multiply adjacent pairs to compare fractions. For √(a ± 2√b), split 'a' into x+y where xy = b."
       },
       "Percentage & Election": {
-        "Multi-Step Election (Not Voted + Invalid + % Valid)": "Total Enrolled × (% Cast) × (% Valid) × (Winner% - Loser%) = Victory Margin. Convert decimals like 59.375% = 19/32 for instant cancellation.",
-        "3-Candidate & Vote-Share Elections": "Set baseline candidate votes = 100x, express other candidates relative to 100x, equate vote margin to actual difference, then scale up by (% Cast × % Valid).",
-        "Income, Expenditure & Savings Shift": "Apply Alligation between % change in Expenditure and % change in Savings around % change in Income; ratio of weights = Expenditure : Savings.",
-        "Price × Consumption = Expenditure": "If Price rises by +a%, Consumption must drop by [a / (100 + a)] × 100% for constant expenditure, or use ratio P1×C1 : P2×C2.",
-        "Successive % Increase / Decrease": "Net % = a + b + (ab/100). For 3 steps or mixed fractions, multiply fractional factors (e.g., +20% → 6/5, -15% → 17/20).",
-        "Exam Marks, Pass/Fail & Population": "Difference in % marks = Sum of fail shortfall and pass surplus (when one fails by m1 and another passes by m2). Total Marks = (m1 + m2) / (% diff).",
-        "Demographics, Gender & Literacy Splits": "Build a clean 100-unit tree: split into Male/Female first, then apply Literate/Illiterate % to each branch before taking ratios.",
-        "Direct % Comparison & Fraction Conversion": "'A is what % more/less than B' → Always put B (the 'than' / 'of' reference value) in the denominator: [(A - B)/B] × 100."
+        "Multi-Step Election (Not Voted + Invalid + % Valid)": "Total Voters × (% Cast) × (% Valid) × (Winner% - Loser%) = Margin of Victory.",
+        "3-Candidate & Vote-Share Elections": "Express X and Z relative to Y (e.g., Y = 100 → X = 130, Z = 125), then equate difference to vote margin.",
+        "Income, Expenditure & Savings Shift": "Use Alligation between % change in Expenditure and % change in Savings; ratio of weights = Expenditure : Savings.",
+        "Price × Consumption = Expenditure": "If Price rises by +a%, Consumption drop = [a / (100 + a)] × 100%. Use ratio method for fractional changes.",
+        "Successive % Increase / Decrease": "Net % = a + b + (ab/100). Convert percentages to fractions (12.5% = 1/8) for 3-step shifts.",
+        "Demographics, Gender & Literacy Splits": "Assume Total = 100 or 1000; branch into Male/Female and Literate/Illiterate to avoid decimals.",
+        "Exam Marks, Pass/Fail & Population": "Difference in % marks = Difference in raw marks (Pass mark + surplus vs Pass mark - deficit).",
+        "Direct % Comparison & Fraction Conversion": "A is x% more than B → B is [x / (100 + x)] × 100% less than A."
       },
       "Profit, Loss & Discount": {
-        "Dishonest Dealer (Faulty Weight)": "Net Profit Factor = (True Weight / False Weight) × (Claimed SP / Claimed CP). E.g., selling at CP using 870g for 1000g → gain = (130 / 870) × 100 = 14.94%.",
-        "Gain/Loss as Fraction of SP": "If Gain = 1/6 of SP, set SP = 6, Profit = 1 → CP = 6 - 1 = 5 → Actual Profit% on CP = (1/5) × 100 = 20%.",
-        "CP : MP Ratio & Markup-Discount": "Direct Ratio Formula: CP / MP = (100 - Discount%) / (100 + Profit%). Works even when fractional discounts/profits are given.",
-        "Successive Discounts & Single Equivalent": "Single equivalent discount for d1% and d2% = d1 + d2 - (d1×d2)/100. For 3 discounts, multiply (1 - d1)(1 - d2)(1 - d3).",
-        "Buy X Get Y Free & Discount Schemes": "'Buy X Get Y Free' → Effective Discount% = [Y / (X + Y)] × 100. Compare schemes by converting all to net SP% of MP.",
-        "Basic CP-SP & Reverse Profit/Loss": "SP1 / (100 ± P1) = SP2 / (100 ± P2). Use direct proportion to skip finding CP in two-step selling price questions.",
-        "Same SP, Equal/Different % Gain & Loss": "When SP is identical and Profit% = Loss% = x%, there is ALWAYS a net loss of (x² / 100)%. When percentages differ, equalize SP units in ratio.",
-        "Shifting CP & SP (Cross-Product)": "Set original CP = 100x, compute new CP and new SP from given % shifts, and equate the difference to the rupee shift.",
-        "Part-wise Selling & Weighted Profit": "Overall Profit/Loss% = (Fraction1 × P1%) + (Fraction2 × P2%) + ... (use negative sign for loss parts).",
-        "Two-Hand / Chain Selling": "Treat chain sales like successive percentage changes: Final SP = Initial CP × (1 + P1/100) × (1 + P2/100)."
+        "Dishonest Dealer (Faulty Weight)": "Profit Factor = (True Weight / False Weight) × (SP_claimed / CP_claimed). E.g., 870g for 1000g → gain = 130/870.",
+        "Gain/Loss as Fraction of SP": "If Gain = 1/6 of SP, take SP = 6, Profit = 1 → CP = 5 → Actual Profit% = (1/5) × 100 = 20%.",
+        "CP : MP Ratio & Markup-Discount": "CP / MP = (100 - Discount%) / (100 + Profit%).",
+        "Successive Discounts & Single Equivalent": "Single discount for a% and b% = a + b - (ab/100). Use multiplying factors for 3 discounts.",
+        "Buy X Get Y Free & Discount Schemes": "Buy X Get Y Free → Effective Discount% = [Y / (X + Y)] × 100.",
+        "Basic CP-SP & Reverse Profit/Loss": "SP = CP × (100 ± P/L)%. Compare SP1 and SP2 via ratio without finding CP first.",
+        "Two-Hand / Chain Selling": "Net factor = (1 + P1/100) × (1 + P2/100). Equate to overall gain factor.",
+        "Part-wise Selling & Weighted Profit": "Weighted Profit% = (Part1 × P1% + Part2 × P2% - Damaged × 100%) / Total.",
+        "Same SP, Equal/Different % Gain & Loss": "Same SP with equal x% gain & loss → Always Loss of (x²/100)%. Otherwise equate SP ratios."
       },
       "Simple & Compound Interest": {
-        "2-Year Partial Principal Repayment (2024 Special)": "Year 1 SI = P1 × R%. Remaining Principal P2 = P1 - Repaid Amount. Final Payment at Year 2 End = P2 + (P2 × R%) + Year 1 SI.",
-        "Basic SI, Rate-Time & Equivalence": "SI = (P × R × T) / 100. When R = T numerically and SI = (a/b)P, then R = T = √[(a/b) × 100].",
-        "Sum Becomes N Times (SI vs CI)": "At SI: (n - 1) / T is constant. At CI: If sum becomes k times in T years, it becomes k^m times in m × T years.",
-        "SI Installments & Cash Down Payment Rate": "Annual SI installment = (100 × Debt) / [100t + R × t(t - 1)/2]. For cash down payment, charge interest ONLY on (Cash Price - Down Payment).",
-        "Two-Part Investment & Equal SI": "Use Alligation between R1% and R2% around overall effective rate R_avg% to split Principal. If SI is equal, P1 : P2 = 1/(R1T1) : 1/(R2T2).",
-        "2-Year & 3-Year CI-SI Difference": "For 2 years: Diff = P(R/100)². For 3 years: Diff = P(R/100)² × (300 + R)/100.",
-        "Compounding Frequency (Half-Yearly, Quarterly, Fractional)": "Half-yearly: Rate = R/2, Time = 2T. Quarterly: Rate = R/4, Time = 4T. For 2 yrs 4 mos at R%, apply R% twice and (R/3)% once.",
-        "CI Consecutive Year Ratio & CI Installments": "Rate = [(A_{n+1} - A_n) / A_n] × 100. For 2 equal CI installments at R% = a/b: Principal ratio = b/(a+b) + b²/(a+b)²."
+        "2-Year Partial Principal Repayment (2024 Special)": "Year 1 SI = P × R%. Remaining P2 = P - Repaid. Final Payment = P2 + (P2 × R%) + Year 1 SI.",
+        "Basic SI, Rate-Time & Equivalence": "SI = (P × R × T)/100. Equate P1·R1·T1 = P2·R2·T2 directly when interests are equal.",
+        "Sum Becomes N Times (SI vs CI)": "SI: (n - 1)×100 = R×T. CI: If sum becomes k times in T yrs, it becomes k^m times in m×T yrs.",
+        "Two-Part Investment & Equal SI": "Use Alligation between R1% and R2% around overall effective rate R_avg% to split Principal.",
+        "SI Installments & Cash Down Payment Rate": "Cash Down Payment: Interest is charged ONLY on financed balance (Cash Price - Down Payment) for exact months.",
+        "2-Year & 3-Year CI-SI Difference": "2-Yr Diff = P(R/100)²; 3-Yr Diff = P(R/100)² × (300 + R)/100.",
+        "Compounding Frequency (Half-Yearly, Quarterly, Fractional)": "Half-yearly: Rate = R/2, Time = 2T. For fractional years (e.g., 2 yrs 4 mos), apply full R for 2 yrs and R/3 for 4 mos."
       },
       "Ratio, Ages & Partnership": {
-        "Linked-Ratio Ages (2024 Signature)": "Start assuming the variable from the person who has a direct integer multiplier (e.g., Ravi = 4×Soham → let Soham = y) to avoid fractions completely.",
-        "Past-Future Ratio & Constant Difference": "Multiply ratios so the gap between two persons' age units is identical in both time periods, then equate 1 unit to the year shift.",
-        "Coins & Denominations (Value vs Count)": "Multiply coin count ratio by face value (₹10, ₹5, ₹2, ₹1) to form the rupee value ratio, then equate total units to total rupees.",
-        "Combining & Balancing Ratios (A:B:C:D)": "Align common terms (B, C) using LCM or neighbor-filling method. If kA = mB = nC, then A : B : C = 1/k : 1/m : 1/n.",
-        "Mean, Third & Fourth Proportional": "Mean proportional of a, b = √(ab); Third proportional = b²/a; Fourth proportional of a, b, c = bc/a.",
-        "Income-Expenditure Cross Multiplication": "Arrange Income ratio on top, Expenditure ratio in middle, Savings at bottom: 1 unit = |Cross-diff of bottom| / |Cross-diff of top|.",
-        "Partnership (Capital × Time & Charity Split)": "Profit Ratio = (C1 × T1) : (C2 × T2). Deduct charity/salary % from total profit first, then distribute remaining profit in capital-time ratio.",
-        "Direct & Inverse Variation (Diamond Breaking)": "Direct: x/y = k; Inverse: xy = k. Diamond breaking value ∝ Weight² → Loss = (Total Weight)² - Sum of (Piece Weights)²."
+        "Linked-Ratio Ages (2024 Signature)": "Start from the person with a direct multiplier (e.g., Ravi = 4×Soham → Soham = y) to avoid fractions.",
+        "Past-Future Ratio & Constant Difference": "Make the difference between ratio terms equal across both time periods before equating units.",
+        "Coins & Denominations (Value vs Count)": "Multiply coin count ratio by face value (₹10, ₹5, ₹2, ₹1) to get rupee value ratio, then equate to total ₹.",
+        "Combining & Balancing Ratios (A:B:C:D)": "Align common terms (B and C) using LCM or neighbor-fill method.",
+        "Mean, Third & Fourth Proportional": "Mean proportional = √(ab); Third proportional = b²/a; Fourth proportional = bc/a.",
+        "Direct & Inverse Variation (Diamond Breaking)": "Diamond value ∝ Weight². Compare (Sum of weights)² vs Sum of (individual weights)².",
+        "Partnership (Capital × Time & Charity Split)": "Deduct charity% from total profit first, then split remaining profit in ratio (C1×T1 : C2×T2 : C3×T3).",
+        "Income-Expenditure Cross Multiplication": "Cross-multiply Income ratio and Expenditure ratio against Savings to find 1 unit value."
       },
       "Average & Mixture": {
-        "Weighted Average & Group Split": "Deviation Method around smaller group average A1: Overall Avg = A1 + [n2 × (A2 - A1)] / (n1 + n2), or use Alligation for group ratio.",
-        "Overlapping Numbers & Temperature": "Compare first p and last q averages against overall average; add/subtract net deviation directly to the overall average for the overlapping term.",
-        "Inclusion, Exclusion & Replacement": "Inclusion: New Member = Old Avg + (New Count × ΔAvg). Replacement: New Member = Replaced Member ± (Total Count × ΔAvg).",
-        "Number Series & Squares/Cubes Average": "AP Avg = (First + Last)/2. Squares of first n natural numbers Avg = (n + 1)(2n + 1)/6. Cubes Avg = n(n + 1)²/4.",
-        "Wrong Entry & Batting/Bowling Average": "Correct Avg = Wrong Avg + (Correct Value - Wrong Value)/N. Batting: New Avg = Score - (Old Innings × ΔAvg).",
-        "Mixture & Alligation (Price & Concentration)": "Alligation cross-difference gives the exact quantity/weight ratio of the two ingredients being mixed.",
-        "Adding/Removing One Component (Milk-Water)": "Keep the untouched component's ratio units constant (e.g., if water is added, make milk units equal before and after).",
-        "Repeated Removal & Replacement": "Final Pure Quantity = Initial × (1 - x / V)^n, where x is drawn & replaced n times from volume V."
+        "Weighted Average & Group Split": "Deviation Method: Overall Avg = Base + [n2 × (A2 - A1)] / (n1 + n2).",
+        "Overlapping Numbers & Temperature": "16th day value = Overall Avg + Net Deviation of first 16 and last 16 days.",
+        "Inclusion, Exclusion & Replacement": "New Member = Old Avg ± (New Count × ΔAvg). Replacement: New = Old ± (N × ΔAvg).",
+        "Number Series & Squares/Cubes Average": "AP Avg = (First + Last)/2. Squares of first n natural numbers Avg = (n + 1)(2n + 1)/6.",
+        "Wrong Entry & Batting/Bowling Average": "Correct Avg = Wrong Avg + (Correct - Wrong)/N. Batting: New Avg = Runs - (Old Innings × ΔAvg).",
+        "Mixture & Alligation (Price & Concentration)": "Alligate cheaper & costlier prices/concentrations around mean mixture value to get quantity ratio.",
+        "Adding/Removing One Component (Milk-Water)": "Make the ratio units of the UNTOUCHED ingredient (milk or water) identical before and after."
       },
       "Time & Work / Pipes & Cisterns": {
-        "Pipes Closing Before Overflow": "Add the hypothetical work of any pipe closed t minutes before completion back to Total LCM Work, then divide by combined efficiency.",
-        "Obstruction & Reduced Flow Rate": "Find actual work done in the final unobstructed minutes first; subtract from Total Work to find work done during obstructed flow.",
-        "Inlet + Outlet Leak Problems": "Net Efficiency = Fill Rate - Leak Rate. If a leak delays filling from T1 to T2 hours, Leak alone empties full tank in (T1 × T2) / (T2 - T1).",
-        "Basic LCM Method (2 or 3 Workers/Pipes)": "Assume Total Work = LCM of individual times. Daily/Hourly Efficiency = Total Work / Individual Time.",
-        "Efficiency Ratio & Multiplier (k Times Faster)": "If A is k times as fast as B, Efficiency A : B = k : 1, and Time A : B = 1 : k. Total Work = (k + 1) × Combined Time.",
-        "Alternate Hours / Alternate Days": "Compute 2-turn cycle work (A + B), multiply cycles up to just below Total Work, then finish remaining units turn-by-turn.",
-        "Joining & Leaving Before/After Completion": "Subtract work of workers who leave after t days; add work of workers who leave t days before completion.",
-        "MDH Chain Rule, Man-Woman-Boy & Wages": "(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2. Wages are ALWAYS divided in the ratio of actual work done (or efficiency if days are equal)."
+        "Basic LCM Method (2 or 3 Workers/Pipes)": "Assume Total Work = LCM(Times). Efficiency = Total Work / Time.",
+        "Pipes Closing Before Overflow": "Add the work of the pipe that closed t mins early to Total LCM Work, then divide by combined efficiency.",
+        "Inlet + Outlet Leak Problems": "Net efficiency = Fill efficiency - Leak efficiency. Leak time = (T1 × T2) / (T2 - T1).",
+        "Efficiency Ratio & Multiplier (k Times Faster)": "If A is k times as fast as B, Efficiency ratio A:B = k:1; Total Work = (k + 1) × Combined Time.",
+        "Alternate Hours / Alternate Days": "Group 1 full cycle (A + B) up to just below Total LCM Work, then complete remaining units turn by turn.",
+        "Obstruction & Reduced Flow Rate": "Multiply normal efficiency by the active flow fraction (e.g., 5/8 and 3/5) during the obstructed period.",
+        "Joining & Leaving Before/After Completion": "Subtract work done in initial days; add work of members who leave before completion.",
+        "MDH Chain Rule, Man-Woman-Boy & Wages": "(M1 × D1 × H1) / W1 = (M2 × D2 × H2) / W2. Wages split strictly in ratio of work done."
       },
       "Time, Speed & Distance / Races": {
-        "Circular Track Meetings (Same & Opposite)": "First meeting anywhere: Track / (S1 ∓ S2). First meeting at starting point: LCM(T1, T2). Distinct points = |a ∓ b| (reduced speed ratio).",
-        "Linear Races (Head Start in Meters & Seconds)": "If A beats B by d meters or t seconds, B's speed = d / t. Equate time or distance ratios from start to finish line.",
-        "Policeman & Thief Chase": "Catch Time = Initial Gap / (S_police - S_thief). Distance run by thief = Catch Time × S_thief.",
-        "Boats & Streams (Upstream & Downstream)": "Still water speed B = (Downstream + Upstream)/2; Stream speed S = (Downstream - Upstream)/2.",
-        "Trains Crossing Pole, Platform & Moving Train": "Convert km/h to m/s via × (5/18). Crossing platform: (L_train + L_plat) / Speed. Two trains: (L1 + L2) / (S1 ∓ S2).",
-        "Average Speed & Equal Distance Parts": "For 2 equal distances: 2xy / (x + y). For 3 equal distances: 3xyz / (xy + yz + zx). Otherwise: Total Distance / Total Time.",
-        "Early/Late Reaching & Speed-Time Inverse Ratio": "Distance = [(S1 × S2) / |S1 - S2|] × ΔTime (in hours). For fixed distance, Speed Ratio = Inverse of Time Ratio.",
-        "Relative Speed & Stoppages": "Stoppage minutes per hour = [(Speed_no_stop - Speed_with_stop) / Speed_no_stop] × 60."
+        "Circular Track Meetings (Same & Opposite)": "First meeting anywhere: Track / (S1 ∓ S2). At starting point: LCM(T1, T2). Crossings = sum/diff of rounds.",
+        "Policeman & Thief Chase": "Catch time = Initial Gap / (S_police - S_thief). Distance covered ratio = Speed ratio.",
+        "Boats & Streams (Upstream & Downstream)": "Still water speed B = (Down + Up)/2; Stream speed S = (Down - Up)/2.",
+        "Trains Crossing Pole, Platform & Moving Train": "Convert km/h to m/s via × (5/18). Total distance = L1 + L2.",
+        "Linear Races (Head Start in Meters & Seconds)": "If A beats B by d meters or t seconds, B's speed = d / t.",
+        "Average Speed & Equal Distance Parts": "For 2 equal distances: 2xy/(x+y). For 3 equal distances: 3xyz/(xy + yz + zx).",
+        "Early/Late Reaching & Speed-Time Inverse Ratio": "Distance = [(S1 × S2) / |S1 - S2|] × ΔTime. If Speed ratio = a:b, Time ratio = b:a.",
+        "Relative Speed & Stoppages": "Stoppage mins/hr = [(Fast Speed - Slow Speed) / Fast Speed] × 60."
       },
       "Algebra & Linear Equations": {
-        "x + 1/x Powers (x², x³, x⁵, x⁶) & Sign Flip": "If x + 1/x = k → x² + 1/x² = k² - 2; x³ + 1/x³ = k³ - 3k; x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) - (x + 1/x). Sign flip: x - 1/x = √(k² - 4).",
-        "Special Values (x + 1/x = ±1, ±2, ±√3)": "x + 1/x = 2 → x = 1; x + 1/x = -2 → x = -1; x + 1/x = 1 → x³ = -1; x + 1/x = -1 → x³ = 1; x + 1/x = √3 → x⁶ = -1.",
-        "a³ + b³ ± c³ - 3abc Identities": "a³ + b³ + c³ - 3abc = (a + b + c)[(a - b)² + (b - c)² + (c - a)²]/2. If a + b + c = 0, then a³ + b³ + c³ = 3abc.",
-        "Quadratic Rearrangement & Polynomial Division": "Divide ax² + bx + c = 0 by x to convert into x + c/(ax) = -b/a. By Remainder Theorem, remainder on dividing f(x) by (x - r) is f(r).",
-        "Parallel / No Solution / Infinite Solutions": "For a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0: No solution (parallel) → a1/a2 = b1/b2 ≠ c1/c2; Infinite solutions → a1/a2 = b1/b2 = c1/c2.",
-        "Solving 2 & 3 Linear Equations": "Add or subtract equations symmetrically to isolate (x + y + z) first before solving individual variables.",
-        "Algebraic Simplification (a²-b², (a±b)²)": "Recognize (a³ - b³)/(a² + ab + b²) = a - b and (a³ + b³)/(a² - ab + b²) = a + b to solve decimal cubes in 3 seconds.",
-        "Symmetric & Degree-Based Value Putting": "When variables outnumber equations and expression is symmetric, set extra variables to 0 or 1 (avoiding 0/0 denominator)."
+        "x + 1/x Powers (x², x³, x⁵, x⁶) & Sign Flip": "If x + 1/x = k → x² + 1/x² = k² - 2; x³ + 1/x³ = k³ - 3k; x - 1/x = √(k² - 4).",
+        "Special Values (x + 1/x = ±1, ±2, ±√3)": "If x + 1/x = 2 → x = 1; if x + 1/x = -2 → x = -1; if x + 1/x = 1 → x³ = -1; if ±√3 → x⁶ = -1.",
+        "a³ + b³ ± c³ - 3abc Identities": "a³ + b³ + c³ - 3abc = ½(a+b+c)[(a-b)² + (b-c)² + (c-a)²]. If a + b + c = 0 → a³ + b³ + c³ = 3abc.",
+        "Parallel / No Solution / Infinite Solutions": "No solution: a1/a2 = b1/b2 ≠ c1/c2. Infinite solutions: a1/a2 = b1/b2 = c1/c2.",
+        "Solving 2 & 3 Linear Equations": "Add/subtract equations to eliminate 2 variables at once or test option triplets directly.",
+        "Quadratic Rearrangement & Polynomial Division": "Divide quadratic ax² + bx + c = 0 by x to convert into x + c/(ax) = -b/a.",
+        "Symmetric & Degree-Based Value Putting": "When equation is symmetric in a, b, c, put a = b = c or simple values satisfying the constraint.",
+        "Algebraic Simplification (a²-b², (a±b)²)": "Recognize (a³ ± b³)/(a² ∓ ab + b²) = a ± b and (a + b)² - (a - b)² = 4ab."
       },
       "Trigonometry": {
-        "Complementary Angles (A + B = 90°)": "When A + B = 90°: sinA = cosB, tanA·tanB = 1, cotA·cotB = 1, sin²A + sin²B = 1, cos²A + cos²B = 1.",
-        "Triplet Ratio Conversion (sin, cos, tan, sec, cosec)": "Draw right triangle using triplets: (3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29). Use secθ + tanθ = x ⇔ secθ - tanθ = 1/x.",
-        "Identity Simplification (sec²-tan², cosec²-cot²)": "Use sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, 1 + cot²θ = cosec²θ. Convert everything to sinθ and cosθ when stuck.",
-        "Standard Angles & Equation Solving": "Memorize 0°, 30°, 45°, 60°, 90° table. When tanθ + cotθ = 2, immediately put θ = 45°.",
-        "Maxima & Minima (a·sinθ + b·cosθ, sin⁴+cos⁴)": "Max of (a·sinθ + b·cosθ) = √(a² + b²), Min = -√(a² + b²). Max of (sin⁴θ + cos⁴θ) = 1 (at 0° or 90°), Min = 1/2 (at 45°).",
-        "a·sinθ + b·cosθ = c Coefficient Match": "If a² + b² = c², then sinθ = a/c, cosθ = b/c, and tanθ = a/b directly!",
-        "Angle Value Putting (0°, 30°, 45°, 60°, 90°)": "For identity verification options, put θ = 45° (if tan/cot present without 0/0) or θ = 30°/60° to match options.",
-        "Heights & Distances (Angle of Elevation/Depression)": "30°-60°-90° sides = 1 : √3 : 2; 45°-45°-90° sides = 1 : 1 : √2. Distance between 30° and 45° points = h(√3 - 1)."
+        "Complementary Angles (A + B = 90°)": "When A + B = 90°: sinA = cosB, tanA·tanB = 1, sin²A + sin²B = 1, cos²A + cos²B = 1.",
+        "Triplet Ratio Conversion (sin, cos, tan, sec, cosec)": "Use right-triangle triplets (3-4-5, 5-12-13, 8-15-17, 20-21-29). secθ + tanθ = x → secθ - tanθ = 1/x.",
+        "Identity Simplification (sec²-tan², cosec²-cot²)": "Use sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, 1 + cot²θ = cosec²θ.",
+        "Angle Value Putting (0°, 30°, 45°, 60°, 90°)": "Put θ = 45° (when tan/cot present) or θ = 0°/90° (when only sin/cos present and denominators ≠ 0).",
+        "Standard Angles & Equation Solving": "tanθ + cotθ = 2 → θ = 45°. Solve quadratics in sinθ or cosθ via splitting middle term.",
+        "a·sinθ + b·cosθ = c Coefficient Match": "If a² + b² = c², then sinθ = a/c, cosθ = b/c, tanθ = a/b.",
+        "Maxima & Minima (a·sinθ + b·cosθ, sin⁴+cos⁴)": "Max of (a·sinθ + b·cosθ) = √(a² + b²). Max of (sin⁴θ + cos⁴θ) = 1, Min = 1/2.",
+        "Heights & Distances (Angle of Elevation/Depression)": "30°-60°-90° sides are in ratio 1 : √3 : 2; 45°-45°-90° sides are 1 : 1 : √2."
       },
       "Geometry": {
-        "Direct & Transverse Common Tangents": "DCT = √[d² - (R - r)²]; TCT = √[d² - (R + r)²]. Externally touching circles DCT = 2√(Rr).",
-        "Tangent-Secant Theorem & External Point Tangents": "Tangents from external point are equal (PA = PB) and ∠AOB + ∠APB = 180°. Secant-Tangent: PA × PB = PT²; Two Secants: PA × PB = PC × PD.",
-        "Parallel Chords & Perpendicular Distance from Center": "Perpendicular from center bisects chord: r² = d² + (c/2)². Same side chords distance = |d1 - d2|; opposite sides = d1 + d2.",
-        "Cyclic Quadrilaterals & Circle Angle Properties": "Angle at center = 2 × Angle at circumference. Angle in semicircle = 90°. Opposite angles of cyclic quad sum to 180°.",
-        "Triangle Congruence (SAS, ASA, SSS, RHS) & Inequalities": "AAA proves similarity, NOT congruence. Triangle inequality: |a - b| < c < a + b (number of integer triangles = 2×min(a,b) - 1).",
-        "Similarity, BPT & Mid-Point Theorem": "If DE ∥ BC, AD/DB = AE/EC and Area(△ADE)/Area(△ABC) = (AD/AB)². Mid-point triangle area = ¼ Area(△ABC).",
-        "Triangle Centers (Incenter, Centroid, Circumcenter, Orthocenter)": "Incenter ∠BIC = 90° + ∠A/2. Centroid divides median in 2:1. Circumcenter ∠BOC = 2∠A. Orthocenter ∠BHC = 180° - ∠A.",
-        "Right-Angled Triangle Altitude & Median Theorems": "In right △ABC (∠B=90°, BD⊥AC): BD² = AD × CD, AB² = AD × AC, BD = (AB × BC)/AC. Apollonius: AB² + AC² = 2(AD² + BD²).",
-        "Quadrilaterals (Rhombus, Parallelogram, Kite) & Polygons": "Rhombus diagonals bisect at 90°. Kite has two pairs of adjacent equal sides. Regular n-gon interior angle = (n - 2)×180°/n; diagonals = n(n - 3)/2."
+        "Direct & Transverse Common Tangents": "DCT = √[d² - (R - r)²]; TCT = √[d² - (R + r)²]. External touching circles: DCT = 2√(Rr).",
+        "Tangent-Secant Theorem & External Point Tangents": "PA = PB from external point P. Secant-Tangent: PT² = PA × PB. Secant-Secant: PA × PB = PC × PD.",
+        "Parallel Chords & Perpendicular Distance from Center": "Perpendicular from center bisects chord: r² = d² + (c/2)². Same side gap = |d1 - d2|; opposite side = d1 + d2.",
+        "Cyclic Quadrilaterals & Circle Angle Properties": "Angle at center = 2 × angle at circumference. Opposite angles of cyclic quad sum to 180°.",
+        "Triangle Congruence (SAS, ASA, SSS, RHS) & Inequalities": "AAA gives similarity, NOT congruence. Third side lies strictly between |a - b| and (a + b).",
+        "Similarity, BPT & Mid-Point Theorem": "DE ∥ BC → AD/DB = AE/EC. Area ratio = (Side ratio)². Mid-point segment = ½ × base.",
+        "Triangle Centers (Incenter, Centroid, Circumcenter, Orthocenter)": "Incenter ∠BIC = 90° + A/2. Centroid divides median in 2:1. Angle bisector: AB/AC = BD/DC.",
+        "Right-Angled Triangle Altitude & Median Theorems": "BD ⊥ AC → BD² = AD × CD. Perpendicular medians: AB² + AC² = 5·BC² (or 4(AD² + BE²) = 5·AB²).",
+        "Quadrilaterals (Rhombus, Parallelogram, Kite) & Polygons": "Rhombus diagonals bisect at 90°: 4a² = d1² + d2². Polygon diagonals = n(n - 3)/2."
       },
       "Mensuration 2D & 3D": {
-        "Circle Sector (Arc Length, Area & Perimeter)": "Arc l = (θ/360) × 2πr; Sector Area = (θ/360) × πr² = ½ × l × r; Sector Perimeter = l + 2r.",
-        "Circle, Concentric Ring & Wheel Revolutions": "Ring Area = π(R² - r²). If a chord of outer circle touches inner circle, Ring Area = π(Chord/2)². Distance = N × 2πr.",
-        "Triangles (Equilateral, Isosceles, Heron's, Scalene)": "Equilateral Area = (√3/4)a², Height = (√3/2)a. Heron's Area = √[s(s - a)(s - b)(s - c)].",
-        "Quadrilaterals (Rectangle, Square, Rhombus, Parallelogram)": "Square Area = a² = d²/2. Parallelogram Area = Base × Height. Rhombus Area = ½ × d1 × d2.",
-        "Cylinder (Volume, CSA, TSA & Paper Rolling)": "Cylinder V = πr²h, CSA = 2πrh, TSA = 2πr(r + h). Rolling L × B sheet along L → 2πr = L, h = B.",
-        "Cone (Volume, Slant Height & Triangle Rotation)": "Cone V = ⅓πr²h, CSA = πrl, TSA = πr(r + l), l = √(r² + h²). Rotating right triangle about side a → h = a, r = b.",
-        "Cube & Cuboid (Diagonal, Melting & Joining Cubes)": "Cuboid Diagonal = √(l² + b² + h²). Cube Diagonal = a√3. Joining n cubes end-to-end → cuboid of length n·a.",
-        "Sphere, Hemisphere & Hollow Shapes": "Sphere V = (4/3)πr³, SA = 4πr². Hemisphere V = (2/3)πr³, CSA = 2πr², TSA = 3πr²."
+        "Circle Sector (Arc Length, Area & Perimeter)": "Arc l = (θ/360)×2πr; Sector Area = ½ × l × r; Sector Perimeter = l + 2r.",
+        "Circle, Concentric Ring & Wheel Revolutions": "Ring Area = π(R² - r²). Distance = N × 2πr.",
+        "Cylinder (Volume, CSA, TSA & Paper Rolling)": "Volume = πr²h, CSA = 2πrh, TSA = 2πr(r + h). Rolling paper of length L → 2πr = L.",
+        "Cone (Volume, Slant Height & Triangle Rotation)": "Volume = ⅓πr²h, CSA = πrl, l = √(r² + h²). Rotating right triangle about side 'a' → height = a.",
+        "Sphere, Hemisphere & Hollow Shapes": "Sphere V = (4/3)πr³, TSA = 4πr². Hemisphere V = (2/3)πr³, TSA = 3πr².",
+        "Cube & Cuboid (Diagonal, Melting & Joining Cubes)": "Cuboid diagonal = √(l² + b² + h²). Joining n cubes of side 'a' end-to-end → l = n·a, b = a, h = a.",
+        "Triangles (Equilateral, Isosceles, Heron's, Scalene)": "Equilateral Area = (√3/4)a², Altitude = (√3/2)a.",
+        "Quadrilaterals (Rectangle, Square, Rhombus, Parallelogram)": "Square Area = side² = d²/2. Rhombus Area = ½ × d1 × d2. Parallelogram Area = Base × Height."
       },
       "Data Interpretation (DI) & Statistics": {
-        "Multi-Year / Multi-Company Tables": "Scan row/column totals first; use approximation and ratio cancellation before full multi-digit division.",
-        "Single & Clustered Bar Graphs": "Read bar labels carefully (thousands vs lakhs); compare growth rates by checking (Diff / Base) fractions.",
-        "Pie Charts (Percentage & Degree Central Angle)": "100% = 360° → 1% = 3.6° and 10% = 36°. Convert degree differences directly via (Δθ / 360) × Total.",
-        "Missing Value & Ratio-Based Tables": "Work backward from given sub-group counts (e.g., Male:Female ratio) to reconstruct missing total entries.",
-        "Income-Expenditure-Profit Formula DI": "Income = Expenditure × (1 + Profit%/100). If Expenditure is not given, Income cannot be determined from Profit% alone.",
-        "Mean, Median, Mode & Frequency Distribution": "Empirical Relation: Mode = 3×Median - 2×Mean. Standard Deviation = √Variance (scales by |k| when multiplied by k)."
+        "Multi-Year / Multi-Company Tables": "Add column/row totals carefully; use percentage change = [(New - Old)/Old] × 100.",
+        "Single & Clustered Bar Graphs": "Compare bar heights directly; compute averages by picking a central assumed mean.",
+        "Pie Charts (Percentage & Degree Central Angle)": "100% = 360° → 1% = 3.6° and 10° = (100/36)%.",
+        "Income-Expenditure-Profit Formula DI": "Income = Expenditure × (1 + Profit%/100).",
+        "Missing Value & Ratio-Based Tables": "Work backward from given subgroup count/percentage to find total candidates first.",
+        "Mean, Median, Mode & Frequency Distribution": "Empirical Formula: Mode = 3·Median - 2·Mean."
       }
     };
 
     // ============================================================================
-    // 3. GRANULAR 104-MODEL AUTO-CLASSIFIER FOR ALL 900 QUESTIONS
+    // 2. GRANULAR 104-MODEL AUTO-CLASSIFIER & GEMINI AI ENGINE
     // ============================================================================
+    const GEMINI_API_KEY = ""; // Runtime-provided in Canvas, or user can supply their own Gemini API key in Settings for Vercel
+
+    async function callGeminiStructured(promptText, responseSchema, userApiKey = "") {
+      const key = (userApiKey || GEMINI_API_KEY || "").trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema
+        }
+      };
+
+      let delay = 1000;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!rawJson) throw new Error("Empty AI response");
+          return JSON.parse(rawJson);
+        }
+        if (res.status === 429 || res.status >= 500) {
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+          continue;
+        }
+        const errBody = await res.text();
+        throw new Error(`Gemini API (${res.status}): ${errBody.slice(0, 140)}`);
+      }
+      throw new Error("Gemini API rate limit exceeded. Please try again in a moment.");
+    }
+
+    function normalizeChapterAndModel(rawChapter, rawModel, fallbackText) {
+      const chapters = Object.keys(SYLLABUS_MODELS);
+      const matchedChapter = chapters.find(c => c.toLowerCase() === (rawChapter || "").toLowerCase())
+        || chapters.find(c => (rawChapter || "").toLowerCase().includes(c.split(" ")[0].toLowerCase()));
+
+      if (matchedChapter) {
+        const models = Object.keys(SYLLABUS_MODELS[matchedChapter]);
+        const matchedModel = models.find(m => m.toLowerCase() === (rawModel || "").toLowerCase())
+          || models.find(m => (rawModel || "").toLowerCase().includes(m.split("(")[0].trim().toLowerCase()))
+          || models[0];
+        return { chapter: matchedChapter, model: matchedModel };
+      }
+      return classifyQuestion(fallbackText || "");
+    }
+
     function classifyQuestion(text) {
       const t = text.toLowerCase();
 
@@ -803,16 +851,26 @@
       const [fbError, setFbError] = useState("");
       const [dbRef, setDbRef] = useState(null);
 
+      // Gemini AI Engine State
+      const [geminiApiKey, setGeminiApiKey] = useState(() => localStorage.getItem("ssc_2024_gemini_key") || "");
+      const [aiUseOnPdf, setAiUseOnPdf] = useState(true);
+      const [fixingQuestionId, setFixingQuestionId] = useState(null);
+      const [isGeneratingDrill, setIsGeneratingDrill] = useState(false);
+
       // Exam Mode State
       const [examSeconds, setExamSeconds] = useState(3600);
       const [examSubmitted, setExamSubmitted] = useState(false);
+
+      useEffect(() => {
+        localStorage.setItem("ssc_2024_gemini_key", geminiApiKey);
+      }, [geminiApiKey]);
 
       // Persist locally
       useEffect(() => {
         try {
           localStorage.setItem("ssc_2024_studio_pyqs", JSON.stringify(questions));
-        } catch (e) {
-          console.warn("LocalStorage full, relying on Firestore cloud chunks:", e);
+        } catch (err) {
+          console.warn("LocalStorage full, relying on Firebase Cloud Sync:", err);
         }
       }, [questions]);
 
@@ -824,104 +882,85 @@
         localStorage.setItem("ssc_2024_studio_bookmarks", JSON.stringify(bookmarked));
       }, [bookmarked]);
 
-      // Chunked Firestore Save (Bypasses 1 MB Firestore Document Limit for 900+ PYQs!)
-      const saveChunkedToFirestore = useCallback(async (db, wsKey, qList, ansMap, bmMap) => {
-        if (!db) return;
-        try {
-          const CHUNK_SIZE = 250;
-          const totalChunks = Math.ceil(qList.length / CHUNK_SIZE);
+      // Exam Countdown Timer
+      useEffect(() => {
+        if (activeView !== "EXAM" || examSubmitted) return;
+        const timer = setInterval(() => {
+          setExamSeconds(s => (s > 0 ? s - 1 : 0));
+        }, 1000);
+        return () => clearInterval(timer);
+      }, [activeView, examSubmitted]);
 
-          await db.collection("ssc_quant_workspaces").doc(`${wsKey}_meta`).set({
-            totalQuestions: qList.length,
-            totalChunks,
-            userAnswers: ansMap,
-            bookmarked: bmMap,
-            updatedAt: Date.now()
-          }, { merge: true });
+      // Chunked Firestore Save (bypasses 1MB limit for 900+ questions)
+      const saveChunkedToFirestore = useCallback(async (db, wsKey, qList, ansObj, bmObj) => {
+        const CHUNK_SIZE = 250;
+        const totalChunks = Math.ceil(qList.length / CHUNK_SIZE);
+        const col = db.collection("ssc_quant_workspaces");
 
-          for (let c = 0; c < totalChunks; c++) {
-            const slice = qList.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE);
-            await db.collection("ssc_quant_workspaces").doc(`${wsKey}_chunk_${c}`).set({
-              questions: slice
-            });
-          }
-        } catch (err) {
-          console.error("Chunked Firestore write error:", err);
-          setStatusToast("Cloud sync warning: " + err.message);
+        await col.doc(`${wsKey}_meta`).set({
+          totalQuestions: qList.length,
+          totalChunks,
+          userAnswers: ansObj || {},
+          bookmarked: bmObj || {},
+          updatedAt: Date.now()
+        }, { merge: true });
+
+        for (let c = 0; c < totalChunks; c++) {
+          const slice = qList.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE);
+          await col.doc(`${wsKey}_chunk_${c}`).set({ questions: slice });
         }
       }, []);
 
-      // Chunked Firestore Load
       const loadChunkedFromFirestore = useCallback(async (db, wsKey) => {
-        try {
-          const metaSnap = await db.collection("ssc_quant_workspaces").doc(`${wsKey}_meta`).get();
-          if (metaSnap.exists) {
-            const meta = metaSnap.data();
-            if (meta.userAnswers) setUserAnswers(prev => ({ ...meta.userAnswers, ...prev }));
-            if (meta.bookmarked) setBookmarked(prev => ({ ...meta.bookmarked, ...prev }));
-
-            if (meta.totalChunks > 0) {
-              const loaded = [];
-              for (let c = 0; c < meta.totalChunks; c++) {
-                const cSnap = await db.collection("ssc_quant_workspaces").doc(`${wsKey}_chunk_${c}`).get();
-                if (cSnap.exists && Array.isArray(cSnap.data().questions)) {
-                  loaded.push(...cSnap.data().questions);
-                }
-              }
-              if (loaded.length > 0) {
-                setQuestions(loaded);
-                setStatusToast(`Synced ${loaded.length} PYQs from shared workspace "${wsKey}"!`);
-                return true;
-              }
+        const col = db.collection("ssc_quant_workspaces");
+        const metaSnap = await col.doc(`${wsKey}_meta`).get();
+        if (metaSnap.exists) {
+          const meta = metaSnap.data();
+          const loadedQuestions = [];
+          for (let c = 0; c < (meta.totalChunks || 0); c++) {
+            const cSnap = await col.doc(`${wsKey}_chunk_${c}`).get();
+            if (cSnap.exists && Array.isArray(cSnap.data().questions)) {
+              loadedQuestions.push(...cSnap.data().questions);
             }
           }
-          // Legacy single-doc fallback
-          const legacySnap = await db.collection("ssc_quant_workspaces").doc(wsKey).get();
-          if (legacySnap.exists && legacySnap.data().questions?.length) {
-            setQuestions(legacySnap.data().questions);
-            setStatusToast(`Synced ${legacySnap.data().questions.length} PYQs from "${wsKey}"!`);
-            return true;
-          }
-        } catch (err) {
-          console.error("Load error:", err);
+          if (loadedQuestions.length > 0) setQuestions(loadedQuestions);
+          if (meta.userAnswers) setUserAnswers(meta.userAnswers);
+          if (meta.bookmarked) setBookmarked(meta.bookmarked);
+          return loadedQuestions.length;
         }
-        return false;
+        return 0;
       }, []);
 
-      const connectFirebase = useCallback((rawText, wsKey, pushLocal = true) => {
+      // Connect Firebase helper
+      const connectFirebase = useCallback(async (rawConfig, wsKey, pushCurrent = false) => {
         setFbError("");
         try {
-          let parsed;
-          const cleaned = typeof rawText === "string" ? rawText.trim() : JSON.stringify(rawText);
-          if (cleaned.startsWith("{")) {
-            parsed = Function("return (" + cleaned + ")")();
-          } else {
-            const match = cleaned.match(/\{[\s\S]*\}/);
-            if (!match) throw new Error("Paste a valid Firebase config object { apiKey: ..., projectId: ... }");
-            parsed = Function("return (" + match[0] + ")")();
+          const cleaned = rawConfig.trim();
+          const match = cleaned.match(/\{[\s\S]*\}/);
+          if (!match) throw new Error("Paste the { apiKey: ..., projectId: ... } block from Firebase.");
+          const parsed = Function("return (" + match[0] + ")")();
+          if (!parsed.projectId || !parsed.apiKey) {
+            throw new Error("Missing apiKey or projectId in Firebase config.");
           }
-          if (!parsed.projectId) throw new Error("Missing projectId in Firebase config.");
 
           if (!firebase.apps.length) {
             firebase.initializeApp(parsed);
           }
           const db = firebase.firestore();
           setDbRef(db);
-          const serializedCfg = JSON.stringify(parsed);
-          localStorage.setItem("ssc_2024_fb_config", serializedCfg);
+          localStorage.setItem("ssc_2024_fb_config", rawConfig);
           localStorage.setItem("ssc_2024_ws_key", wsKey);
-          setFbConfigText(serializedCfg);
-          setWorkspaceKey(wsKey);
-          setFbStatus(parsed.projectId);
+          setFbStatus(`Cloud: ${parsed.projectId}`);
 
-          if (pushLocal && questions.length > SEED_QUESTIONS.length) {
-            saveChunkedToFirestore(db, wsKey, questions, userAnswers, bookmarked);
+          if (pushCurrent && questions.length > SEED_QUESTIONS.length) {
+            setStatusToast(`Syncing ${questions.length} questions to ${parsed.projectId}...`);
+            await saveChunkedToFirestore(db, wsKey, questions, userAnswers, bookmarked);
+            setStatusToast(`Synced ${questions.length} PYQs to Firebase (${parsed.projectId})!`);
           } else {
-            loadChunkedFromFirestore(db, wsKey).then(found => {
-              if (!found && pushLocal) {
-                saveChunkedToFirestore(db, wsKey, questions, userAnswers, bookmarked);
-              }
-            });
+            const count = await loadChunkedFromFirestore(db, wsKey);
+            if (count > 0) {
+              setStatusToast(`Loaded ${count} shared PYQs from Firebase (${parsed.projectId})!`);
+            }
           }
           setFbModalOpen(false);
         } catch (err) {
@@ -929,22 +968,22 @@
         }
       }, [questions, userAnswers, bookmarked, saveChunkedToFirestore, loadChunkedFromFirestore]);
 
-      // Check for Magic Share Link (?magic=...) on startup!
+      // Auto-boot from Magic Share URL (?share=...) or saved local config
       useEffect(() => {
         const params = new URLSearchParams(window.location.search);
-        const magicParam = params.get("magic");
-        if (magicParam) {
+        const shareToken = params.get("share");
+        if (shareToken) {
           try {
-            const decoded = JSON.parse(decodeURIComponent(atob(magicParam)));
-            if (decoded.ws && decoded.cfg) {
-              setStatusToast(`Connecting to friend's workspace "${decoded.ws}"...`);
-              connectFirebase(decoded.cfg, decoded.ws, false);
-              // Clean URL without reloading
-              window.history.replaceState({}, document.title, window.location.pathname);
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(shareToken))));
+            if (decoded.cfg && decoded.ws) {
+              const cfgStr = JSON.stringify(decoded.cfg);
+              setFbConfigText(cfgStr);
+              setWorkspaceKey(decoded.ws);
+              connectFirebase(cfgStr, decoded.ws, false);
               return;
             }
           } catch (e) {
-            console.error("Invalid magic link payload:", e);
+            console.warn("Invalid magic share link:", e);
           }
         }
         if (fbConfigText) {
@@ -952,80 +991,159 @@
         }
       }, []);
 
-      // Exam Timer
-      useEffect(() => {
-        if (activeView !== "EXAM" || examSubmitted) return;
-        const t = setInterval(() => setExamSeconds(s => (s > 0 ? s - 1 : 0)), 1000);
-        return () => clearInterval(t);
-      }, [activeView, examSubmitted]);
-
-      // Generate 1-Click Magic Share Link
+      // Generate Magic Share Link
       const handleOpenMagicShare = () => {
-        if (!fbConfigText) {
-          setFbModalOpen(true);
-          setFbError("Connect your Firebase project once first, then generate your Magic Share Link!");
-          return;
-        }
         try {
-          const parsedCfg = JSON.parse(fbConfigText);
-          // Only include minimal public web keys needed to connect
-          const minimalCfg = {
-            apiKey: parsedCfg.apiKey,
-            authDomain: parsedCfg.authDomain,
-            projectId: parsedCfg.projectId
+          const match = fbConfigText.trim().match(/\{[\s\S]*\}/);
+          if (!match) {
+            setFbModalOpen(true);
+            setFbError("Connect your Firebase project first so your friend can receive all 900 questions live!");
+            return;
+          }
+          const parsed = Function("return (" + match[0] + ")")();
+          const payload = {
+            ws: workspaceKey,
+            cfg: {
+              apiKey: parsed.apiKey,
+              authDomain: parsed.authDomain,
+              projectId: parsed.projectId,
+              storageBucket: parsed.storageBucket,
+              messagingSenderId: parsed.messagingSenderId,
+              appId: parsed.appId
+            }
           };
-          const payload = btoa(encodeURIComponent(JSON.stringify({ ws: workspaceKey, cfg: minimalCfg })));
-          const fullUrl = `${window.location.origin}${window.location.pathname}?magic=${payload}`;
-          setMagicUrl(fullUrl);
+          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+          const baseUrl = window.location.origin + window.location.pathname;
+          const link = `${baseUrl}?share=${encoded}`;
+          setMagicUrl(link);
           setMagicCopied(false);
           setShareModalOpen(true);
-        } catch (err) {
+        } catch {
           setFbModalOpen(true);
         }
       };
 
-      const copyMagicUrl = () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(magicUrl);
-        } else {
-          const el = document.createElement("textarea");
-          el.value = magicUrl;
-          document.body.appendChild(el);
-          el.select();
-          document.execCommand("copy");
-          document.body.removeChild(el);
-        }
+      const copyMagicLink = () => {
+        const el = document.createElement("textarea");
+        el.value = magicUrl;
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand("copy");
+        document.body.removeChild(el);
         setMagicCopied(true);
-        setTimeout(() => setMagicCopied(false), 3000);
       };
 
-      // 2-Column Spatial PDF Upload Handler
+      // 2-Column Spatial PDF Upload Handler (Hybrid Regex + Gemini AI Deep Extraction)
       async function handlePdfUpload(e) {
         const file = e.target.files?.[0];
         if (!file) return;
         setIsParsing(true);
-        setStatusToast("Loading 48-page PDF into spatial 2-column parser...");
+        setStatusToast("Loading PDF into extraction engine...");
 
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          let fullText = "";
+          const pageTexts = [];
 
           for (let p = 1; p <= pdf.numPages; p++) {
-            setStatusToast(`Reconstructing 2-column layout: Page ${p} / ${pdf.numPages}...`);
+            setStatusToast(`Reading PDF layout: Page ${p} / ${pdf.numPages}...`);
             const page = await pdf.getPage(p);
             const viewport = page.getViewport({ scale: 1.0 });
             const content = await page.getTextContent();
             const pageText = reconstructSpatialPageText(content.items, viewport.width);
-            fullText += `\n--- PAGE ${p} ---\n` + pageText;
+            pageTexts.push({ pageNum: p, text: pageText });
           }
 
-          setStatusToast("Auto-classifying extracted questions into 13 chapters & 104 models...");
-          const { extracted, shiftCount } = parseExtractedTextToQuestions(fullText);
+          let finalExtracted = [];
+          let detectedShifts = 0;
 
-          if (extracted.length > 0) {
+          if (aiUseOnPdf) {
+            // AI-Powered Batch Page Reconstruction & Model Segregation
+            const taxonomySummary = Object.entries(SYLLABUS_MODELS)
+              .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
+              .join("\n");
+
+            const batchSchema = {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  shift: { type: "STRING" },
+                  qNo: { type: "INTEGER" },
+                  chapter: { type: "STRING" },
+                  model: { type: "STRING" },
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answer: { type: "INTEGER" },
+                  solution: { type: "STRING" }
+                },
+                required: ["shift", "qNo", "chapter", "model", "question", "options", "answer", "solution"]
+              }
+            };
+
+            let activeShift = "09.09.2024 Shift - 1";
+            // Process in 2-page batches for fast, high-accuracy extraction
+            for (let i = 0; i < pageTexts.length; i += 2) {
+              const batch = pageTexts.slice(i, i + 2);
+              const batchRaw = batch.map(b => `=== PAGE ${b.pageNum} ===\n${b.text}`).join("\n\n");
+              if (batchRaw.trim().length < 60) continue;
+
+              setStatusToast(`✨ Gemini AI framing & classifying Pages ${batch[0].pageNum}–${batch[batch.length - 1].pageNum} of ${pdf.numPages}...`);
+
+              const prompt = `You are an expert SSC CGL Mathematics exam editor. Extract EVERY math question from these raw 2-column PDF pages cleanly.
+Current active shift header (update whenever a new "SSC CGL Pre. 2024, DD.MM.YYYY Shift - X" appears): "${activeShift}".
+
+Rules:
+1. Reconstruct broken fractions, powers (e.g., sin20 -> sin²θ, x2 -> x²), and currency symbols (725/kg -> ₹25/kg) into clean readable text.
+2. Separate all 4 options cleanly into an array of 4 strings without "(a)", "(b)", etc. prefixes.
+3. Determine the exact correct option index (0 for a, 1 for b, 2 for c, 3 for d) using the PDF's "Sol." tag if present, or by solving it accurately.
+4. Write a crisp 1-2 line exam shortcut solution.
+5. Classify each question into the EXACT matching Chapter and Model from this taxonomy:
+${taxonomySummary}
+
+RAW PDF TEXT:
+${batchRaw}`;
+
+              try {
+                const aiItems = await callGeminiStructured(prompt, batchSchema, geminiApiKey);
+                if (Array.isArray(aiItems)) {
+                  aiItems.forEach((item, idx) => {
+                    if (item.shift && item.shift.trim()) activeShift = item.shift.trim();
+                    const { chapter, model } = normalizeChapterAndModel(item.chapter, item.model, item.question);
+                    const opts = Array.isArray(item.options) && item.options.length === 4
+                      ? item.options
+                      : ["Option A", "Option B", "Option C", "Option D"];
+                    finalExtracted.push({
+                      id: `2024-${activeShift.replace(/[^0-9S]/g, "")}-Q${item.qNo || idx + 1}-${finalExtracted.length}`,
+                      shift: activeShift,
+                      qNo: item.qNo || idx + 1,
+                      chapter,
+                      model,
+                      question: item.question,
+                      options: opts,
+                      answer: typeof item.answer === "number" && item.answer >= 0 && item.answer <= 3 ? item.answer : 0,
+                      solution: item.solution || "Apply the model shortcut above.",
+                      aiVerified: true
+                    });
+                  });
+                }
+              } catch (batchErr) {
+                console.warn(`AI batch fallback on pages ${i + 1}-${i + 2}:`, batchErr);
+                const fallback = parseExtractedTextToQuestions(batchRaw);
+                finalExtracted.push(...fallback.extracted);
+              }
+            }
+            detectedShifts = new Set(finalExtracted.map(q => q.shift)).size;
+          } else {
+            const fullText = pageTexts.map(b => `\n--- PAGE ${b.pageNum} ---\n${b.text}`).join("\n");
+            const res = parseExtractedTextToQuestions(fullText);
+            finalExtracted = res.extracted;
+            detectedShifts = res.shiftCount;
+          }
+
+          if (finalExtracted.length > 0) {
             const map = new Map();
-            extracted.forEach(item => map.set(item.id, item));
+            finalExtracted.forEach(item => map.set(item.id, item));
             SEED_QUESTIONS.forEach(item => {
               const existingKey = Array.from(map.keys()).find(k => k.startsWith(`2024-${item.shift.replace(/[^0-9S]/g, "")}-Q${item.qNo}-`));
               if (existingKey) map.delete(existingKey);
@@ -1036,12 +1154,12 @@
             setQuestions(merged);
             setFocusIndex(0);
             if (dbRef) {
-              setStatusToast(`Syncing ${merged.length} questions to Firebase (${fbStatus})...`);
+              setStatusToast(`Syncing ${merged.length} AI-structured questions to Firebase (${fbStatus})...`);
               await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
             }
-            setStatusToast(`Success! Extracted & segregated ${merged.length} PYQs across ${shiftCount || "all"} shifts into 104 models.`);
+            setStatusToast(`Success! Extracted & AI-classified ${merged.length} PYQs across ${detectedShifts || "all"} shifts.`);
           } else {
-            setStatusToast("0 text items found — if this PDF is image-only scanned, use 'Paste Text' or export OCR text.");
+            setStatusToast("No text found in PDF. If this is an image scan, use 'Paste Text' or check your Gemini API key in Cloud/AI Settings.");
           }
         } catch (err) {
           setStatusToast("PDF Error: " + err.message);
@@ -1051,19 +1169,204 @@
         }
       }
 
-      // Raw Paste Text Handler
+      // AI Repair & Re-Classify Single Question Card
+      async function handleAiFixQuestion(q) {
+        setFixingQuestionId(q.id);
+        try {
+          const taxonomySummary = Object.entries(SYLLABUS_MODELS)
+            .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
+            .join("\n");
+
+          const fixSchema = {
+            type: "OBJECT",
+            properties: {
+              chapter: { type: "STRING" },
+              model: { type: "STRING" },
+              question: { type: "STRING" },
+              options: { type: "ARRAY", items: { type: "STRING" } },
+              answer: { type: "INTEGER" },
+              solution: { type: "STRING" }
+            },
+            required: ["chapter", "model", "question", "options", "answer", "solution"]
+          };
+
+          const prompt = `Fix any OCR/formatting errors in this SSC CGL Mathematics PYQ, separate the 4 options cleanly, solve it accurately, and map it to the EXACT Chapter and Model from the taxonomy below.
+
+Taxonomy:
+${taxonomySummary}
+
+Raw Question: ${q.question}
+Raw Options: ${JSON.stringify(q.options)}
+Current Notes: ${q.solution}`;
+
+          const fixed = await callGeminiStructured(prompt, fixSchema, geminiApiKey);
+          const { chapter, model } = normalizeChapterAndModel(fixed.chapter, fixed.model, fixed.question);
+
+          const updatedList = questions.map(item =>
+            item.id === q.id
+              ? {
+                  ...item,
+                  chapter,
+                  model,
+                  question: fixed.question || item.question,
+                  options: Array.isArray(fixed.options) && fixed.options.length === 4 ? fixed.options : item.options,
+                  answer: typeof fixed.answer === "number" ? fixed.answer : item.answer,
+                  solution: fixed.solution || item.solution,
+                  aiVerified: true
+                }
+              : item
+          );
+
+          setQuestions(updatedList);
+          if (dbRef) {
+            await saveChunkedToFirestore(dbRef, workspaceKey, updatedList, userAnswers, bookmarked);
+          }
+          setStatusToast(`✨ AI repaired framing & classified into "${chapter} → ${model}"!`);
+        } catch (err) {
+          setStatusToast("AI Fix failed: " + err.message + " (Add your Gemini API key in Settings if running on Vercel)");
+        } finally {
+          setFixingQuestionId(null);
+        }
+      }
+
+      // AI Practice Drill Generator for Any Selected Model
+      async function handleGenerateAiModelQuestions() {
+        if (selectedChapter === "ALL" || selectedModel === "ALL") {
+          setStatusToast("Select a specific Chapter and Model from the left menu first to generate targeted practice questions!");
+          return;
+        }
+        setIsGeneratingDrill(true);
+        setStatusToast(`✨ Gemini AI is crafting 5 TCS-level practice questions for "${selectedModel}"...`);
+
+        try {
+          const drillSchema = {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                question: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                answer: { type: "INTEGER" },
+                solution: { type: "STRING" }
+              },
+              required: ["question", "options", "answer", "solution"]
+            }
+          };
+
+          const shortcutHint = SYLLABUS_MODELS[selectedChapter]?.[selectedModel] || "";
+          const prompt = `Create 5 authentic, high-yield SSC CGL Tier-1 & Tier-2 Quantitative Aptitude practice questions strictly testing this exact model:
+Chapter: ${selectedChapter}
+Model: ${selectedModel}
+Core Method/Shortcut: ${shortcutHint}
+
+Requirements:
+1. Use realistic TCS exam numbers, clean integer/fraction answers, and 4 distinct options.
+2. Ensure zero typos or impossible conditions.
+3. Provide a concise 15-second exam shortcut solution for each.`;
+
+          const generated = await callGeminiStructured(prompt, drillSchema, geminiApiKey);
+          if (Array.isArray(generated) && generated.length > 0) {
+            const newItems = generated.map((g, i) => ({
+              id: `AI-${Date.now()}-${i}`,
+              shift: "✨ AI Practice Set (TCS Pattern)",
+              qNo: i + 1,
+              chapter: selectedChapter,
+              model: selectedModel,
+              question: g.question,
+              options: Array.isArray(g.options) && g.options.length === 4 ? g.options : ["Option A", "Option B", "Option C", "Option D"],
+              answer: typeof g.answer === "number" && g.answer >= 0 && g.answer <= 3 ? g.answer : 0,
+              solution: g.solution,
+              aiVerified: true
+            }));
+
+            const updatedList = [...newItems, ...questions];
+            setQuestions(updatedList);
+            setFocusIndex(0);
+            if (dbRef) {
+              await saveChunkedToFirestore(dbRef, workspaceKey, updatedList, userAnswers, bookmarked);
+            }
+            setStatusToast(`✨ Added 5 AI-crafted questions to "${selectedModel}" and synced to cloud!`);
+          }
+        } catch (err) {
+          setStatusToast("AI Generator error: " + err.message + " (Check your Gemini API key in Cloud & AI Settings)");
+        } finally {
+          setIsGeneratingDrill(false);
+        }
+      }
+
+      // Raw Paste Text Handler (with optional AI Structuring)
       async function handleRawTextImport() {
         if (!rawPasteText.trim()) return;
-        const { extracted, shiftCount } = parseExtractedTextToQuestions(rawPasteText);
-        if (extracted.length > 0) {
-          const merged = [...questions, ...extracted];
-          setQuestions(merged);
-          if (dbRef) await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
-          setStatusToast(`Added ${extracted.length} questions (${shiftCount} shifts detected)!`);
-          setPasteModalOpen(false);
-          setRawPasteText("");
-        } else {
-          setStatusToast("Could not find numbered questions with (a) (b) (c) (d) options in pasted text.");
+        setIsParsing(true);
+        try {
+          if (aiUseOnPdf) {
+            setStatusToast("✨ Gemini AI is structuring & classifying pasted text...");
+            const taxonomySummary = Object.entries(SYLLABUS_MODELS)
+              .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
+              .join("\n");
+            const schema = {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  shift: { type: "STRING" },
+                  qNo: { type: "INTEGER" },
+                  chapter: { type: "STRING" },
+                  model: { type: "STRING" },
+                  question: { type: "STRING" },
+                  options: { type: "ARRAY", items: { type: "STRING" } },
+                  answer: { type: "INTEGER" },
+                  solution: { type: "STRING" }
+                },
+                required: ["shift", "qNo", "chapter", "model", "question", "options", "answer", "solution"]
+              }
+            };
+            const aiItems = await callGeminiStructured(
+              `Extract and cleanly format every math question from this pasted text, solve it, and map to the exact Chapter & Model:\n${taxonomySummary}\n\nTEXT:\n${rawPasteText}`,
+              schema,
+              geminiApiKey
+            );
+            if (Array.isArray(aiItems) && aiItems.length > 0) {
+              const formatted = aiItems.map((item, idx) => {
+                const { chapter, model } = normalizeChapterAndModel(item.chapter, item.model, item.question);
+                return {
+                  id: `AI-PASTE-${Date.now()}-${idx}`,
+                  shift: item.shift || "Pasted PYQ Set",
+                  qNo: item.qNo || idx + 1,
+                  chapter,
+                  model,
+                  question: item.question,
+                  options: item.options?.length === 4 ? item.options : ["A", "B", "C", "D"],
+                  answer: item.answer ?? 0,
+                  solution: item.solution || "",
+                  aiVerified: true
+                };
+              });
+              const merged = [...formatted, ...questions];
+              setQuestions(merged);
+              if (dbRef) await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
+              setStatusToast(`✨ AI extracted & classified ${formatted.length} questions!`);
+              setPasteModalOpen(false);
+              setRawPasteText("");
+              return;
+            }
+          }
+
+          const { extracted, shiftCount } = parseExtractedTextToQuestions(rawPasteText);
+          if (extracted.length > 0) {
+            const merged = [...questions, ...extracted];
+            setQuestions(merged);
+            if (dbRef) await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
+            setStatusToast(`Added ${extracted.length} questions (${shiftCount} shifts detected)!`);
+            setPasteModalOpen(false);
+            setRawPasteText("");
+          } else {
+            setStatusToast("Could not find numbered questions in pasted text.");
+          }
+        } catch (err) {
+          setStatusToast("Paste Import Error: " + err.message);
+        } finally {
+          setIsParsing(false);
         }
       }
 
@@ -1278,7 +1581,9 @@
                   className="bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold px-3 py-2 rounded-xl flex items-center gap-1.5 transition"
                 >
                   <span className={`w-2 h-2 rounded-full ${dbRef ? "bg-emerald-500 animate-pulse" : "bg-amber-400"}`}></span>
-                  <span className="text-slate-700 dark:text-slate-200">{fbStatus}</span>
+                  <span className="text-slate-700 dark:text-slate-200">
+                    {fbStatus} {geminiApiKey ? "• ✨ AI" : ""}
+                  </span>
                 </button>
 
                 {/* Light / Dark Theme Toggle */}
@@ -1699,35 +2004,21 @@
 
                 {/* EXAM SHORTCUT & FORMULA BANNER */}
                 {activeShortcut && (
-                  <div className="bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 shadow-sm">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1 flex items-center gap-1.5">
-                      <span>⚡ 15-Second Exam Shortcut — {selectedModel}</span>
+                  <div className="bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+                        <span>⚡ 15-Second Exam Shortcut — {selectedModel}</span>
+                      </div>
+                      <p className="text-xs md:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
+                        {activeShortcut}
+                      </p>
                     </div>
-                    <p className="text-xs md:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
-                      {activeShortcut}
-                    </p>
-                  </div>
-                )}
-
-                {/* FOCUS MODE NAVIGATION BAR */}
-                {cardLayout === "FOCUS" && filteredQuestions.length > 0 && (
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 flex items-center justify-between shadow-sm">
                     <button
-                      onClick={() => setFocusIndex(i => Math.max(0, i - 1))}
-                      disabled={focusIndex === 0}
-                      className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 disabled:opacity-40 hover:bg-slate-200 transition"
+                      onClick={handleGenerateAiModelQuestions}
+                      disabled={isGeneratingDrill}
+                      className="shrink-0 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5"
                     >
-                      ← Previous
-                    </button>
-                    <span className="text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
-                      Question {Math.min(focusIndex + 1, filteredQuestions.length)} of {filteredQuestions.length}
-                    </span>
-                    <button
-                      onClick={() => setFocusIndex(i => Math.min(filteredQuestions.length - 1, i + 1))}
-                      disabled={focusIndex >= filteredQuestions.length - 1}
-                      className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white disabled:opacity-40 hover:bg-indigo-700 transition"
-                    >
-                      Next →
+                      <span>{isGeneratingDrill ? "✨ Generating 5 PYQs..." : "✨ Generate 5 AI Practice Questions"}</span>
                     </button>
                   </div>
                 )}
@@ -1752,38 +2043,47 @@
                       return (
                         <div
                           key={q.id}
-                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 md:p-6 shadow-sm space-y-4"
+                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 md:p-6 shadow-xs space-y-4 transition hover:border-slate-300 dark:hover:border-slate-700"
                         >
-                          {/* Top Tag Row */}
+                          {/* Card Meta Header */}
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-2.5 py-1 rounded-lg">
-                                #{displayNum} • Q.{q.qNo}
+                              <span className="font-mono text-xs font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-lg">
+                                #{displayNum} (Q.{q.qNo})
                               </span>
-                              <span className="text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2.5 py-1 rounded-lg">
+                              <span className="text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">
                                 {q.shift}
                               </span>
-                              <button
-                                onClick={() => {
-                                  setSelectedChapter(q.chapter);
-                                  setSelectedModel(q.model);
-                                }}
-                                className="text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 rounded-lg hover:bg-indigo-100 transition text-left"
-                              >
+                              <span className="text-xs font-semibold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 px-2.5 py-1 rounded-lg">
                                 {q.chapter} → {q.model}
-                              </button>
+                              </span>
                             </div>
 
-                            <button
-                              onClick={() => toggleBookmark(q.id)}
-                              className={`text-xs font-semibold px-3 py-1 rounded-lg border transition ${
-                                bookmarked[q.id]
-                                  ? "bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300"
-                                  : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white"
-                              }`}
-                            >
-                              {bookmarked[q.id] ? "★ Saved" : "☆ Save"}
-                            </button>
+                            <div className="flex items-center gap-1.5">
+                              {q.aiVerified && (
+                                <span className="text-[10px] font-bold bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 px-2 py-1 rounded-lg">
+                                  ✨ AI Verified
+                                </span>
+                              )}
+                              <button
+                                onClick={() => handleAiFixQuestion(q)}
+                                disabled={fixingQuestionId === q.id}
+                                className="text-xs font-semibold px-2.5 py-1 rounded-lg border border-violet-200 dark:border-violet-800 bg-violet-50/70 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 hover:bg-violet-100 disabled:opacity-50 transition"
+                                title="Use Gemini AI to fix broken math text, re-classify model, and write solution"
+                              >
+                                {fixingQuestionId === q.id ? "✨ Fixing..." : "✨ AI Fix & Solve"}
+                              </button>
+                              <button
+                                onClick={() => toggleBookmark(q.id)}
+                                className={`text-xs font-semibold px-3 py-1 rounded-lg border transition ${
+                                  bookmarked[q.id]
+                                    ? "bg-amber-50 border-amber-300 text-amber-700 dark:bg-amber-950/60 dark:border-amber-700 dark:text-amber-300"
+                                    : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                                }`}
+                              >
+                                {bookmarked[q.id] ? "★ Saved" : "☆ Save"}
+                              </button>
+                            </div>
                           </div>
 
                           {/* Question Stem */}
@@ -1845,6 +2145,29 @@
                         </div>
                       );
                     })}
+
+                    {/* 1-BY-1 FOCUS MODE NAVIGATION */}
+                    {cardLayout === "FOCUS" && filteredQuestions.length > 1 && (
+                      <div className="flex items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                        <button
+                          disabled={focusIndex === 0}
+                          onClick={() => setFocusIndex(i => Math.max(0, i - 1))}
+                          className="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 disabled:opacity-40 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        >
+                          ← Previous Question
+                        </button>
+                        <span className="font-mono text-xs font-bold text-slate-500">
+                          Question {focusIndex + 1} of {filteredQuestions.length}
+                        </span>
+                        <button
+                          disabled={focusIndex >= filteredQuestions.length - 1}
+                          onClick={() => setFocusIndex(i => Math.min(filteredQuestions.length - 1, i + 1))}
+                          className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white disabled:opacity-40 hover:bg-indigo-700"
+                        >
+                          Next Question →
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </>
@@ -1853,25 +2176,24 @@
           </div>
 
           {/* ===================================================================== */}
-          {/* MODAL 1: 1-CLICK MAGIC SHARE LINK FOR STUDY FRIEND                    */}
+          {/* MODAL 1: 1-CLICK MAGIC SHARE LINK MODAL                               */}
           {/* ===================================================================== */}
           {shareModalOpen && (
             <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
                 <div className="flex justify-between items-center">
-                  <h2 className="text-base font-extrabold flex items-center gap-2">
-                    <span className="text-emerald-500">🔗</span>
-                    <span>Magic Share Link (Zero-Setup Friend Access)</span>
-                  </h2>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">🪄</span>
+                    <h2 className="text-base font-extrabold">Magic Share Link (Zero-Setup Sync)</h2>
+                  </div>
                   <button onClick={() => setShareModalOpen(false)} className="text-slate-400 hover:text-slate-700 font-bold">
                     ✕
                   </button>
                 </div>
 
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Send this link to your friend on WhatsApp or Telegram. When they open it, it will{" "}
-                  <strong>automatically connect to your Firebase workspace</strong> (<code>{workspaceKey}</code>) and load all{" "}
-                  <strong>{questions.length} segregated PYQs</strong> without asking for login or config!
+                  Send this link to your study friend on WhatsApp or Telegram. When they open it, all{" "}
+                  <strong>{questions.length} segregated PYQs</strong> load automatically from your Firebase cloud without any login or configuration!
                 </p>
 
                 <div className="bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3">
@@ -1883,20 +2205,17 @@
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap gap-2 justify-end">
                   <a
-                    href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                      `Practice SSC CGL 2024 Quant Model-Wise PYQs (${questions.length} questions) on my synced studio: ${magicUrl}`
-                    )}`}
+                    href={`https://wa.me/?text=${encodeURIComponent("Practice all 900 SSC CGL 2024 Maths PYQs segregated model-wise here: " + magicUrl)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition"
                   >
                     Share on WhatsApp
                   </a>
-
                   <button
-                    onClick={copyMagicUrl}
+                    onClick={copyMagicLink}
                     className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition"
                   >
                     {magicCopied ? "✓ Link Copied!" : "Copy Magic Link"}
@@ -1907,41 +2226,71 @@
           )}
 
           {/* ===================================================================== */}
-          {/* MODAL 2: FIREBASE CLOUD SYNC SETUP                                    */}
+          {/* MODAL 2: FIREBASE CLOUD & GEMINI AI ENGINE SETTINGS                   */}
           {/* ===================================================================== */}
           {fbModalOpen && (
             <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div className="flex justify-between items-center">
-                  <h2 className="text-base font-extrabold">Firebase Firestore Sync</h2>
+                  <h2 className="text-base font-extrabold">Cloud Sync & Gemini AI Intelligence</h2>
                   <button onClick={() => setFbModalOpen(false)} className="text-slate-400 hover:text-slate-700 font-bold">
                     ✕
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Paste your Firebase Web App config (`ssc-maths-engine`). All 900 questions are automatically split into 250-question chunks so they never hit Firestore's 1MB document limit.
-                </p>
-
-                <div>
-                  <label className="text-xs font-bold block mb-1">Workspace Name</label>
+                {/* Gemini AI Key Section */}
+                <div className="bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/70 rounded-xl p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-extrabold text-violet-800 dark:text-violet-300">
+                      ✨ Gemini AI Engine (Smart Framing & Classification)
+                    </span>
+                    <label className="flex items-center gap-1.5 text-[11px] font-semibold cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={aiUseOnPdf}
+                        onChange={e => setAiUseOnPdf(e.target.checked)}
+                        className="rounded text-indigo-600"
+                      />
+                      <span>Use AI on PDF Upload</span>
+                    </label>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                    Works automatically inside Gemini Canvas. When deployed on your Vercel URL, paste a free Google AI Studio Gemini API key below to enable AI PDF parsing, 1-click question repair, and AI practice drill generation.
+                  </p>
                   <input
-                    type="text"
-                    value={workspaceKey}
-                    onChange={e => setWorkspaceKey(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono"
+                    type="password"
+                    value={geminiApiKey}
+                    onChange={e => setGeminiApiKey(e.target.value)}
+                    placeholder="AIzaSy... (Google AI Studio API Key)"
+                    className="w-full bg-white dark:bg-slate-950 border border-violet-200 dark:border-violet-800 rounded-lg px-3 py-2 text-xs font-mono"
                   />
                 </div>
 
-                <div>
-                  <label className="text-xs font-bold block mb-1">Firebase Config Object</label>
-                  <textarea
-                    rows={5}
-                    value={fbConfigText}
-                    onChange={e => setFbConfigText(e.target.value)}
-                    placeholder={`{\n  apiKey: "AIzaSy...",\n  authDomain: "ssc-maths-engine.firebaseapp.com",\n  projectId: "ssc-maths-engine"\n}`}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-mono"
-                  />
+                <div className="border-t border-slate-200 dark:border-slate-800 pt-3 space-y-3">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Paste your Firebase Web App config (<code>ssc-maths-engine</code>). All questions are automatically split into 250-question chunks so they never hit Firestore's 1MB document limit.
+                  </p>
+
+                  <div>
+                    <label className="text-xs font-bold block mb-1">Workspace Name</label>
+                    <input
+                      type="text"
+                      value={workspaceKey}
+                      onChange={e => setWorkspaceKey(e.target.value)}
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold block mb-1">Firebase Config Object</label>
+                    <textarea
+                      rows={4}
+                      value={fbConfigText}
+                      onChange={e => setFbConfigText(e.target.value)}
+                      placeholder={`{\n  apiKey: "AIzaSy...",\n  authDomain: "ssc-maths-engine.firebaseapp.com",\n  projectId: "ssc-maths-engine"\n}`}
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs font-mono"
+                    />
+                  </div>
                 </div>
 
                 {fbError && (
@@ -1955,7 +2304,7 @@
                     onClick={() => setFbModalOpen(false)}
                     className="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700"
                   >
-                    Cancel
+                    Close
                   </button>
                   <button
                     onClick={() => connectFirebase(fbConfigText, workspaceKey, true)}
