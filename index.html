@@ -190,7 +190,12 @@
 
     async function callGeminiStructured(promptText, responseSchema, userApiKey = "", base64Png = null) {
       const key = (userApiKey || GEMINI_API_KEY || "").trim();
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
+      if (!key) {
+        throw new Error("No Gemini API Key found. Open 'Local Mode / Cloud' in the top-right bar and paste your free Google AI Studio key.");
+      }
+
+      // Use gemini-2.5-flash first (higher free-tier RPM/TPM quota), falling back to gemini-2.0-flash if rate-limited
+      const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
       const parts = [{ text: promptText }];
       if (base64Png) {
         parts.push({
@@ -208,28 +213,37 @@
         }
       };
 
-      let delay = 1000;
-      for (let attempt = 0; attempt < 4; attempt++) {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawJson) throw new Error("Empty AI response");
-          return JSON.parse(rawJson);
+      let lastErr = "";
+      for (const modelName of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${key}`;
+        let delay = 2500;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!rawJson) throw new Error("Empty AI response");
+            return JSON.parse(rawJson);
+          }
+          if (res.status === 429) {
+            lastErr = `429 Rate Limit on ${modelName}`;
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          if (res.status >= 500) {
+            await new Promise(r => setTimeout(r, 1500));
+            continue;
+          }
+          const errBody = await res.text();
+          throw new Error(`Gemini API (${res.status}): ${errBody.slice(0, 140)}`);
         }
-        if (res.status === 429 || res.status >= 500) {
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-          continue;
-        }
-        const errBody = await res.text();
-        throw new Error(`Gemini API (${res.status}): ${errBody.slice(0, 140)}`);
       }
-      throw new Error("Gemini API rate limit exceeded. Please try again in a moment.");
+      throw new Error(`Rate limit reached (${lastErr}). Wait 30 seconds or check quota at aistudio.google.com.`);
     }
 
     function normalizeChapterAndModel(rawChapter, rawModel, fallbackText) {
@@ -1119,6 +1133,12 @@
               const pageObj = pageDataList[i];
               if (!pageObj.base64Png && pageObj.text.trim().length < 60) continue;
 
+              // Pace requests (4.2s gap) to stay safely within Google AI Studio Free Tier 15 RPM limit
+              if (i > 2) {
+                setStatusToast(`⏳ Cooling down 4s for Free-Tier RPM limit before Page ${pageObj.pageNum}/${pdf.numPages} (${finalExtracted.length} PYQs done)...`);
+                await new Promise(r => setTimeout(r, 4200));
+              }
+
               setStatusToast(`✨ Vision AI reading & solving Page ${pageObj.pageNum} of ${pdf.numPages} (${finalExtracted.length} PYQs extracted so far)...`);
 
               const prompt = `You are a gold-medalist SSC CGL Mathematics faculty. Look at the attached PDF page image (note: this PDF uses a 3-column layout per page!). Extract EVERY math question cleanly in order (Column 1 top-to-bottom, then Column 2, then Column 3), solve each one carefully, and classify it.
@@ -1272,7 +1292,7 @@ Instructions:
 
       // Batch AI Re-Verify & Fix Unverified Questions in Current View
       async function handleBatchAiVerifyFiltered() {
-        const unverified = filteredQuestions.filter(q => !q.aiVerified).slice(0, 15);
+        const unverified = filteredQuestions.filter(q => !q.aiVerified).slice(0, 10);
         if (unverified.length === 0) {
           setStatusToast("All visible questions in this view are already ✨ AI Verified!");
           return;
@@ -1342,66 +1362,6 @@ ${JSON.stringify(unverified.map(u => ({ id: u.id, question: u.question, options:
           setFbError("Add your free Google AI Studio Gemini API key below to run AI Batch Verification.");
         } finally {
           setIsBatchVerifying(false);
-        }
-      }
-
-      // AI Repair & Re-Classify Single Question Card
-      async function handleAiFixQuestion(q) {
-        setFixingQuestionId(q.id);
-        try {
-          const taxonomySummary = Object.entries(SYLLABUS_MODELS)
-            .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
-            .join("\n");
-
-          const fixSchema = {
-            type: "OBJECT",
-            properties: {
-              chapter: { type: "STRING" },
-              model: { type: "STRING" },
-              question: { type: "STRING" },
-              options: { type: "ARRAY", items: { type: "STRING" } },
-              answer: { type: "INTEGER" },
-              solution: { type: "STRING" }
-            },
-            required: ["chapter", "model", "question", "options", "answer", "solution"]
-          };
-
-          const prompt = `Fix any OCR/formatting errors in this SSC CGL Mathematics PYQ, separate the 4 options cleanly, solve it accurately, and map it to the EXACT Chapter and Model from the taxonomy below.
-
-Taxonomy:
-${taxonomySummary}
-
-Raw Question: ${q.question}
-Raw Options: ${JSON.stringify(q.options)}
-Current Notes: ${q.solution}`;
-
-          const fixed = await callGeminiStructured(prompt, fixSchema, geminiApiKey);
-          const { chapter, model } = normalizeChapterAndModel(fixed.chapter, fixed.model, fixed.question);
-
-          const updatedList = questions.map(item =>
-            item.id === q.id
-              ? {
-                  ...item,
-                  chapter,
-                  model,
-                  question: fixed.question || item.question,
-                  options: Array.isArray(fixed.options) && fixed.options.length === 4 ? fixed.options : item.options,
-                  answer: typeof fixed.answer === "number" ? fixed.answer : item.answer,
-                  solution: fixed.solution || item.solution,
-                  aiVerified: true
-                }
-              : item
-          );
-
-          setQuestions(updatedList);
-          if (dbRef) {
-            await saveChunkedToFirestore(dbRef, workspaceKey, updatedList, userAnswers, bookmarked);
-          }
-          setStatusToast(`✨ AI repaired framing & classified into "${chapter} → ${model}"!`);
-        } catch (err) {
-          setStatusToast("AI Fix failed: " + err.message + " (Add your Gemini API key in Settings if running on Vercel)");
-        } finally {
-          setFixingQuestionId(null);
         }
       }
 
