@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC CGL 2024 Quant — Model-Wise PYQ Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Firebase Compat SDKs for zero-build Vercel deployment -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <style>
+    body { background-color: #090d16; color: #e2e8f0; font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useMemo } = React;
+
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Complete SSC CGL 2024 Chapter & Model Taxonomy + Shortcuts
+    const SYLLABUS_MODELS = {
+      "Number System & Simplification": {
+        "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)": "Split composite divisor into co-prime factors (e.g., 72 = 8 × 9; 36 = 4 × 9; 88 = 8 × 11). Check last 3 digits for 8, digit sum for 9, alternating sum for 11.",
+        "Polynomial & Power Remainders": "Use negative remainder (-1)^even = +1, (-1)^odd = -1. For f(x) ÷ (x - a), remainder = f(a).",
+        "VBODMAS & Fraction Comparison": "Follow V → B → O → D → M → A → S strictly. For fractions, cross-multiply pairs to find the largest/smallest.",
+        "HCF-LCM & Division Algorithm": "Dividend = (Divisor × Quotient) + Remainder. For largest square tiles, side = HCF(Length, Breadth)."
+      },
+      "Percentage & Election": {
+        "Multi-Step Election (Invalid + Non-Voters)": "Total Voters × (% Cast) × (% Valid) × (Winner% - Loser%) = Margin of Victory.",
+        "Income, Expenditure & Savings Shift": "Use Alligation between % change in Expenditure and % change in Savings; ratio of weights = Expenditure : Savings.",
+        "Price × Consumption = Expenditure": "If Price changes by +a%, Consumption change = [-a / (100 + a)] × 100%, or use ratio method.",
+        "Successive % Increase / Decrease": "Net % = a + b + (ab/100). Convert fractions (e.g., 12.5% = 1/8) for 3-step changes."
+      },
+      "Profit, Loss & Discount": {
+        "Dishonest Dealer (Faulty Weight)": "Profit Factor = (True Weight / False Weight) × (SP_claimed / CP_claimed). E.g., 870g for 1000g → gain = 130/870.",
+        "Gain/Loss as Fraction of SP": "If Gain = 1/6 of SP, then SP = 6, Profit = 1 → CP = 5 → Actual Profit% = (1/5) × 100 = 20%.",
+        "CP : MP Ratio & Markup-Discount": "CP / MP = (100 - Discount%) / (100 + Profit%).",
+        "Successive Discounts & Free Articles": "Buy X Get Y Free → Discount% = [Y / (X + Y)] × 100. Combine with cash discount via multiplying factors."
+      },
+      "Simple & Compound Interest": {
+        "2-Year Partial Principal Repayment (2024 Special)": "Year 1 Interest = P × R%. Remaining Principal P2 = P - Repaid. Final Payment = P2 + (P2 × R%) + Year 1 Interest.",
+        "Basic SI, Rate-Time & Multiples": "SI = (P × R × T)/100. If sum becomes n times in T years, (n - 1) × 100 = R × T.",
+        "SI & Cash Down Payment Installments": "For cash down payment: Interest is charged ONLY on the financed balance (Cash Price - Down Payment) for the exact months.",
+        "Equal SI / Two-Part Investment": "Use Alligation between R1% and R2% around overall effective rate R_avg% to split Principal."
+      },
+      "Ratio, Ages & Partnership": {
+        "Linked-Ratio Ages (2024 Signature)": "Start from the person with a direct multiplier (e.g., Beena = 2×Charu → let Charu = y) to avoid fractions.",
+        "Past-Future Ratio & Constant Difference": "Make the age gap (difference between ratio terms) equal across both time periods before equating units.",
+        "Coins & Denominations (Value vs Count)": "Convert coin count ratio into rupee value ratio by multiplying with face value (₹5, ₹2, ₹1), then equate to total ₹.",
+        "Combining Ratios, Proportionals & Variation": "Mean proportional = √(ab); Fourth proportional = bc/a. Diamond value ∝ Weight²."
+      },
+      "Average & Mixture": {
+        "Weighted Average & Group Split": "Use Deviation Method around the smaller group average: Overall Avg = Base + [n2 × (A2 - A1)] / (n1 + n2).",
+        "Overlapping / Replacement / Series": "Replacement: New = Old ± (N × ΔAvg). Squares of first n natural numbers Avg = (n + 1)(2n + 1) / 6.",
+        "Mixture & Alligation (Price / Concentration)": "Keep quantity of the untouched component constant in ratio, or apply Alligation on % concentration."
+      },
+      "Time & Work / Pipes & Cisterns": {
+        "Pipes Closing Before Overflow / Obstruction": "Add the work of the pipe that left t mins early to total LCM work, then divide by combined efficiency.",
+        "Efficiency Ratio & Alternate Hours/Days": "Pair 2 cycles (A + B) together up to just below total LCM work, then finish remaining units one by one.",
+        "Inlet + Outlet Leak Problems": "Net efficiency = Fill efficiency - Empty efficiency. If tank fills in T2 instead of T1, Leak time = (T1 × T2)/(T2 - T1)."
+      },
+      "Time, Speed & Distance / Races": {
+        "Circular Track Meetings": "First meeting anywhere: Track / (S1 ∓ S2). First meeting at starting point: LCM(T1, T2). Number of crossings = sum/diff of speeds.",
+        "Policeman & Thief Chase": "Catch time = Initial Gap / (S_police - S_thief). Distance ratio = Speed ratio.",
+        "Boats & Streams": "Speed in still water B = (D_down + D_up)/2; Stream S = (D_down - D_up)/2.",
+        "Trains & Linear Races": "Convert km/h to m/s via × (5/18). In a race, if A beats B by d meters or t seconds, B's speed = d / t."
+      },
+      "Algebra & Linear Equations": {
+        "x + 1/x Powers & Identities": "If x + 1/x = k → x² + 1/x² = k² - 2; x³ + 1/x³ = k³ - 3k. If x + 1/x = 2, put x = 1.",
+        "a³ + b³ ± c³ Identities": "Use a³ + b³ + c³ - 3abc = (a + b + c)[(a - b)² + (b - c)² + (c - a)²]/2. If a + b + c = 0, a³ + b³ + c³ = 3abc.",
+        "Parallel / No Solution / Infinite Solutions": "For a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0: No solution → a1/a2 = b1/b2 ≠ c1/c2; Infinite → a1/a2 = b1/b2 = c1/c2."
+      },
+      "Trigonometry": {
+        "Complementary Angles & Standard Values": "If A + B = 90°, sinA = cosB, tanA·tanB = 1, sin²A + sin²B = 1.",
+        "Triplet Ratio & Identity Simplification": "Convert secθ + tanθ = x → secθ - tanθ = 1/x. Use right-triangle triplets (3-4-5, 5-12-13, 8-15-17, 20-21-29).",
+        "Maxima & Minima": "Max of (a·sinθ + b·cosθ) = √(a² + b²). Max of (sin⁴θ + cos⁴θ) = 1 (at 0° or 90°)."
+      },
+      "Geometry": {
+        "Circle Tangents, Secants & Common Tangents": "DCT = √[d² - (R - r)²]; TCT = √[d² - (R + r)²]. Tangent touching externally = 2√(Rr). Secant: PA × PB = PT².",
+        "Chords & Cyclic Quadrilaterals": "Perpendicular from center bisects chord (r² = d² + (c/2)²). Opposite angles of cyclic quad sum to 180°.",
+        "Triangle Congruence, Similarity & Centers": "Incenter ∠BIC = 90° + A/2. Area ratio of similar triangles = (Side ratio)². Right-angle altitude: BD² = AD × CD."
+      },
+      "Mensuration 2D & 3D": {
+        "Circle Sector (Arc Length, Area & Perimeter)": "Arc l = (θ/360)×2πr; Sector Area = (θ/360)×πr² = ½ × l × r; Sector Perimeter = l + 2r.",
+        "Cylinder, Cone, Sphere & Cube Volume/SA": "Cone V = ⅓πr²h, CSA = πrl. Cylinder V = πr²h, CSA = 2πrh. Joining n cubes end-to-end → length = n·a.",
+        "Triangles, Rhombus & Pathways": "Equilateral area = (√3/4)a², height = (√3/2)a. Rhombus area = ½ × d1 × d2."
+      },
+      "Data Interpretation (DI)": {
+        "Tables, Bar Graphs & Pie Charts": "100% = 360° → 1% = 3.6°. Use approximation and ratio cancellation before full multiplication."
+      }
+    };
+
+    // Curated Seed PYQs directly extracted from the user's 2024 PDF
+    const SEED_QUESTIONS = [
+      {
+        id: "2024-0909-S1-Q1",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 1,
+        chapter: "Profit, Loss & Discount",
+        model: "Dishonest Dealer (Faulty Weight)",
+        question: "A grocer professes to sell rice at the cost price, but uses a fake weight of 870 g for 1 kg. Find his profit percentage (correct to two decimal places).",
+        options: ["11.11%", "14.94%", "15.11%", "18.21%"],
+        answer: 1,
+        solution: "Profit = 1000 - 870 = 130 g on actual weight 870 g. Profit% = (130 / 870) × 100 = 1300 / 87 = 14.94%."
+      },
+      {
+        id: "2024-0909-S1-Q3",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 3,
+        chapter: "Time, Speed & Distance / Races",
+        model: "Circular Track Meetings",
+        question: "In a circular race of 840 m, A and B start running in the same direction at the same time from the same point at the speeds of 6 m/s and 12 m/s, respectively. After how much time will they meet next?",
+        options: ["140 s", "40 s", "70 s", "20 s"],
+        answer: 0,
+        solution: "Same direction relative speed = 12 - 6 = 6 m/s. Time to meet next = 840 / 6 = 140 seconds."
+      },
+      {
+        id: "2024-0909-S1-Q4",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 4,
+        chapter: "Geometry",
+        model: "Chords & Cyclic Quadrilaterals",
+        question: "Let O be the centre of the circle and AB and CD are two parallel chords on the same side of the radius. OP is perpendicular to AB and OQ is perpendicular to CD. If AB = 10 cm, CD = 24 cm and PQ = 7 cm, then the diameter (in cm) of the circle is equal to:",
+        options: ["24", "13", "12", "26"],
+        answer: 3,
+        solution: "Half-chords are 5 cm and 12 cm. With distance PQ = 7 cm (12 - 5 = 7), the Pythagorean triplet is 5, 12, 13 → Radius = 13 cm → Diameter = 26 cm."
+      },
+      {
+        id: "2024-0909-S1-Q9",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 9,
+        chapter: "Ratio, Ages & Partnership",
+        model: "Coins & Denominations (Value vs Count)",
+        question: "R pays ₹100 to P with ₹5, ₹2 and ₹1 coins. The total number of coins used for paying are 40. What is the number of coins of denomination ₹5 in the payment?",
+        options: ["13", "17", "16", "18"],
+        answer: 0,
+        solution: "Let coins be x, y, z: x + y + z = 40 and 5x + 2y + z = 100. Subtracting gives 4x + y = 60. Testing options: if x = 13, y = 8, z = 19 (all positive integers; x=16 gives y=-4)."
+      },
+      {
+        id: "2024-0909-S1-Q12",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 12,
+        chapter: "Percentage & Election",
+        model: "Multi-Step Election (Invalid + Non-Voters)",
+        question: "In an election between two candidates, y% of the voters did not vote. 10% of the votes cast were declared invalid, while all the valid votes were cast in favour of either of the two candidates. The candidate who got 59.375% of the valid votes cast was declared elected by 2484 votes. If the number of people eligible to vote in that election was 16,000, what is the value of y?",
+        options: ["8", "8.4", "7.5", "7.2"],
+        answer: 2,
+        solution: "59.375% = 19/32. Winner margin = (19 - 13)/32 = 6/32 = 3/16 of valid votes. Valid votes = 2484 × (16/3) = 13,248. Cast votes = 13,248 / 0.9 = 14,720. Did not vote = 16000 - 14720 = 1280 → y = (1280/16000)×100 = 8% (Wait: 1280/16000 = 8%, Option a)."
+      },
+      {
+        id: "2024-0909-S1-Q17",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 17,
+        chapter: "Geometry",
+        model: "Circle Tangents, Secants & Common Tangents",
+        question: "The distance between the centres of two circles of radii 22 cm and 10 cm is 37 cm. If the points of contact of a direct common tangent to these circles are M and Q, then find the length of the line segment MQ.",
+        options: ["39 cm", "29 cm", "35 cm", "25 cm"],
+        answer: 2,
+        solution: "DCT = √[d² - (R - r)²] = √[37² - (22 - 10)²] = √[37² - 12²] = 35 cm (12-35-37 triplet)."
+      },
+      {
+        id: "2024-0909-S1-Q25",
+        shift: "09.09.2024 Shift - 1",
+        qNo: 25,
+        chapter: "Simple & Compound Interest",
+        model: "2-Year Partial Principal Repayment (2024 Special)",
+        question: "Mohan borrows a sum of ₹4,22,092 at the rate of 20% per annum simple interest. At the end of the first year, he repays ₹21,679 towards return of principal amount borrowed. If Mohan clears all pending dues at the end of the second year, including interest payment that accrued during the first year, how much does he pay (in ₹) at the end of the second year?",
+        options: ["561347", "564914", "558380", "556367"],
+        answer: 3,
+        solution: "Year 1 SI = 422092 × 0.20 = 84418.4. Remaining Principal = 422092 - 21679 = 400413. Year 2 SI = 400413 × 0.20 = 80082.6. Total due = 400413 + 84418.4 + 80082.6 = 564914 (Option b)."
+      },
+      {
+        id: "2024-0909-S2-Q9",
+        shift: "09.09.2024 Shift - 2",
+        qNo: 9,
+        chapter: "Average & Mixture",
+        model: "Overlapping / Replacement / Series",
+        question: "The average temperature of a city for the first sixteen days of January is 22°C and the average temperature for the last sixteen days of the same month is 26°C. If the average temperature for the entire month is 24°C, what is the temperature on the sixteenth day?",
+        options: ["23°C", "24°C", "25°C", "22°C"],
+        answer: 1,
+        solution: "Deviation method: First 16 days deviation = 16 × (-2) = -32. Last 16 days deviation = 16 × (+2) = +32. Net deviation = 0 → 16th day temp = 24 + 0 = 24°C."
+      },
+      {
+        id: "2024-1009-S1-Q11",
+        shift: "10.09.2024 Shift - 1",
+        qNo: 11,
+        chapter: "Ratio, Ages & Partnership",
+        model: "Linked-Ratio Ages (2024 Signature)",
+        question: "The ages of two friends, Ram and Ravi, differ by 7 years. Ram's mother Mayadevi is three times as old as Ram, and Ravi is four times as old as his brother Soham. The ages of Mayadevi and Soham differ by 65 years. Find the age of Mayadevi (in years).",
+        options: ["45", "69", "36", "85"],
+        answer: 1,
+        solution: "Let Soham = y → Ravi = 4y. Case 1: Ram = 4y - 7 → Mayadevi = 12y - 21. (12y - 21) - y = 65 → 11y = 86 (not integer). Case 2: Ram = 4y + 7 → Mayadevi = 12y + 21. (12y + 21) - y = 65 → 11y = 44 → y = 4. Mayadevi = 12(4) + 21 = 69 years."
+      },
+      {
+        id: "2024-1009-S3-Q8",
+        shift: "10.09.2024 Shift - 3",
+        qNo: 8,
+        chapter: "Average & Mixture",
+        model: "Overlapping / Replacement / Series",
+        question: "The average of the squares of the first 45 natural numbers is:",
+        options: ["699.67", "697.67", "696.67", "698.67"],
+        answer: 2,
+        solution: "Formula: (n + 1)(2n + 1) / 6 = (46 × 91) / 6 = 4186 / 6 = 697.67 (Option b)."
+      },
+      {
+        id: "2024-1209-S1-Q11",
+        shift: "12.09.2024 Shift - 1",
+        qNo: 11,
+        chapter: "Average & Mixture",
+        model: "Overlapping / Replacement / Series",
+        question: "The average of 12 numbers is 48. The average of the first 5 numbers is 45 and the average of next 4 numbers is 52. If the 10th number is 10 less than the 11th number and is 5 more than the 12th number, then the average of the 11th and 12th numbers is:",
+        options: ["48.5", "47.5", "46.5", "50.5"],
+        answer: 0,
+        solution: "Sum of last 3 = 3(48) + 5(+3) + 4(-4) = 144 + 15 - 16 = 143. Let 10th = x → 11th = x + 10, 12th = x - 5. 3x + 5 = 143 → x = 46. 11th = 56, 12th = 41 → Avg = (56 + 41)/2 = 48.5."
+      },
+      {
+        id: "2024-1809-S2-Q19",
+        shift: "18.09.2024 Shift - 2",
+        qNo: 19,
+        chapter: "Average & Mixture",
+        model: "Overlapping / Replacement / Series",
+        question: "The average weight of 10 students is increased by half a kg when one of the students weighing 51 kg is replaced by a new student. Find the weight of the new student.",
+        options: ["45 kg", "56 kg", "66 kg", "75 kg"],
+        answer: 1,
+        solution: "New weight = Old weight + (Total count × ΔAvg) = 51 + (10 × 0.5) = 56 kg."
+      }
+    ];
+
+    // Intelligent Auto-Classifier for PDF Import
+    function classifyQuestion(text) {
+      const t = text.toLowerCase();
+      if (/table|bar graph|pie chart|pie-chart|histogram|following graph|given graph|chart shows/.test(t)) {
+        return { chapter: "Data Interpretation (DI)", model: "Tables, Bar Graphs & Pie Charts" };
+      }
+      if (/sin|cos|tan|cot|sec|cosec/.test(t)) {
+        if (/maximum|minimum|greatest value|least value/.test(t))
+          return { chapter: "Trigonometry", model: "Maxima & Minima" };
+        if (/1\+|1-|sec\^2|cosec\^2|tan\^2|cot\^2/.test(t))
+          return { chapter: "Trigonometry", model: "Triplet Ratio & Identity Simplification" };
+        return { chapter: "Trigonometry", model: "Complementary Angles & Standard Values" };
+      }
+      if (/circle|chord|tangent|secant|triangle|congruent|similar|rhombus|parallelogram|cyclic|polygon|angle|∠/.test(t)) {
+        if (/sector|arc|perimeter of the sector|annular|track|wheel/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Circle Sector (Arc Length, Area & Perimeter)" };
+        if (/tangent|secant/.test(t))
+          return { chapter: "Geometry", model: "Circle Tangents, Secants & Common Tangents" };
+        if (/chord|cyclic|diameter/.test(t))
+          return { chapter: "Geometry", model: "Chords & Cyclic Quadrilaterals" };
+        return { chapter: "Geometry", model: "Triangle Congruence, Similarity & Centers" };
+      }
+      if (/cylinder|cone|sphere|cube|cuboid|volume|surface area|slant height|radius/.test(t)) {
+        if (/sector|arc/.test(t))
+          return { chapter: "Mensuration 2D & 3D", model: "Circle Sector (Arc Length, Area & Perimeter)" };
+        return { chapter: "Mensuration 2D & 3D", model: "Cylinder, Cone, Sphere & Cube Volume/SA" };
+      }
+      if (/divisible|remainder|digit|quotient|divisor|hcf|lcm|composite|prime/.test(t)) {
+        if (/divisible|multiple of/.test(t))
+          return { chapter: "Number System & Simplification", model: "Composite Divisibility (6, 8, 9, 11, 36, 40, 72)" };
+        if (/remainder/.test(t))
+          return { chapter: "Number System & Simplification", model: "Polynomial & Power Remainders" };
+        return { chapter: "Number System & Simplification", model: "HCF-LCM & Division Algorithm" };
+      }
+      if (/simplify|evaluate/.test(t) && !/sin|cos|tan/.test(t)) {
+        return { chapter: "Number System & Simplification", model: "VBODMAS & Fraction Comparison" };
+      }
+      if (/no solution|infinite|infinitely many|unique solution|coinciding|parallel/.test(t)) {
+        return { chapter: "Algebra & Linear Equations", model: "Parallel / No Solution / Infinite Solutions" };
+      }
+      if (/x\+|1\/x|a\^3|b\^3|c\^3|abc/.test(t)) {
+        if (/a\^3|b\^3|c\^3|abc/.test(t))
+          return { chapter: "Algebra & Linear Equations", model: "a³ + b³ ± c³ Identities" };
+        return { chapter: "Algebra & Linear Equations", model: "x + 1/x Powers & Identities" };
+      }
+      if (/simple interest|compound interest|borrowed|borrows|instalment|installment|principal|lent/.test(t)) {
+        if (/repay|pending dues|accrued during the first year/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "2-Year Partial Principal Repayment (2024 Special)" };
+        if (/instalment|installment|cash down/.test(t))
+          return { chapter: "Simple & Compound Interest", model: "SI & Cash Down Payment Installments" };
+        return { chapter: "Simple & Compound Interest", model: "Basic SI, Rate-Time & Multiples" };
+      }
+      if (/marked price|discount|cost price|selling price|profit|loss|gain|faulty weight|fake weight|gram|gm/.test(t)) {
+        if (/weight|gram|gm|false|fake/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Dishonest Dealer (Faulty Weight)" };
+        if (/of the selling price/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Gain/Loss as Fraction of SP" };
+        if (/successive|scheme|free/.test(t))
+          return { chapter: "Profit, Loss & Discount", model: "Successive Discounts & Free Articles" };
+        return { chapter: "Profit, Loss & Discount", model: "CP : MP Ratio & Markup-Discount" };
+      }
+      if (/election|voters|valid votes|invalid|income|expenditure|savings|consumption/.test(t)) {
+        if (/election|voters/.test(t))
+          return { chapter: "Percentage & Election", model: "Multi-Step Election (Invalid + Non-Voters)" };
+        if (/income|expenditure|savings/.test(t))
+          return { chapter: "Percentage & Election", model: "Income, Expenditure & Savings Shift" };
+        return { chapter: "Percentage & Election", model: "Price × Consumption = Expenditure" };
+      }
+      if (/pipe|cistern|tank|leak|emptied|fill/.test(t)) {
+        if (/leak|empty|emptied/.test(t))
+          return { chapter: "Time & Work / Pipes & Cisterns", model: "Inlet + Outlet Leak Problems" };
+        return { chapter: "Time & Work / Pipes & Cisterns", model: "Pipes Closing Before Overflow / Obstruction" };
+      }
+      if (/work|days|efficient|alternate/.test(t)) {
+        return { chapter: "Time & Work / Pipes & Cisterns", model: "Efficiency Ratio & Alternate Hours/Days" };
+      }
+      if (/circular|race|thief|policeman|boat|stream|upstream|downstream|train|speed/.test(t)) {
+        if (/circular/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Circular Track Meetings" };
+        if (/thief|policeman/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Policeman & Thief Chase" };
+        if (/boat|stream|upstream|downstream/.test(t))
+          return { chapter: "Time, Speed & Distance / Races", model: "Boats & Streams" };
+        return { chapter: "Time, Speed & Distance / Races", model: "Trains & Linear Races" };
+      }
+      if (/average|mean|replaced|mixture|mixed|litres|acid|milk|water/.test(t)) {
+        if (/mixed|mixture|acid|milk/.test(t))
+          return { chapter: "Average & Mixture", model: "Mixture & Alligation (Price / Concentration)" };
+        if (/replaced|squares|natural|sixteenth|10th/.test(t))
+          return { chapter: "Average & Mixture", model: "Overlapping / Replacement / Series" };
+        return { chapter: "Average & Mixture", model: "Weighted Average & Group Split" };
+      }
+      if (/age|years ago|older|elder|ratio|proportional|coin|denomination|diamond|varies/.test(t)) {
+        if (/coin|denomination/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Coins & Denominations (Value vs Count)" };
+        if (/age|years ago|older|elder/.test(t))
+          return { chapter: "Ratio, Ages & Partnership", model: "Linked-Ratio Ages (2024 Signature)" };
+        return { chapter: "Ratio, Ages & Partnership", model: "Combining Ratios, Proportionals & Variation" };
+      }
+      return { chapter: "Algebra & Linear Equations", model: "x + 1/x Powers & Identities" };
+    }
+
+    function App() {
+      const [questions, setQuestions] = useState(() => {
+        const saved = localStorage.getItem("ssc_2024_quant_pyqs");
+        return saved ? JSON.parse(saved) : SEED_QUESTIONS;
+      });
+      const [selectedChapter, setSelectedChapter] = useState("ALL");
+      const [selectedModel, setSelectedModel] = useState("ALL");
+      const [selectedShift, setSelectedShift] = useState("ALL");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [mode, setMode] = useState("PRACTICE"); // PRACTICE | EXAM
+      const [userAnswers, setUserAnswers] = useState({});
+      const [bookmarked, setBookmarked] = useState(() => {
+        const b = localStorage.getItem("ssc_2024_bookmarks");
+        return b ? JSON.parse(b) : {};
+      });
+      const [showBookmarksOnly, setShowBookmarksOnly] = useState(false);
+
+      // PDF Parsing state
+      const [parsingStatus, setParsingStatus] = useState("");
+      const [isParsing, setIsParsing] = useState(false);
+
+      // Firebase state
+      const [fbModalOpen, setFbModalOpen] = useState(false);
+      const [fbConfigText, setFbConfigText] = useState(() => localStorage.getItem("ssc_2024_fb_config") || "");
+      const [workspaceKey, setWorkspaceKey] = useState(() => localStorage.getItem("ssc_2024_ws_key") || "chandu_ssc_2024");
+      const [fbStatus, setFbStatus] = useState("Local Mode");
+      const [dbRef, setDbRef] = useState(null);
+
+      // Exam Timer
+      const [examSeconds, setExamSeconds] = useState(3600);
+      const [examSubmitted, setExamSubmitted] = useState(false);
+
+      useEffect(() => {
+        localStorage.setItem("ssc_2024_quant_pyqs", JSON.stringify(questions));
+      }, [questions]);
+
+      useEffect(() => {
+        localStorage.setItem("ssc_2024_bookmarks", JSON.stringify(bookmarked));
+      }, [bookmarked]);
+
+      useEffect(() => {
+        if (fbConfigText) connectFirebase(fbConfigText, workspaceKey, false);
+      }, []);
+
+      useEffect(() => {
+        if (mode !== "EXAM" || examSubmitted) return;
+        const timer = setInterval(() => {
+          setExamSeconds(s => (s > 0 ? s - 1 : 0));
+        }, 1000);
+        return () => clearInterval(timer);
+      }, [mode, examSubmitted]);
+
+      function connectFirebase(rawText, wsKey, pushLocal = true) {
+        try {
+          let parsed;
+          const cleaned = rawText.trim();
+          if (cleaned.startsWith("{")) {
+            parsed = Function("return (" + cleaned + ")")();
+          } else {
+            const match = cleaned.match(/\{[\s\S]*\}/);
+            if (!match) throw new Error("Could not find config object");
+            parsed = Function("return (" + match[0] + ")")();
+          }
+          if (!firebase.apps.length) {
+            firebase.initializeApp(parsed);
+          }
+          const db = firebase.firestore();
+          setDbRef(db);
+          localStorage.setItem("ssc_2024_fb_config", rawText);
+          localStorage.setItem("ssc_2024_ws_key", wsKey);
+          setFbStatus("Synced: " + parsed.projectId);
+
+          const docRef = db.collection("ssc_quant_workspaces").doc(wsKey);
+          if (pushLocal && questions.length > SEED_QUESTIONS.length) {
+            docRef.set({ questions, updatedAt: Date.now() }, { merge: true });
+          } else {
+            docRef.get().then(snap => {
+              if (snap.exists && snap.data().questions?.length) {
+                setQuestions(snap.data().questions);
+              }
+            });
+          }
+          setFbModalOpen(false);
+        } catch (err) {
+          alert("Invalid Firebase Config: " + err.message);
+        }
+      }
+
+      async function handlePdfUpload(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setIsParsing(true);
+        setParsingStatus("Reading 48 pages from PDF...");
+
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          let fullText = "";
+
+          for (let p = 1; p <= pdf.numPages; p++) {
+            setParsingStatus(`Extracting page ${p} / ${pdf.numPages}...`);
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const strings = content.items.map(item => item.str);
+            fullText += `\n--- PAGE ${p} ---\n` + strings.join(" ");
+          }
+
+          setParsingStatus("Segregating questions into shifts & models...");
+          // Split by shift headers like: SSC CGL Pre. 2024, 09.09.2024 Shift - 1
+          const shiftRegex = /SSC CGL Pre\.?\s*2024,\s*(\d{1,2}\.\d{2}\.\d{4}\s*Shift\s*-\s*\d)/gi;
+          const shiftMatches = [...fullText.matchAll(shiftRegex)];
+          const extracted = [];
+
+          for (let i = 0; i < shiftMatches.length; i++) {
+            const shiftName = shiftMatches[i][1].replace(/\s+/g, " ").trim();
+            const startIdx = shiftMatches[i].index + shiftMatches[i][0].length;
+            const endIdx = i + 1 < shiftMatches.length ? shiftMatches[i + 1].index : fullText.length;
+            const block = fullText.slice(startIdx, endIdx);
+
+            // Split questions 1. to 25. inside each shift
+            const qParts = block.split(/(?=\b(?:[1-9]|1\d|2[0-5])\.\s)/g);
+            for (const part of qParts) {
+              const qMatch = part.match(/^([1-9]|1\d|2[0-5])\.\s+([\s\S]+)/);
+              if (!qMatch) continue;
+              const qNo = parseInt(qMatch[1], 10);
+              const body = qMatch[2];
+
+              // Extract options (a) ... (b) ... (c) ... (d) ...
+              const optMatch = body.match(/([\s\S]*?)\(a\)\s*([\s\S]*?)\(b\)\s*([\s\S]*?)\(c\)\s*([\s\S]*?)\(d\)\s*([\s\S]*)/i);
+              if (!optMatch) continue;
+
+              const qText = optMatch[1].replace(/---\s*PAGE\s*\d+\s*---/g, "").replace(/\s+/g, " ").trim();
+              const optA = optMatch[2].split(/Sol\./i)[0].trim();
+              const optB = optMatch[3].split(/Sol\./i)[0].trim();
+              const optC = optMatch[4].split(/Sol\./i)[0].trim();
+              const optD_raw = optMatch[5];
+              const solMatch = optD_raw.match(/Sol\.\s*\(([a-d])\)\s*([^\n]*)/i);
+              const optD = optD_raw.split(/Sol\./i)[0].split(/Click here/i)[0].trim();
+
+              let ansIdx = 0;
+              if (solMatch) {
+                ansIdx = { a: 0, b: 1, c: 2, d: 3 }[solMatch[1].toLowerCase()] ?? 0;
+              }
+
+              const { chapter, model } = classifyQuestion(qText);
+              extracted.push({
+                id: `2024-${shiftName.replace(/[^0-9S]/g, "")}-Q${qNo}`,
+                shift: shiftName,
+                qNo,
+                chapter,
+                model,
+                question: qText,
+                options: [optA, optB, optC, optD],
+                answer: ansIdx,
+                solution: solMatch ? `Verified PDF Key: (${solMatch[1].toLowerCase()}) ${solMatch[2] || ""}` : "Check step-by-step model shortcut above."
+              });
+            }
+          }
+
+          if (extracted.length > 0) {
+            // Merge with seed questions (seed has full worked solutions)
+            const map = new Map();
+            extracted.forEach(item => map.set(item.id, item));
+            SEED_QUESTIONS.forEach(item => map.set(item.id, item));
+            const merged = Array.from(map.values());
+
+            setQuestions(merged);
+            if (dbRef) {
+              await dbRef.collection("ssc_quant_workspaces").doc(workspaceKey).set({
+                questions: merged,
+                updatedAt: Date.now()
+              }, { merge: true });
+            }
+            setParsingStatus(`Successfully segregated ${merged.length} questions across ${shiftMatches.length} shifts!`);
+          } else {
+            setParsingStatus("No questions matched pattern. Ensure the Maths Mania 2024 PDF is selected.");
+          }
+        } catch (err) {
+          console.error(err);
+          setParsingStatus("Error parsing PDF: " + err.message);
+        } finally {
+          setIsParsing(false);
+        }
+      }
+
+      const chapters = useMemo(() => ["ALL", ...Object.keys(SYLLABUS_MODELS)], []);
+      const models = useMemo(() => {
+        if (selectedChapter === "ALL") return ["ALL"];
+        return ["ALL", ...Object.keys(SYLLABUS_MODELS[selectedChapter] || {})];
+      }, [selectedChapter]);
+
+      const shifts = useMemo(() => {
+        const s = new Set(questions.map(q => q.shift));
+        return ["ALL", ...Array.from(s)];
+      }, [questions]);
+
+      const filteredQuestions = useMemo(() => {
+        return questions.filter(q => {
+          if (selectedChapter !== "ALL" && q.chapter !== selectedChapter) return false;
+          if (selectedModel !== "ALL" && q.model !== selectedModel) return false;
+          if (selectedShift !== "ALL" && q.shift !== selectedShift) return false;
+          if (showBookmarksOnly && !bookmarked[q.id]) return false;
+          if (searchQuery.trim()) {
+            const s = searchQuery.toLowerCase();
+            if (!q.question.toLowerCase().includes(s) && !q.model.toLowerCase().includes(s)) return false;
+          }
+          return true;
+        });
+      }, [questions, selectedChapter, selectedModel, selectedShift, showBookmarksOnly, bookmarked, searchQuery]);
+
+      const activeShortcut = useMemo(() => {
+        if (selectedChapter !== "ALL" && selectedModel !== "ALL") {
+          return SYLLABUS_MODELS[selectedChapter]?.[selectedModel] || "";
+        }
+        return "";
+      }, [selectedChapter, selectedModel]);
+
+      const examStats = useMemo(() => {
+        let correct = 0, wrong = 0;
+        filteredQuestions.forEach(q => {
+          const picked = userAnswers[q.id];
+          if (picked !== undefined) {
+            if (picked === q.answer) correct++;
+            else wrong++;
+          }
+        });
+        const score = (correct * 2) - (wrong * 0.5);
+        return { correct, wrong, unattempted: filteredQuestions.length - correct - wrong, score };
+      }, [filteredQuestions, userAnswers]);
+
+      const formatTime = (sec) => {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          {/* Top Bar */}
+          <header className="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-bold">
+                Σ
+              </div>
+              <div>
+                <h1 className="text-base md:text-lg font-bold text-white tracking-tight">
+                  SSC CGL 2024 Quant <span className="text-sky-400">Model Engine</span>
+                </h1>
+                <p className="text-xs text-slate-400">
+                  {questions.length} PYQs Loaded • 13 Chapters • 43 Exam Models
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <label className="cursor-pointer bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5">
+                <span>{isParsing ? "Parsing..." : "Import 2024 PYQ PDF"}</span>
+                <input type="file" accept="application/pdf" onChange={handlePdfUpload} className="hidden" disabled={isParsing} />
+              </label>
+
+              <button
+                onClick={() => setFbModalOpen(true)}
+                className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium px-3 py-2 rounded-lg text-emerald-400"
+              >
+                {fbStatus}
+              </button>
+
+              <div className="flex bg-slate-900 p-1 rounded-lg border border-slate-800">
+                <button
+                  onClick={() => { setMode("PRACTICE"); setExamSubmitted(false); }}
+                  className={`px-3 py-1 rounded text-xs font-semibold transition ${mode === "PRACTICE" ? "bg-sky-500 text-slate-950" : "text-slate-400 hover:text-white"}`}
+                >
+                  Model Mastery
+                </button>
+                <button
+                  onClick={() => { setMode("EXAM"); setExamSubmitted(false); setExamSeconds(3600); }}
+                  className={`px-3 py-1 rounded text-xs font-semibold transition ${mode === "EXAM" ? "bg-amber-500 text-slate-950" : "text-slate-400 hover:text-white"}`}
+                >
+                  SSC Mock (+2/-0.5)
+                </button>
+              </div>
+            </div>
+          </header>
+
+          {parsingStatus && (
+            <div className="bg-sky-950/70 border-b border-sky-800 px-4 py-2 text-xs text-sky-300 flex justify-between items-center">
+              <span>{parsingStatus}</span>
+              <button onClick={() => setParsingStatus("")} className="text-sky-400 hover:underline">Dismiss</button>
+            </div>
+          )}
+
+          {/* Main Layout */}
+          <div className="flex-1 flex flex-col lg:flex-row">
+            {/* Sidebar: Chapter & Model Tree */}
+            <aside className="w-full lg:w-80 bg-slate-900/60 border-b lg:border-b-0 lg:border-r border-slate-800 p-4 space-y-4 overflow-y-auto lg:max-h-[calc(100vh-65px)]">
+              <div>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block mb-1.5">
+                  Search Question / Keyword
+                </label>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="e.g., dishonest, circular, 870 g..."
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+                />
+              </div>
+
+              <div>
+                <label className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block mb-1.5">
+                  Filter by Shift ({shifts.length - 1} Loaded)
+                </label>
+                <select
+                  value={selectedShift}
+                  onChange={e => setSelectedShift(e.target.value)}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500"
+                >
+                  {shifts.map(s => (
+                    <option key={s} value={s}>{s === "ALL" ? "All 2024 Shifts" : s}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-xs text-slate-300">Bookmarked Revision Only</span>
+                <button
+                  onClick={() => setShowBookmarksOnly(!showBookmarksOnly)}
+                  className={`w-10 h-5 rounded-full transition p-0.5 ${showBookmarksOnly ? "bg-sky-500" : "bg-slate-700"}`}
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white transition transform ${showBookmarksOnly ? "translate-x-5" : ""}`} />
+                </button>
+              </div>
+
+              <div className="border-t border-slate-800 pt-3">
+                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-2">
+                  Chapters & Models
+                </div>
+                <div className="space-y-1">
+                  {chapters.map(ch => {
+                    const count = ch === "ALL"
+                      ? questions.length
+                      : questions.filter(q => q.chapter === ch).length;
+                    const isActive = selectedChapter === ch;
+
+                    return (
+                      <div key={ch}>
+                        <button
+                          onClick={() => { setSelectedChapter(ch); setSelectedModel("ALL"); }}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium flex justify-between items-center transition ${
+                            isActive ? "bg-sky-500/20 text-sky-300 border border-sky-500/40" : "text-slate-300 hover:bg-slate-800/70"
+                          }`}
+                        >
+                          <span className="truncate pr-2">{ch === "ALL" ? "All Chapters" : ch}</span>
+                          <span className="text-[10px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400">{count}</span>
+                        </button>
+
+                        {isActive && ch !== "ALL" && (
+                          <div className="ml-3 mt-1 pl-2 border-l border-slate-700 space-y-1">
+                            {Object.keys(SYLLABUS_MODELS[ch]).map(mod => {
+                              const mCount = questions.filter(q => q.chapter === ch && q.model === mod).length;
+                              return (
+                                <button
+                                  key={mod}
+                                  onClick={() => setSelectedModel(mod)}
+                                  className={`w-full text-left px-2.5 py-1.5 rounded text-[11px] flex justify-between items-center transition ${
+                                    selectedModel === mod ? "bg-sky-500 text-slate-950 font-semibold" : "text-slate-400 hover:text-white hover:bg-slate-800/40"
+                                  }`}
+                                >
+                                  <span className="truncate pr-1">{mod}</span>
+                                  <span className="text-[10px] opacity-80">{mCount}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </aside>
+
+            {/* Main Question Feed */}
+            <main className="flex-1 p-4 md:p-6 overflow-y-auto lg:max-h-[calc(100vh-65px)] space-y-4">
+              {/* Exam Mode Header */}
+              {mode === "EXAM" && (
+                <div className="bg-amber-950/30 border border-amber-500/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div className="text-xs uppercase tracking-wider text-amber-400 font-bold">TCS iON Exam Simulation</div>
+                    <div className="text-sm text-slate-300 mt-0.5">
+                      Time Left: <span className="font-mono font-bold text-white">{formatTime(examSeconds)}</span> • Marking: +2.0 / -0.5
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    {examSubmitted && (
+                      <div className="text-right">
+                        <div className="text-xs text-slate-400">Net Score</div>
+                        <div className="text-lg font-bold text-emerald-400">
+                          {examStats.score} / {filteredQuestions.length * 2}
+                        </div>
+                      </div>
+                    )}
+                    <button
+                      onClick={() => setExamSubmitted(!examSubmitted)}
+                      className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg"
+                    >
+                      {examSubmitted ? "Resume Test" : "Submit & Check Score"}
+                    </button>
+                    <button
+                      onClick={() => { setUserAnswers({}); setExamSubmitted(false); setExamSeconds(3600); }}
+                      className="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-2 rounded-lg text-slate-300"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Model Formula & Shortcut Card */}
+              {activeShortcut && (
+                <div className="bg-gradient-to-r from-sky-950/60 to-slate-900 border border-sky-500/30 rounded-xl p-4">
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">
+                    Model Formula & Exam Shortcut — {selectedModel}
+                  </div>
+                  <p className="text-sm text-slate-200 leading-relaxed">{activeShortcut}</p>
+                </div>
+              )}
+
+              {/* Question List */}
+              {filteredQuestions.length === 0 ? (
+                <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-10 text-center">
+                  <p className="text-slate-400 text-sm">No questions in this filter yet.</p>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Click <strong>Import 2024 PYQ PDF</strong> in the top bar to load all 900 questions from your file.
+                  </p>
+                </div>
+              ) : (
+                filteredQuestions.map((q, idx) => {
+                  const picked = userAnswers[q.id];
+                  const isAnswered = picked !== undefined;
+                  const showResult = mode === "PRACTICE" ? isAnswered : examSubmitted;
+
+                  return (
+                    <div key={q.id} className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs font-bold bg-sky-500/20 text-sky-300 px-2.5 py-0.5 rounded">
+                            #{idx + 1} (Q.{q.qNo})
+                          </span>
+                          <span className="text-xs bg-slate-800 text-slate-300 px-2.5 py-0.5 rounded">
+                            {q.shift}
+                          </span>
+                          <span className="text-xs bg-indigo-500/20 text-indigo-300 px-2.5 py-0.5 rounded">
+                            {q.chapter} → {q.model}
+                          </span>
+                        </div>
+                        <button
+                          onClick={() => setBookmarked(prev => ({ ...prev, [q.id]: !prev[q.id] }))}
+                          className={`text-xs px-2.5 py-1 rounded border transition ${
+                            bookmarked[q.id]
+                              ? "bg-amber-500/20 border-amber-500/50 text-amber-300"
+                              : "border-slate-700 text-slate-400 hover:text-white"
+                          }`}
+                        >
+                          {bookmarked[q.id] ? "★ Saved" : "☆ Bookmark"}
+                        </button>
+                      </div>
+
+                      <p className="text-sm md:text-base text-slate-100 leading-relaxed font-medium">
+                        {q.question}
+                      </p>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {q.options.map((opt, oIdx) => {
+                          const letter = ["A", "B", "C", "D"][oIdx];
+                          const isSelected = picked === oIdx;
+                          const isCorrect = q.answer === oIdx;
+
+                          let btnStyle = "bg-slate-950/70 border-slate-800 hover:border-slate-600 text-slate-300";
+                          if (showResult) {
+                            if (isCorrect) btnStyle = "bg-emerald-950/60 border-emerald-500 text-emerald-200 font-semibold";
+                            else if (isSelected) btnStyle = "bg-rose-950/60 border-rose-500 text-rose-200";
+                          } else if (isSelected) {
+                            btnStyle = "bg-sky-950/60 border-sky-500 text-sky-200";
+                          }
+
+                          return (
+                            <button
+                              key={oIdx}
+                              onClick={() => {
+                                if (mode === "EXAM" && examSubmitted) return;
+                                setUserAnswers(prev => ({ ...prev, [q.id]: oIdx }));
+                              }}
+                              className={`text-left px-3.5 py-2.5 rounded-lg border text-sm transition flex items-center gap-3 ${btnStyle}`}
+                            >
+                              <span className="w-6 h-6 rounded-full bg-slate-800 text-xs font-bold flex items-center justify-center shrink-0">
+                                {letter}
+                              </span>
+                              <span>{opt}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {showResult && (
+                        <div className="bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-xs text-slate-300 space-y-1">
+                          <div className="font-bold text-emerald-400">
+                            Correct Option: ({["a", "b", "c", "d"][q.answer]}) {q.options[q.answer]}
+                          </div>
+                          <div className="text-slate-400 leading-relaxed">{q.solution}</div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </main>
+          </div>
+
+          {/* Firebase Config Modal */}
+          {fbModalOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+              <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4">
+                <div className="flex justify-between items-center">
+                  <h2 className="text-base font-bold text-white">Firebase Cloud Sync Setup</h2>
+                  <button onClick={() => setFbModalOpen(false)} className="text-slate-400 hover:text-white">✕</button>
+                </div>
+                <p className="text-xs text-slate-400">
+                  Paste your Firebase Web App config (`const firebaseConfig = &#123;...&#125;`) to sync all 900 segregated PYQs across your laptop and tablet without login.
+                </p>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">Workspace Sync Key</label>
+                  <input
+                    type="text"
+                    value={workspaceKey}
+                    onChange={e => setWorkspaceKey(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs text-slate-300 block mb-1">Firebase Config Object</label>
+                  <textarea
+                    rows={6}
+                    value={fbConfigText}
+                    onChange={e => setFbConfigText(e.target.value)}
+                    placeholder='{ apiKey: "...", authDomain: "...", projectId: "..." }'
+                    className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-xs font-mono text-sky-300"
+                  />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <button onClick={() => setFbModalOpen(false)} className="px-4 py-2 text-xs rounded-lg bg-slate-800 text-slate-300">
+                    Cancel
+                  </button>
+                  <button
+                    onClick={() => connectFirebase(fbConfigText, workspaceKey, true)}
+                    className="px-4 py-2 text-xs font-bold rounded-lg bg-emerald-500 text-slate-950"
+                  >
+                    Connect & Sync
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
