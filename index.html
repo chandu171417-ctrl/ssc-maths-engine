@@ -188,11 +188,20 @@
     // ============================================================================
     const GEMINI_API_KEY = ""; // Runtime-provided in Canvas, or user can supply their own Gemini API key in Settings for Vercel
 
-    async function callGeminiStructured(promptText, responseSchema, userApiKey = "") {
+    async function callGeminiStructured(promptText, responseSchema, userApiKey = "", base64Png = null) {
       const key = (userApiKey || GEMINI_API_KEY || "").trim();
       const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
+      const parts = [{ text: promptText }];
+      if (base64Png) {
+        parts.push({
+          inlineData: {
+            mimeType: "image/png",
+            data: base64Png
+          }
+        });
+      }
       const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
+        contents: [{ parts }],
         generationConfig: {
           responseMimeType: "application/json",
           responseSchema
@@ -1043,33 +1052,45 @@
         const isCanvasEnv = window.location.hostname.includes("googleusercontent") || window.location.hostname.includes("localhost");
         if (aiUseOnPdf && !geminiApiKey.trim() && !isCanvasEnv) {
           setFbModalOpen(true);
-          setFbError("Please paste your free Google AI Studio Gemini API Key first so AI can accurately solve and verify all answers (instead of falling back to basic regex).");
+          setFbError("Please paste your free Google AI Studio Gemini API Key first so Gemini Vision AI can read the 3-column PDF pages accurately and solve all answers.");
           e.target.value = "";
           return;
         }
 
         setIsParsing(true);
-        setStatusToast("Loading PDF into extraction engine...");
+        setStatusToast("Loading PDF into Vision AI extraction engine...");
 
         try {
           const arrayBuffer = await file.arrayBuffer();
           const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          const pageTexts = [];
+          const pageDataList = [];
 
           for (let p = 1; p <= pdf.numPages; p++) {
-            setStatusToast(`Reading PDF layout: Page ${p} / ${pdf.numPages}...`);
+            setStatusToast(`Rendering PDF Page ${p} / ${pdf.numPages} for Vision AI...`);
             const page = await pdf.getPage(p);
-            const viewport = page.getViewport({ scale: 1.0 });
+            const viewport = page.getViewport({ scale: 1.6 });
             const content = await page.getTextContent();
             const pageText = reconstructSpatialPageText(content.items, viewport.width);
-            pageTexts.push({ pageNum: p, text: pageText });
+
+            let base64Png = null;
+            if (aiUseOnPdf && p >= 3) {
+              // Pages 1-2 are cover & index; render question pages 3..48 as crisp PNGs for Gemini Vision
+              const canvas = document.createElement("canvas");
+              const ctx = canvas.getContext("2d");
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              await page.render({ canvasContext: ctx, viewport }).promise;
+              base64Png = canvas.toDataURL("image/png").split(",")[1];
+            }
+
+            pageDataList.push({ pageNum: p, text: pageText, base64Png });
           }
 
           let finalExtracted = [];
           let detectedShifts = 0;
 
           if (aiUseOnPdf) {
-            // AI-Powered Batch Page Reconstruction & Math Verification
+            // Vision-AI Page Reconstruction & Math Verification (reads 3-column layout visually!)
             const taxonomySummary = Object.entries(SYLLABUS_MODELS)
               .map(([ch, mods]) => `${ch}: [${Object.keys(mods).join(" | ")}]`)
               .join("\n");
@@ -1094,29 +1115,26 @@
             };
 
             let activeShift = "09.09.2024 Shift - 1";
-            // Process 1 page at a time for maximum mathematical accuracy and zero truncation
-            for (let i = 0; i < pageTexts.length; i++) {
-              const pageObj = pageTexts[i];
-              if (pageObj.text.trim().length < 60) continue;
+            for (let i = 0; i < pageDataList.length; i++) {
+              const pageObj = pageDataList[i];
+              if (!pageObj.base64Png && pageObj.text.trim().length < 60) continue;
 
-              setStatusToast(`✨ Gemini AI solving & classifying Page ${pageObj.pageNum} of ${pdf.numPages}...`);
+              setStatusToast(`✨ Vision AI reading & solving Page ${pageObj.pageNum} of ${pdf.numPages} (${finalExtracted.length} PYQs extracted so far)...`);
 
-              const prompt = `You are a gold-medalist SSC CGL Mathematics faculty. Extract EVERY math question from this raw 2-column PDF page, solve each one carefully, and classify it accurately.
-Current active shift header (update whenever a new "SSC CGL Pre. 2024, DD.MM.YYYY Shift - X" appears): "${activeShift}".
+              const prompt = `You are a gold-medalist SSC CGL Mathematics faculty. Look at the attached PDF page image (note: this PDF uses a 3-column layout per page!). Extract EVERY math question cleanly in order (Column 1 top-to-bottom, then Column 2, then Column 3), solve each one carefully, and classify it.
+Current active shift header (update whenever a new "SSC CGL Pre. 2024, DD.MM.YYYY Shift - X" heading appears on the page): "${activeShift}".
 
 CRITICAL RULES FOR 100% ACCURACY:
-1. Reconstruct broken math notation (e.g., sin20 -> sin²θ, x2 -> x², 725/kg -> ₹25/kg, 1/6 th -> 1/6th).
-2. Extract all 4 options cleanly into an array of 4 strings (index 0 = a, index 1 = b, index 2 = c, index 3 = d) WITHOUT "(a)", "(b)", "(c)", "(d)" prefixes.
-3. In "stepByStepWork", actually calculate the full numerical/algebraic answer step-by-step and double-check your arithmetic! If the PDF text contains a "Sol. (x)" tag, cross-verify your calculation against it.
-4. Set "correctOptionLetter" to the exact matching letter ("a", "b", "c", or "d") whose option text equals your calculated answer.
-5. Write a crisp 15-second exam shortcut in "solution".
-6. Map to the EXACT Chapter and Model from this taxonomy:
-${taxonomySummary}
+1. NEVER merge text from neighboring columns! Read each column strictly top-to-bottom.
+2. Format math cleanly (e.g., sin²θ, x², √3, ₹25/kg, fractions like 3/5).
+3. Extract all 4 options cleanly into an array of 4 strings (index 0 = a, index 1 = b, index 2 = c, index 3 = d) WITHOUT "(a)", "(b)", "(c)", "(d)" prefixes.
+4. In "stepByStepWork", calculate the full numerical/algebraic answer step-by-step and double-check your arithmetic! If the page shows a "Sol. (x)" tag under the question, cross-verify your calculation against it.
+5. Set "correctOptionLetter" to the exact matching letter ("a", "b", "c", or "d") whose option text equals your calculated answer.
+6. Write a crisp 15-second exam shortcut in "solution".
+7. Map to the EXACT Chapter and Model from this taxonomy:
+${taxonomySummary}`;
 
-RAW PAGE ${pageObj.pageNum} TEXT:
-${pageObj.text}`;
-
-              const aiItems = await callGeminiStructured(prompt, batchSchema, geminiApiKey);
+              const aiItems = await callGeminiStructured(prompt, batchSchema, geminiApiKey, pageObj.base64Png);
               if (Array.isArray(aiItems)) {
                 aiItems.forEach((item, idx) => {
                   if (item.shift && item.shift.trim()) activeShift = item.shift.trim();
@@ -1144,7 +1162,7 @@ ${pageObj.text}`;
             }
             detectedShifts = new Set(finalExtracted.map(q => q.shift)).size;
           } else {
-            const fullText = pageTexts.map(b => `\n--- PAGE ${b.pageNum} ---\n${b.text}`).join("\n");
+            const fullText = pageDataList.map(b => `\n--- PAGE ${b.pageNum} ---\n${b.text}`).join("\n");
             const res = parseExtractedTextToQuestions(fullText);
             finalExtracted = res.extracted;
             detectedShifts = res.shiftCount;
@@ -1163,15 +1181,15 @@ ${pageObj.text}`;
             setQuestions(merged);
             setFocusIndex(0);
             if (dbRef) {
-              setStatusToast(`Syncing ${merged.length} AI-verified questions to Firebase (${fbStatus})...`);
+              setStatusToast(`Replacing old cache & syncing ${merged.length} Vision-AI verified questions to Firebase (${fbStatus})...`);
               await saveChunkedToFirestore(dbRef, workspaceKey, merged, userAnswers, bookmarked);
             }
-            setStatusToast(`Success! AI-solved & classified ${merged.length} PYQs across ${detectedShifts || "all"} shifts.`);
+            setStatusToast(`Success! Vision-AI solved & classified ${merged.length} clean PYQs across ${detectedShifts || "all"} shifts.`);
           } else {
-            setStatusToast("No text found in PDF. Please check your PDF or Gemini API key in Cloud/AI Settings.");
+            setStatusToast("No questions extracted. Please verify your Gemini API key in Cloud/AI Settings.");
           }
         } catch (err) {
-          setStatusToast("AI PDF Extraction Stopped: " + err.message);
+          setStatusToast("Vision AI PDF Extraction Stopped: " + err.message);
           if (err.message.includes("400") || err.message.includes("403") || err.message.includes("API")) {
             setFbModalOpen(true);
             setFbError("Gemini API Key missing or invalid: " + err.message);
@@ -2422,7 +2440,7 @@ Requirements:
                     </label>
                   </div>
                   <p className="text-[11px] text-slate-600 dark:text-slate-400">
-                    Works automatically inside Gemini Canvas. When deployed on your Vercel URL, paste a free Google AI Studio Gemini API key below to enable AI PDF parsing, 1-click question repair, and AI practice drill generation.
+                    Works automatically inside Gemini Canvas. When deployed on your Vercel URL, paste a free Google AI Studio Gemini API key below so Vision AI can visually read all 3 columns of your PDF without merging text, solve every question, and classify all 900 PYQs.
                   </p>
                   <input
                     type="password"
