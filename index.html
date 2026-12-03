@@ -166,12 +166,17 @@
 
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Paste Firebase Config (Optional for Cross-Device Cloud)</label>
-                <textarea id="firebase-config-textarea" rows="5" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 font-mono text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-brand-500" placeholder='{
+                <textarea id="firebase-config-textarea" rows="4" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 font-mono text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-brand-500" placeholder='{
   "apiKey": "AIza...",
   "authDomain": "your-project.firebaseapp.com",
   "projectId": "your-project",
   "appId": "1:123:web:456"
 }'></textarea>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Gemini AI API Key (Required when deployed on Vercel)</label>
+                <input id="gemini-apikey-input" type="password" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 font-mono text-xs text-slate-800 dark:text-slate-100 outline-none focus:border-brand-500" placeholder="AIzaSy... (Saved locally in your browser)">
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
@@ -662,6 +667,15 @@ Somnambulist - One who walks in sleep"></textarea>
         // =====================================================================
         const LOCAL_STORE_KEY = 'ssc_english_mastery_pro_v3';
         const CONFIG_STORE_KEY = 'ssc_english_firebase_cfg_v3';
+        const GEMINI_KEY_STORE = 'ssc_english_gemini_key_v3';
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ssc-english-mastery-pro';
+
+        let fbApp = null;
+        let fbAuth = null;
+        let fbDb = null;
+        let cloudEnabled = false;
+        let currentUser = null;
+        let unsubCloudDoc = null;
 
         const store = {
             activeView: 'grammar',
@@ -689,21 +703,26 @@ Somnambulist - One who walks in sleep"></textarea>
             }
         };
 
-        let fbApp = null, fbAuth = null, fbDb = null, currentUser = null, cloudEnabled = false, unsubCloudDoc = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ssc-english-mastery-pro';
-
         function loadFromBrowserStorage() {
             try {
                 const raw = localStorage.getItem(LOCAL_STORE_KEY);
                 if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed.grammarRules)) store.grammarRules = parsed.grammarRules;
-                if (Array.isArray(parsed.vocabItems)) store.vocabItems = parsed.vocabItems;
-                if (Array.isArray(parsed.passages)) store.passages = parsed.passages;
-                if (Array.isArray(parsed.mistakes)) store.mistakes = parsed.mistakes;
-                if (Array.isArray(parsed.history)) store.history = parsed.history;
+                const d = JSON.parse(raw);
+                if (Array.isArray(d.grammarRules)) store.grammarRules = d.grammarRules;
+                if (Array.isArray(d.vocabItems)) store.vocabItems = d.vocabItems;
+                if (Array.isArray(d.passages)) store.passages = d.passages;
+                if (Array.isArray(d.mistakes)) store.mistakes = d.mistakes;
+                if (Array.isArray(d.history)) store.history = d.history;
             } catch (e) {
-                console.warn('Local restore skipped:', e.message);
+                console.warn('Local load error:', e.message);
+            }
+        }
+
+        function getGeminiApiKey() {
+            try {
+                return localStorage.getItem(GEMINI_KEY_STORE) || "";
+            } catch (_) {
+                return "";
             }
         }
 
@@ -741,6 +760,10 @@ Somnambulist - One who walks in sleep"></textarea>
         }
 
         function setupFirebaseClient() {
+            const savedGemini = getGeminiApiKey();
+            const gInput = document.getElementById('gemini-apikey-input');
+            if (gInput && savedGemini) gInput.value = savedGemini;
+
             const cfg = getActiveFirebaseConfig();
             if (!cfg || !cfg.apiKey) return;
             try {
@@ -811,9 +834,19 @@ Somnambulist - One who walks in sleep"></textarea>
             document.getElementById('cloud-modal').classList.add('hidden');
         };
         window.saveCustomFirebaseConfig = function () {
+            const geminiKey = (document.getElementById('gemini-apikey-input')?.value || '').trim();
+            if (geminiKey) {
+                localStorage.setItem(GEMINI_KEY_STORE, geminiKey);
+            }
+
             const raw = document.getElementById('firebase-config-textarea').value.trim();
             if (!raw) {
-                showToast('Paste your Firebase config object first.', 'error');
+                if (geminiKey) {
+                    showToast('Gemini AI API Key saved! AI parsing & MCQ generation are now active.', 'success');
+                    closeCloudConfigModal();
+                } else {
+                    showToast('Paste your Firebase config or Gemini API key first.', 'error');
+                }
                 return;
             }
             try {
@@ -955,7 +988,7 @@ Somnambulist - One who walks in sleep"></textarea>
         }
 
         async function parseGrammarWithAI(rawText) {
-            const apiKey = "";
+            const apiKey = getGeminiApiKey();
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const systemPrompt = `You are a senior SSC CGL English Grammar faculty.
@@ -1042,9 +1075,10 @@ CRITICAL INSTRUCTIONS:
             let activeRule = null;
             let activeSection = '';
             let inExampleBlock = false;
+            let autoCounter = 1;
 
             const sectionHeadingRegex = /^(noun rules?|pronoun rules?|adjective rules?|verb rules?|adverb rules?|subject[\s\-–]+verb agreement|tenses?|conditionals?|prepositions?|conjunctions?|articles?)$/i;
-            const exampleMarkerRegex = /^(?:examples?|illustrations?|incorrect|correct|wrong|right|e\.g\.|for example|note\s*\(exception\))\s*[:\-–]?/i;
+            const exampleMarkerRegex = /^(?:[\*\-\•o]\s*)?(?:examples?|illustrations?|incorrect|correct|wrong|right|e\.g\.|for example|note\s*\(exception\))\s*[:\-–]?/i;
 
             for (let i = 0; i < lines.length; i++) {
                 const line = lines[i];
@@ -1066,25 +1100,26 @@ CRITICAL INSTRUCTIONS:
                     continue;
                 }
 
-                const basicMatch = line.match(/^(Basic Rule)\s*[:\-–]\s*(.*)$/i);
+                const basicMatch = line.match(/^(?:[\*\-\•]\s*)?(Basic Rule|Rule|Concept)\s*[:\-–]\s*(.*)$/i);
                 if (basicMatch) {
                     if (activeRule) rules.push(activeRule);
                     inExampleBlock = false;
-                    const title = activeSection ? `${activeSection} — Basic Rule` : 'Basic Rule';
+                    const label = basicMatch[1];
+                    const rest = basicMatch[2].trim();
+                    const title = rest ? rest.slice(0, 85) : (activeSection ? `${activeSection} — ${label}` : `${label} #${autoCounter}`);
                     activeRule = {
                         id: 'gr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                        num: 'Basic',
+                        num: String(autoCounter++),
                         title,
-                        chapter: classifyGrammarChapter(`${activeSection} ${title} ${basicMatch[2]}`),
-                        body: basicMatch[2] || title
+                        chapter: classifyGrammarChapter(`${activeSection} ${title} ${rest}`),
+                        body: rest || title
                     };
                     continue;
                 }
 
-                const ruleStart = line.match(/^(?:Rule\s+(\d+)(?:[\.\)\:\-]\s*(.*)|\s+(.*))|(\d+)[\.\)\:\-]\s*(.*))$/i);
+                const ruleStart = line.match(/^(?:[\*\-\•]\s*)?(?:Rule\s+(\d+)(?:[\.\)\:\-]\s*(.*)|\s+(.*))|(\d+)[\.\)\:\-]\s*(.*))$/i);
                 if (ruleStart) {
                     const candidateText = (ruleStart[2] ?? ruleStart[3] ?? ruleStart[5] ?? '').trim();
-                    // Guard: if the numbered line looks like an example sentence rather than a rule heading, attach to activeRule
                     if (activeRule && /^(?:Incorrect|Correct|If\s+|She\s+|He\s+|They\s+|The\s+|When\s+|I\s+|We\s+|It\s+)/i.test(candidateText) && !/tense|rule|clause|verb|noun|pronoun|adjective|adverb|preposition|conjunction|article|agreement|conditional|wish|regret|statement|question/i.test(candidateText)) {
                         activeRule.body += '\n' + line;
                         continue;
@@ -1093,6 +1128,7 @@ CRITICAL INSTRUCTIONS:
                     if (activeRule) rules.push(activeRule);
                     inExampleBlock = false;
                     const num = ruleStart[1] || ruleStart[4];
+                    autoCounter = (parseInt(num, 10) || autoCounter) + 1;
                     let title = candidateText;
 
                     if (
@@ -1119,11 +1155,41 @@ CRITICAL INSTRUCTIONS:
                     continue;
                 }
 
+                // Top-level bullet point when not inside an example block -> treat as a new rule
+                const topBulletMatch = line.match(/^[\*\-\•]\s+(.+)$/);
+                if (topBulletMatch && !inExampleBlock && !exampleMarkerRegex.test(topBulletMatch[1])) {
+                    if (activeRule) rules.push(activeRule);
+                    inExampleBlock = false;
+                    const text = topBulletMatch[1].trim();
+                    const title = text.split(/[:\.]/)[0].slice(0, 85) || `Rule ${autoCounter}`;
+                    activeRule = {
+                        id: 'gr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        num: String(autoCounter++),
+                        title,
+                        chapter: classifyGrammarChapter(`${activeSection} ${text}`),
+                        body: text
+                    };
+                    continue;
+                }
+
                 if (activeRule) {
-                    const cleanBullet = line.replace(/^[\*\-\•]+\s*/, '').trim();
+                    const cleanBullet = line.replace(/^[\*\-\•o]+\s*/, '').trim();
                     if (cleanBullet && cleanBullet !== '-') {
                         activeRule.body += '\n' + cleanBullet;
                         activeRule.chapter = classifyGrammarChapter(`${activeSection} ${activeRule.title} ${activeRule.body}`);
+                    }
+                } else {
+                    // Fallback: unnumbered first paragraph becomes Rule #1 instead of returning 0 rules
+                    const cleanLine = line.replace(/^[\*\-\•o]+\s*/, '').trim();
+                    if (cleanLine.length >= 6 && !exampleMarkerRegex.test(cleanLine)) {
+                        const title = cleanLine.split(/[:\.]/)[0].slice(0, 85) || `Rule ${autoCounter}`;
+                        activeRule = {
+                            id: 'gr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                            num: String(autoCounter++),
+                            title,
+                            chapter: classifyGrammarChapter(`${activeSection} ${cleanLine}`),
+                            body: cleanLine
+                        };
                     }
                 }
             }
@@ -1153,24 +1219,6 @@ CRITICAL INSTRUCTIONS:
             }
             return items;
         }
-
-        window.saveGrammarFromInput = function () {
-            const raw = document.getElementById('grammar-raw-input').value.trim();
-            if (raw.length < 10) {
-                showToast('Paste grammar text or upload a Grammar PDF first.', 'error');
-                return;
-            }
-            const parsed = parseDedicatedGrammar(raw);
-            if (parsed.length === 0) {
-                showToast('No grammar rules could be parsed from that text.', 'error');
-                return;
-            }
-            const replace = document.getElementById('g-replace-check').checked;
-            store.grammarRules = replace ? parsed : [...parsed, ...store.grammarRules];
-            refreshAllViews();
-            persistEverything();
-            showToast(`Saved ${parsed.length} Grammar Rule(s)! Data persists on refresh.`, 'success');
-        };
 
         window.saveVocabFromInput = function () {
             const raw = document.getElementById('vocab-raw-input').value.trim();
@@ -1432,7 +1480,7 @@ CRITICAL INSTRUCTIONS:
 
         async function generateGrammarMCQsWithAI(rulesList, totalCount, difficultyLabel) {
             if (!rulesList || rulesList.length === 0) return null;
-            const apiKey = "";
+            const apiKey = getGeminiApiKey();
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const rulesSummary = rulesList
