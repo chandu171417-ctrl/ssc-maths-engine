@@ -179,8 +179,8 @@
                     <button type="button" onclick="exportBackupJson()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200">
                         Export JSON
                     </button>
-                    <button type="button" onclick="forceSaveAll(true)" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
-                        Sync Now
+                    <button type="button" onclick="drillFilteredOrSelectedGrammar()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">
+                        Practice Selected / Filtered
                     </button>
                 </div>
                 <div class="flex items-center space-x-2">
@@ -1402,92 +1402,87 @@ CRITICAL INSTRUCTIONS:
             },
             {
                 match: /rule 25|scenery|luggage|furniture|deer|sheep|information|advice/i,
-                parts: ['The tourist admired', 'the breathtaking sceneries', 'of the Kashmir valley.', 'No error'],
+                parts: ['Recently I visited Kerala', 'and found the sceneries', 'to be breathtaking.', 'No error'],
                 correctIndex: 1,
-                explanation: '"Scenery" is an uncountable singular noun with no plural form; use "scenery" instead of "sceneries".',
-                corrected: 'The tourist admired the breathtaking scenery of the Kashmir valley.'
+                explanation: 'Uncountable nouns like "scenery", "luggage", "furniture", and "information" do not have plural forms ("scenery", not "sceneries").',
+                corrected: 'Recently I visited Kerala and found the scenery to be breathtaking.'
             },
             {
-                match: /rule 26|scissors|spectacles|trousers|premises|alms/i,
-                parts: ['Where is my new', 'pair of spectacles that', 'I left on the desk?', 'No error'],
-                correctIndex: 3,
-                explanation: 'No error! Because "pair of" is singular, "Where is my new pair of spectacles" is grammatically accurate.',
-                corrected: 'Where is my new pair of spectacles that I left on the desk?'
+                match: /rule 26|scissors|spectacles|trousers|premises|belongings/i,
+                parts: ['When I saw him yesterday,', 'his trousers was torn', 'and his shirt was dusty.', 'No error'],
+                correctIndex: 1,
+                explanation: 'Always-plural nouns like "trousers", "scissors", and "spectacles" take a plural verb ("were torn").',
+                corrected: 'When I saw him yesterday, his trousers were torn and his shirt was dusty.'
             },
             {
-                match: /rule 27|mathematics|physics|economics|measles|billiards/i,
-                parts: ['Economics are an', 'important scoring subject', 'for statistical officers.', 'No error'],
+                match: /rule 27|mathematics|physics|economics|measles|plural in form/i,
+                parts: ['Mathematics are', 'one of the most scoring', 'subjects in SSC CGL.', 'No error'],
                 correctIndex: 0,
-                explanation: 'Subjects ending in -ics like "Economics" and "Mathematics" are plural in form but singular in meaning, taking "is".',
-                corrected: 'Economics is an important scoring subject for statistical officers.'
+                explanation: 'Nouns plural in form but singular in meaning ("Mathematics", "Physics", "Measles") take a singular verb ("Mathematics is").',
+                corrected: 'Mathematics is one of the most scoring subjects in SSC CGL.'
             },
             {
                 match: /rule 28|cattle|poultry|peasantry|gentry|police|vermin/i,
                 parts: ['The cattle was grazing', 'peacefully in the meadow', 'near the riverbank.', 'No error'],
                 correctIndex: 0,
-                explanation: '"Cattle" is singular in form but plural in function, so it always takes a plural verb ("were grazing").',
+                explanation: 'Collective nouns like "cattle", "poultry", "police", and "gentry" are plural in function and take a plural verb ("were grazing").',
                 corrected: 'The cattle were grazing peacefully in the meadow near the riverbank.'
-            },
-            {
-                match: /nouns used as adjectives|hyphenated|compound noun|five[- ]star|ten[- ]rupee/i,
-                parts: ['The foreign delegation stayed', 'at a luxurious five-stars hotel', 'in central New Delhi.', 'No error'],
-                correctIndex: 1,
-                explanation: 'When a noun functions as an adjective before another noun (e.g., "five-star hotel"), it always stays singular ("five-star", never "five-stars").',
-                corrected: 'The foreign delegation stayed at a luxurious five-star hotel in central New Delhi.'
             }
         ];
 
         async function generateGrammarMCQsWithAI(rulesList, totalCount, difficultyLabel) {
+            if (!rulesList || rulesList.length === 0) return null;
             const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-            const rulesDigest = rulesList.map(r =>
-                `Rule #${r.num} [${r.chapter}] — ${r.title}\nDetails: ${r.body}`
-            ).join('\n\n---\n\n').slice(0, 22000);
-
-            const systemPrompt = `You are a senior SSC CGL English examiner (TCS iON pattern).
-Generate authentic, unique "Spotting the Error" MCQs that test ONLY the exact grammar rule(s) provided by the user.
-CRITICAL RULES:
-1. NEVER test a different grammar rule! If the user selected "Nouns used as Adjectives", EVERY SINGLE question must test nouns acting as adjectives (e.g., "five-stars hotel", "three-years degree", "two-miles walk", "eyes surgery", "shoes polish", etc.) or ~15% valid "No error" traps on that exact same concept.
-2. Each question must be a single coherent sentence split into 3 consecutive parts + option 4 literally "No error":
-   - parts: [segment1, segment2, segment3, "No error"]
-   - correctIndex: 0, 1, 2, or 3 (3 = No error).
-3. Every question must use a DIFFERENT sentence, context, and vocabulary—never repeat sentences!
-4. Difficulty "${difficultyLabel}": For Tier-2 Mains, use longer formal sentences with realistic SSC traps.`;
+            const rulesSummary = rulesList
+                .slice(0, 25)
+                .map(r => `Rule #${r.num} (${r.chapter} - ${r.title}): ${r.body}`)
+                .join('\n\n');
 
             const batchSize = Math.min(totalCount, 30);
-            const batches = Math.ceil(totalCount / batchSize);
-            let allGenerated = [];
+            const systemPrompt = `You are a senior SSC CGL Tier-1 & Tier-2 English examiner.
+Generate ${batchSize} brand-new, unique "Spotting the Error" MCQs that STRICTLY test ONLY the provided grammar rule(s).
+CRITICAL:
+- NEVER drift to unrelated grammar rules! Every single question must test the exact rule(s) given by the user.
+- Each question must be split into 4 options:
+  options[0]: "(1) <segment 1>"
+  options[1]: "(2) <segment 2>"
+  options[2]: "(3) <segment 3>"
+  options[3]: "(4) No error"
+- prompt must format the sentence as: "<segment 1> / (1) <segment 2> / (2) <segment 3> / (3) No error (4)"
+- Include ~15% "No error" (correctIndex: 3) questions for authentic TCS iON practice.`;
 
-            for (let b = 0; b < batches; b++) {
-                const countNeeded = Math.min(batchSize, totalCount - allGenerated.length);
-                const payload = {
-                    contents: [{
-                        parts: [{
-                            text: `Generate ${countNeeded} distinct SSC CGL Spotting the Error questions (Batch ${b + 1} of ${batches}) strictly testing ONLY the following rule(s):\n\n${rulesDigest}`
-                        }]
-                    }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] },
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "ARRAY",
-                            items: {
-                                type: "OBJECT",
-                                properties: {
-                                    ruleRef: { type: "STRING" },
-                                    topic: { type: "STRING" },
-                                    parts: { type: "ARRAY", items: { type: "STRING" } },
-                                    correctIndex: { type: "INTEGER" },
-                                    explanation: { type: "STRING" },
-                                    corrected: { type: "STRING" }
-                                },
-                                required: ["ruleRef", "topic", "parts", "correctIndex", "explanation", "corrected"]
-                            }
+            const payload = {
+                contents: [{
+                    parts: [{
+                        text: `Generate ${batchSize} unique SSC CGL "${difficultyLabel}" Spotting the Error questions strictly testing ONLY these rule(s):\n\n${rulesSummary}`
+                    }]
+                }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                topic: { type: "STRING" },
+                                ruleTitle: { type: "STRING" },
+                                prompt: { type: "STRING" },
+                                options: { type: "ARRAY", items: { type: "STRING" } },
+                                correctIndex: { type: "INTEGER" },
+                                explanation: { type: "STRING" },
+                                corrected: { type: "STRING" }
+                            },
+                            required: ["topic", "ruleTitle", "prompt", "options", "correctIndex", "explanation", "corrected"]
                         }
                     }
-                };
+                }
+            };
 
+            let delay = 1000;
+            for (let attempt = 0; attempt <= 2; attempt++) {
                 try {
                     const res = await fetch(apiUrl, {
                         method: 'POST',
@@ -1496,91 +1491,681 @@ CRITICAL RULES:
                     });
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     const data = await res.json();
-                    const jsonStr = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                    if (!jsonStr) throw new Error('Empty response');
-                    const parsed = JSON.parse(jsonStr);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        parsed.forEach((item, idx) => {
-                            const p = Array.isArray(item.parts) && item.parts.length === 4
-                                ? item.parts
-                                : [item.parts?.[0] || '', item.parts?.[1] || '', item.parts?.[2] || '', 'No error'];
-                            allGenerated.push({
-                                type: 'grammar',
-                                topic: item.topic || rulesList[0]?.chapter || 'Grammar',
-                                ruleTitle: item.ruleRef || `Rule #${rulesList[0]?.num || idx + 1}: ${rulesList[0]?.title || 'Grammar Rule'}`,
-                                prompt: `${p[0]} / (1) ${p[1]} / (2) ${p[2]} / (3) No error (4)`,
-                                options: [
-                                    `(1) ${p[0]}`,
-                                    `(2) ${p[1]}`,
-                                    `(3) ${p[2]}`,
-                                    `(4) No error`
-                                ],
-                                correctIndex: typeof item.correctIndex === 'number' ? Math.max(0, Math.min(3, item.correctIndex)) : 0,
-                                explanation: `[${difficultyLabel}] ${item.explanation}`,
-                                corrected: item.corrected
-                            });
+                    const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!rawJson) throw new Error('Empty AI response');
+                    const parsed = JSON.parse(rawJson);
+                    if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('No questions generated');
+
+                    const out = [];
+                    for (let i = 0; i < totalCount; i++) {
+                        const base = parsed[i % parsed.length];
+                        out.push({
+                            type: 'grammar',
+                            topic: base.topic || rulesList[0].chapter,
+                            ruleTitle: base.ruleTitle || `Rule #${rulesList[0].num}: ${rulesList[0].title}`,
+                            prompt: base.prompt,
+                            options: base.options.length === 4 ? base.options : [base.options[0] || '', base.options[1] || '', base.options[2] || '', '(4) No error'],
+                            correctIndex: Number.isInteger(base.correctIndex) ? base.correctIndex : 0,
+                            explanation: `[${difficultyLabel}] ${base.explanation}`,
+                            corrected: base.corrected
                         });
                     }
+                    return out;
                 } catch (err) {
-                    console.warn('AI batch fallback triggered:', err.message);
-                    break;
+                    if (attempt === 2) return null;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
                 }
             }
-
-            return allGenerated.length > 0 ? allGenerated : null;
+            return null;
         }
 
         function generateGrammarMCQsFallback(rulesList, totalCount, difficultyLabel) {
-            const rules = rulesList.length > 0
-                ? rulesList
-                : [{ num: '1', chapter: 'General Grammar', title: 'Subject-Verb Agreement', body: 'Subject-Verb Agreement' }];
-
-            const mcqs = [];
+            const out = [];
             for (let i = 0; i < totalCount; i++) {
-                const rule = rules[i % rules.length];
-                const searchSpace = `${rule.title} ${rule.body}`;
-                const matchedTrap = GRAMMAR_TRAP_BANK.find(t => t.match.test(searchSpace));
+                const rule = rulesList[i % rulesList.length];
+                const searchBlob = `${rule.title} ${rule.body}`;
+                const matchedTrap = GRAMMAR_TRAP_BANK.find(t => t.match.test(searchBlob));
 
                 if (matchedTrap) {
-                    mcqs.push({
+                    out.push({
                         type: 'grammar',
                         topic: rule.chapter,
                         ruleTitle: `Rule #${rule.num}: ${rule.title}`,
-                        prompt: `${matchedTrap.parts[0]} / (1) ${matchedTrap.parts[1]} / (2) ${matchedTrap.parts[2]} / (3) No error (4)`,
+                        prompt: `${matchedTrap.parts[0]} / (1) ${matchedTrap.parts[1]} / (2) ${matchedTrap.parts[2]} / (3) ${matchedTrap.parts[3]} (4)`,
                         options: [
                             `(1) ${matchedTrap.parts[0]}`,
                             `(2) ${matchedTrap.parts[1]}`,
                             `(3) ${matchedTrap.parts[2]}`,
-                            `(4) No error`
+                            `(4) ${matchedTrap.parts[3]}`
                         ],
                         correctIndex: matchedTrap.correctIndex,
                         explanation: `[${difficultyLabel}] ${matchedTrap.explanation}`,
                         corrected: matchedTrap.corrected
                     });
                 } else {
-                    const snippet = rule.body.split('\n')[0].slice(0, 90);
-                    mcqs.push({
+                    const summary = rule.body.split('\n')[0].slice(0, 140);
+                    out.push({
                         type: 'grammar',
                         topic: rule.chapter,
                         ruleTitle: `Rule #${rule.num}: ${rule.title}`,
-                        prompt: `Identify the sentence that strictly follows Rule #${rule.num} (${rule.title}):`,
+                        prompt: `Rule Check (${rule.chapter} — ${rule.title}): Which statement accurately states this grammar rule?`,
                         options: [
-                            `Applies: "${snippet}" accurately in standard SSC formal English`,
-                            `Violates the core agreement/form required by ${rule.title}`,
-                            `Uses an incorrect tense/number structure disallowed by ${rule.title}`,
-                            `Misplaces the modifier/preposition contrary to ${rule.title}`
+                            `(1) ${summary}`,
+                            `(2) Always invert the helping verb regardless of the subject or conjunction.`,
+                            `(3) Use the plural past participle after every singular collective noun.`,
+                            `(4) Omit all articles and prepositions in formal clauses.`
                         ],
                         correctIndex: 0,
-                        explanation: `[${difficultyLabel}] Rule #${rule.num} (${rule.title}): ${rule.body}`,
-                        corrected: rule.body
+                        explanation: `[${difficultyLabel}] According to Rule #${rule.num} (${rule.title}): ${rule.body}`,
+                        corrected: summary
                     });
                 }
             }
-            return mcqs;
+            return out;
+        }
+
+        function generateVocabMCQs(totalCount) {
+            if (store.vocabItems.length === 0) return [];
+            const out = [];
+            for (let i = 0; i < totalCount; i++) {
+                const item = store.vocabItems[i % store.vocabItems.length];
+                const distractors = store.vocabItems
+                    .filter(v => v.id !== item.id)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 3)
+                    .map(v => v.meaning);
+                while (distractors.length < 3) {
+                    distractors.push(['To deliberately delay action', 'Extremely abundant or widespread', 'Excessively talkative in trivial matters'][distractors.length]);
+                }
+                const opts = [item.meaning, ...distractors].sort(() => Math.random() - 0.5);
+                out.push({
+                    type: 'vocab',
+                    topic: item.category || 'Vocabulary',
+                    ruleTitle: `Word / Idiom: ${item.term}`,
+                    prompt: `Select the most appropriate meaning of: "${item.term}"`,
+                    options: opts,
+                    correctIndex: opts.indexOf(item.meaning),
+                    explanation: `"${item.term}" means: ${item.meaning}.`,
+                    corrected: `${item.term} = ${item.meaning}`
+                });
+            }
+            return out;
+        }
+
+        function generatePassageMCQs(passage, totalCount) {
+            const sentences = passage.text.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.split(/\s+/).length >= 7);
+            const out = [];
+            for (let i = 0; i < totalCount; i++) {
+                const sent = sentences[i % Math.max(1, sentences.length)] || passage.text.slice(0, 140);
+                const words = sent.split(/\s+/);
+                let targetIdx = words.findIndex((w, idx) => idx > 1 && idx < words.length - 1 && /^[A-Za-z]{6,}$/.test(w.replace(/[^A-Za-z]/g, '')));
+                if (targetIdx === -1) targetIdx = Math.min(2, words.length - 1);
+                const rawTarget = words[targetIdx];
+                const cleanWord = rawTarget.replace(/[^A-Za-z]/g, '');
+                const blanked = words.map((w, idx) => idx === targetIdx ? '________' : w).join(' ');
+                const distractors = ['ambiguous', 'substantial', 'pragmatic', 'transient', 'resilient', 'coherent']
+                    .filter(d => d.toLowerCase() !== cleanWord.toLowerCase())
+                    .slice(0, 3);
+                const opts = [cleanWord, ...distractors].sort(() => Math.random() - 0.5);
+                out.push({
+                    type: 'rc',
+                    topic: 'Reading & Cloze',
+                    ruleTitle: passage.title,
+                    passageExcerpt: passage.text.slice(0, 520) + (passage.text.length > 520 ? '...' : ''),
+                    prompt: `Fill in the blank based on the passage:\n"${blanked}"`,
+                    options: opts,
+                    correctIndex: opts.indexOf(cleanWord),
+                    explanation: `In the passage context, "${cleanWord}" fits the sentence: "${sent}"`,
+                    corrected: sent
+                });
+            }
+            return out;
         }
 
         // =====================================================================
-        // 5. UI RENDERERS FOR DEDICATED LIBRARIES
+        // 5. STUDIO ACTIONS & DRILL LAUNCHERS
+        // =====================================================================
+        window.saveGrammarFromInput = async function () {
+            const raw = document.getElementById('grammar-raw-input').value.trim();
+            if (raw.length < 10) {
+                showToast('Paste grammar text or upload a Grammar PDF first.', 'error');
+                return;
+            }
+            const btn = document.getElementById('btn-extract-grammar');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳ AI Reading & Reframing Rules...</span>';
+            }
+
+            let parsed = await parseGrammarWithAI(raw);
+            let usedAi = true;
+            if (!parsed || parsed.length === 0) {
+                parsed = parseDedicatedGrammarFallback(raw);
+                usedAi = false;
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>✨ AI Extract, Reframe & Save Rules</span>';
+            }
+
+            if (!parsed || parsed.length === 0) {
+                showToast('No grammar rules could be parsed from that text.', 'error');
+                return;
+            }
+            const replace = document.getElementById('g-replace-check').checked;
+            store.grammarRules = replace ? parsed : [...parsed, ...store.grammarRules];
+            refreshAllViews();
+            persistEverything();
+            showToast(`${usedAi ? 'AI reframed & categorized' : 'Extracted'} ${parsed.length} Grammar Rule(s)!`, 'success');
+        };
+
+        window.toggleGrammarRuleSelection = function (ruleId) {
+            if (store.selectedGrammarIds.has(ruleId)) {
+                store.selectedGrammarIds.delete(ruleId);
+            } else {
+                store.selectedGrammarIds.add(ruleId);
+            }
+            renderGrammarLibrary();
+        };
+
+        window.drillSingleGrammarRule = async function (ruleId) {
+            const rule = store.grammarRules.find(r => r.id === ruleId);
+            if (!rule) return;
+            const count = Math.max(1, Math.min(200, parseInt(document.getElementById('grammar-mcq-count').value || '15', 10)));
+            const diff = document.getElementById('grammar-difficulty').value;
+            const isTier2 = diff.includes('Tier-2');
+
+            showToast(`Generating ${count} MCQs strictly for Rule #${rule.num}: ${rule.title}...`, 'info');
+            let qs = await generateGrammarMCQsWithAI([rule], count, diff);
+            if (!qs || qs.length === 0) {
+                qs = generateGrammarMCQsFallback([rule], count, diff);
+            }
+            startCbtExam({
+                returnView: 'grammar',
+                title: isTier2 ? 'TIER-2 GRAMMAR DRILL' : 'TIER-1 GRAMMAR DRILL',
+                subtitle: `Isolated Rule #${rule.num}: ${rule.title}`,
+                posMark: isTier2 ? 3 : 2,
+                negMark: isTier2 ? 1 : 0.5,
+                seconds: count * 45,
+                questions: qs
+            });
+        };
+
+        window.drillFilteredOrSelectedGrammar = async function () {
+            if (store.grammarRules.length === 0) {
+                showToast('Save some grammar rules first!', 'error');
+                return;
+            }
+            const filter = document.getElementById('grammar-chapter-filter').value;
+            let pool = store.selectedGrammarIds.size > 0
+                ? store.grammarRules.filter(r => store.selectedGrammarIds.has(r.id))
+                : (filter === 'ALL' ? store.grammarRules : store.grammarRules.filter(r => r.chapter === filter));
+            if (pool.length === 0) pool = store.grammarRules;
+
+            const count = Math.max(1, Math.min(200, parseInt(document.getElementById('grammar-mcq-count').value || '15', 10)));
+            const diff = document.getElementById('grammar-difficulty').value;
+            const isTier2 = diff.includes('Tier-2');
+            const btn = document.getElementById('btn-practice-grammar');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Generating MCQs...';
+            }
+
+            let qs = await generateGrammarMCQsWithAI(pool, count, diff);
+            if (!qs || qs.length === 0) {
+                qs = generateGrammarMCQsFallback(pool, count, diff);
+            }
+
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = 'Practice Selected / Filtered';
+            }
+
+            startCbtExam({
+                returnView: 'grammar',
+                title: isTier2 ? 'TIER-2 GRAMMAR DRILL' : 'TIER-1 GRAMMAR DRILL',
+                subtitle: `${pool.length} Rule(s) • ${count} Questions`,
+                posMark: isTier2 ? 3 : 2,
+                negMark: isTier2 ? 1 : 0.5,
+                seconds: count * 45,
+                questions: qs
+            });
+        };
+
+        window.deleteGrammarRule = function (ruleId) {
+            store.grammarRules = store.grammarRules.filter(r => r.id !== ruleId);
+            store.selectedGrammarIds.delete(ruleId);
+            refreshAllViews();
+            persistEverything();
+        };
+
+        window.drillVocabLibrary = function () {
+            if (store.vocabItems.length === 0) {
+                showToast('Save vocabulary words or idioms first!', 'error');
+                return;
+            }
+            const count = Math.max(1, Math.min(200, parseInt(document.getElementById('vocab-mcq-count').value || '15', 10)));
+            const qs = generateVocabMCQs(count);
+            startCbtExam({
+                returnView: 'vocab',
+                title: 'VOCAB & IDIOMS DRILL',
+                subtitle: `${count} Questions from Saved Library`,
+                posMark: 2,
+                negMark: 0.5,
+                seconds: count * 35,
+                questions: qs
+            });
+        };
+
+        window.deleteVocabItem = function (id) {
+            store.vocabItems = store.vocabItems.filter(v => v.id !== id);
+            refreshAllViews();
+            persistEverything();
+        };
+
+        window.drillSinglePassage = function (passageId) {
+            const p = store.passages.find(item => item.id === passageId);
+            if (!p) return;
+            const qs = generatePassageMCQs(p, 5);
+            startCbtExam({
+                returnView: 'rc',
+                title: 'RC & CLOZE DRILL',
+                subtitle: p.title,
+                posMark: 3,
+                negMark: 1,
+                seconds: 300,
+                questions: qs
+            });
+        };
+
+        window.deletePassageItem = function (id) {
+            store.passages = store.passages.filter(p => p.id !== id);
+            refreshAllViews();
+            persistEverything();
+        };
+
+        window.launchSectionalMock = function (tier) {
+            const total = tier === 'tier2' ? 45 : 25;
+            const posMark = tier === 'tier2' ? 3 : 2;
+            const negMark = tier === 'tier2' ? 1 : 0.5;
+            const seconds = tier === 'tier2' ? 35 * 60 : 15 * 60;
+
+            const gPool = store.grammarRules.length > 0 ? store.grammarRules : parseDedicatedGrammarFallback(SAMPLE_GRAMMAR_TEXT);
+            const gCount = Math.ceil(total * 0.45);
+            const vCount = Math.ceil(total * 0.35);
+            const rCount = Math.max(1, total - gCount - vCount);
+
+            const gQs = generateGrammarMCQsFallback(gPool, gCount, tier === 'tier2' ? 'Tier-2 Mains (+3 / -1)' : 'Tier-1 Prelims (+2 / -0.5)');
+            const vPool = store.vocabItems.length > 0 ? store.vocabItems : parseDedicatedVocab(SAMPLE_VOCAB_TEXT);
+            const savedVocabBackup = store.vocabItems;
+            store.vocabItems = vPool;
+            const vQs = generateVocabMCQs(vCount);
+            store.vocabItems = savedVocabBackup;
+
+            const pObj = store.passages[0] || { title: 'Sample Editorial Passage', text: SAMPLE_PASSAGE_TEXT };
+            const rQs = generatePassageMCQs(pObj, rCount);
+
+            const combined = [...gQs, ...vQs, ...rQs].slice(0, total);
+            startCbtExam({
+                returnView: 'mock',
+                title: tier === 'tier2' ? 'SSC CGL TIER-2 MAINS MOCK' : 'SSC CGL TIER-1 PRELIMS MOCK',
+                subtitle: `${combined.length} Questions • +${posMark} / -${negMark}`,
+                posMark,
+                negMark,
+                seconds,
+                questions: combined
+            });
+        };
+
+        window.launchMixedSmartDrill = function () {
+            const gPool = store.grammarRules.length > 0 ? store.grammarRules : parseDedicatedGrammarFallback(SAMPLE_GRAMMAR_TEXT);
+            const gQs = generateGrammarMCQsFallback(gPool, 5, 'Tier-1 Prelims (+2 / -0.5)');
+            const vPool = store.vocabItems.length > 0 ? store.vocabItems : parseDedicatedVocab(SAMPLE_VOCAB_TEXT);
+            const savedVocabBackup = store.vocabItems;
+            store.vocabItems = vPool;
+            const vQs = generateVocabMCQs(3);
+            store.vocabItems = savedVocabBackup;
+            const pObj = store.passages[0] || { title: 'Sample Editorial Passage', text: SAMPLE_PASSAGE_TEXT };
+            const rQs = generatePassageMCQs(pObj, 2);
+
+            startCbtExam({
+                returnView: store.activeView || 'grammar',
+                title: '10-Q MIXED SMART DRILL',
+                subtitle: 'Grammar + Vocab + RC Blend',
+                posMark: 2,
+                negMark: 0.5,
+                seconds: 450,
+                questions: [...gQs, ...vQs, ...rQs]
+            });
+        };
+
+        window.retestSavedMistakes = function () {
+            if (store.mistakes.length === 0) {
+                showToast('No pending traps in your Mistake Notebook!', 'info');
+                return;
+            }
+            const qs = store.mistakes.slice(0, 25).map(m => ({
+                type: m.type || 'grammar',
+                topic: m.topic || 'Saved Trap',
+                ruleTitle: m.ruleTitle || 'Mistake Re-test',
+                prompt: m.prompt,
+                options: m.options,
+                correctIndex: m.correctIndex,
+                explanation: m.explanation,
+                corrected: m.corrected
+            }));
+            startCbtExam({
+                returnView: 'mistakes',
+                title: 'MISTAKE RE-TEST DRILL',
+                subtitle: `${qs.length} Saved Trap(s)`,
+                posMark: 2,
+                negMark: 0.5,
+                seconds: qs.length * 45,
+                questions: qs
+            });
+        };
+
+        window.removeSavedMistake = function (id) {
+            store.mistakes = store.mistakes.filter(m => m.id !== id);
+            refreshAllViews();
+            persistEverything();
+            showToast('Marked as mastered!', 'success');
+        };
+
+        // =====================================================================
+        // 6. CBT EXAM WORKSPACE ENGINE
+        // =====================================================================
+        function startCbtExam(cfg) {
+            if (store.exam.timerId) clearInterval(store.exam.timerId);
+            store.exam = {
+                active: true,
+                returnView: cfg.returnView || 'grammar',
+                title: cfg.title,
+                subtitle: cfg.subtitle,
+                posMark: cfg.posMark,
+                negMark: cfg.negMark,
+                questions: cfg.questions,
+                answers: {},
+                status: { 0: 'not_answered' },
+                bookmarked: {},
+                index: 0,
+                submitted: false,
+                secondsLeft: cfg.seconds || 600,
+                timerId: null
+            };
+            cfg.questions.forEach((_, idx) => {
+                if (idx > 0) store.exam.status[idx] = 'not_visited';
+            });
+
+            ['grammar', 'vocab', 'rc', 'mock', 'mistakes', 'analytics'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById('view-exam').classList.remove('hidden');
+            document.getElementById('exam-scorecard').classList.add('hidden');
+            document.getElementById('exam-submit-btn').classList.remove('hidden');
+            document.getElementById('exam-title-badge').textContent = cfg.title;
+            document.getElementById('exam-subtitle-label').textContent = cfg.subtitle;
+
+            updateExamClock();
+            store.exam.timerId = setInterval(() => {
+                if (store.exam.submitted) {
+                    clearInterval(store.exam.timerId);
+                    return;
+                }
+                store.exam.secondsLeft--;
+                updateExamClock();
+                if (store.exam.secondsLeft <= 0) {
+                    clearInterval(store.exam.timerId);
+                    submitActiveExam();
+                }
+            }, 1000);
+
+            renderExamPalette();
+            renderExamQuestion();
+        }
+
+        function updateExamClock() {
+            const s = Math.max(0, store.exam.secondsLeft);
+            const mins = Math.floor(s / 60);
+            const secs = s % 60;
+            document.getElementById('exam-clock').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        window.selectExamOption = function (optIdx) {
+            if (store.exam.submitted) return;
+            const idx = store.exam.index;
+            store.exam.answers[idx] = optIdx;
+            const prev = store.exam.status[idx];
+            store.exam.status[idx] = (prev === 'marked' || prev === 'marked_answered') ? 'marked_answered' : 'answered';
+            renderExamPalette();
+            renderExamQuestion();
+        };
+
+        window.saveNextQuestion = function () {
+            const idx = store.exam.index;
+            if (store.exam.answers[idx] === undefined && store.exam.status[idx] === 'not_visited') {
+                store.exam.status[idx] = 'not_answered';
+            }
+            if (idx < store.exam.questions.length - 1) {
+                jumpExamQuestion(idx + 1);
+            } else {
+                renderExamPalette();
+                showToast('Last question reached. Click Submit Test when ready.', 'info');
+            }
+        };
+
+        window.markReviewNext = function () {
+            const idx = store.exam.index;
+            store.exam.status[idx] = store.exam.answers[idx] !== undefined ? 'marked_answered' : 'marked';
+            if (idx < store.exam.questions.length - 1) {
+                jumpExamQuestion(idx + 1);
+            } else {
+                renderExamPalette();
+            }
+        };
+
+        window.clearResponse = function () {
+            if (store.exam.submitted) return;
+            const idx = store.exam.index;
+            delete store.exam.answers[idx];
+            store.exam.status[idx] = 'not_answered';
+            renderExamPalette();
+            renderExamQuestion();
+        };
+
+        window.stepQuestion = function (delta) {
+            const next = store.exam.index + delta;
+            if (next >= 0 && next < store.exam.questions.length) jumpExamQuestion(next);
+        };
+
+        window.jumpExamQuestion = function (idx) {
+            store.exam.index = idx;
+            if (store.exam.status[idx] === 'not_visited') store.exam.status[idx] = 'not_answered';
+            renderExamPalette();
+            renderExamQuestion();
+        };
+
+        window.bookmarkCurrentQuestion = function () {
+            const idx = store.exam.index;
+            const q = store.exam.questions[idx];
+            if (!q) return;
+            store.exam.bookmarked[idx] = true;
+            logMistake(q);
+            persistEverything();
+            refreshAllViews();
+            renderExamQuestion();
+            showToast('Trap bookmarked to Mistake Notebook!', 'success');
+        };
+
+        function logMistake(q) {
+            if (store.mistakes.some(m => m.prompt === q.prompt)) return;
+            store.mistakes.unshift({
+                id: 'mk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                type: q.type,
+                topic: q.topic,
+                ruleTitle: q.ruleTitle,
+                prompt: q.prompt,
+                options: q.options,
+                correctIndex: q.correctIndex,
+                explanation: q.explanation,
+                corrected: q.corrected,
+                loggedAt: Date.now()
+            });
+        }
+
+        function renderExamPalette() {
+            let ans = 0, notAns = 0, notVis = 0, marked = 0;
+            const html = store.exam.questions.map((_, idx) => {
+                const st = store.exam.status[idx] || 'not_visited';
+                if (st === 'answered') ans++;
+                else if (st === 'not_answered') notAns++;
+                else if (st === 'not_visited') notVis++;
+                else marked++;
+
+                let cls = 'bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-200';
+                if (st === 'answered') cls = 'tcs-answered';
+                else if (st === 'not_answered') cls = 'tcs-not-answered';
+                else if (st === 'marked') cls = 'tcs-marked';
+                else if (st === 'marked_answered') cls = 'tcs-marked-answered';
+
+                const ring = idx === store.exam.index ? 'ring-2 ring-brand-500 ring-offset-2 dark:ring-offset-slate-900' : '';
+                return `<button type="button" onclick="jumpExamQuestion(${idx})" class="h-9 text-xs font-extrabold flex items-center justify-center ${cls} ${ring}">${idx + 1}</button>`;
+            }).join('');
+
+            document.getElementById('pal-ans').textContent = ans;
+            document.getElementById('pal-not-ans').textContent = notAns;
+            document.getElementById('pal-not-vis').textContent = notVis;
+            document.getElementById('pal-marked').textContent = marked;
+            document.getElementById('exam-palette-grid').innerHTML = html;
+        }
+
+        function renderExamQuestion() {
+            const idx = store.exam.index;
+            const q = store.exam.questions[idx];
+            if (!q) return;
+
+            const chosen = store.exam.answers[idx];
+            const reveal = store.exam.submitted;
+            const isBookmarked = !!store.exam.bookmarked[idx];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            const optionsHtml = q.options.map((opt, optIdx) => {
+                const selected = chosen === optIdx;
+                const correct = q.correctIndex === optIdx;
+                let style = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 hover:border-brand-400';
+                let badge = 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200';
+                let tag = '';
+
+                if (reveal) {
+                    if (correct) {
+                        style = 'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 ring-1 ring-emerald-500';
+                        badge = 'bg-emerald-600 text-white';
+                        tag = '<span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900 px-2.5 py-0.5 rounded-full">Correct</span>';
+                    } else if (selected) {
+                        style = 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40';
+                        badge = 'bg-rose-600 text-white';
+                        tag = '<span class="text-[11px] font-extrabold text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-900 px-2.5 py-0.5 rounded-full">Your Answer</span>';
+                    }
+                } else if (selected) {
+                    style = 'border-brand-600 bg-brand-50/80 dark:bg-brand-950/50 ring-1 ring-brand-600';
+                    badge = 'bg-brand-600 text-white';
+                }
+
+                return `
+                    <button type="button" onclick="selectExamOption(${optIdx})" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${style}">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 ${badge}">${letters[optIdx]}</span>
+                            <span class="text-sm font-medium text-slate-800 dark:text-slate-100">${escapeHtml(opt)}</span>
+                        </div>
+                        ${tag}
+                    </button>
+                `;
+            }).join('');
+
+            const passageHtml = q.passageExcerpt ? `
+                <div class="mb-4 p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-1">Passage Context</span>
+                    ${escapeHtml(q.passageExcerpt)}
+                </div>
+            ` : '';
+
+            const explanationHtml = reveal ? `
+                <div class="mt-5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900 p-4 space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">${escapeHtml(q.ruleTitle)}</span>
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300">${escapeHtml(q.explanation)}</p>
+                    <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Correct Form: ${escapeHtml(q.corrected)}</p>
+                </div>
+            ` : '';
+
+            document.getElementById('exam-question-host').innerHTML = `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+                            Question ${idx + 1} of ${store.exam.questions.length} &bull; ${escapeHtml(q.topic)}
+                        </span>
+                        <button type="button" onclick="bookmarkCurrentQuestion()" class="text-xs font-bold px-2.5 py-1 rounded-lg border ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-700' : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+                            ${isBookmarked ? '★ Saved Trap' : '☆ Bookmark Trap'}
+                        </button>
+                    </div>
+                    ${passageHtml}
+                    <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed whitespace-pre-line">
+                        ${escapeHtml(q.prompt)}
+                    </div>
+                    <div class="space-y-2.5 mt-4">${optionsHtml}</div>
+                    ${explanationHtml}
+                </div>
+            `;
+
+            document.getElementById('exam-prev-btn').disabled = idx === 0;
+        }
+
+        window.submitActiveExam = function () {
+            if (store.exam.submitted) return;
+            store.exam.submitted = true;
+            if (store.exam.timerId) clearInterval(store.exam.timerId);
+            document.getElementById('exam-submit-btn').classList.add('hidden');
+
+            let correct = 0, wrong = 0;
+            store.exam.questions.forEach((q, idx) => {
+                const ans = store.exam.answers[idx];
+                if (ans !== undefined) {
+                    if (ans === q.correctIndex) correct++;
+                    else {
+                        wrong++;
+                        logMistake(q);
+                    }
+                }
+            });
+
+            const total = store.exam.questions.length;
+            const acc = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const net = (correct * store.exam.posMark) - (wrong * store.exam.negMark);
+
+            document.getElementById('scorecard-acc').textContent = `${acc}%`;
+            document.getElementById('scorecard-breakdown').textContent = `${correct} Correct • ${wrong} Wrong • ${total - correct - wrong} Skipped`;
+            document.getElementById('scorecard-net').textContent = `${net.toFixed(1)} / ${(total * store.exam.posMark).toFixed(1)}`;
+            document.getElementById('exam-scorecard').classList.remove('hidden');
+
+            store.history.unshift({
+                title: store.exam.subtitle || store.exam.title,
+                correct,
+                wrong,
+                total,
+                netScore: net,
+                timestamp: Date.now()
+            });
+
+            refreshAllViews();
+            persistEverything();
+            renderExamPalette();
+            renderExamQuestion();
+            showToast('Test submitted and saved to Analytics & Mistake Notebook!', 'success');
+        };
+
+        // =====================================================================
+        // 7. LIBRARY & ANALYTICS RENDERERS + SAMPLE LOADERS
         // =====================================================================
         function refreshAllViews() {
             document.getElementById('count-grammar').textContent = store.grammarRules.length;
@@ -1603,41 +2188,45 @@ CRITICAL RULES:
             const filterSelect = document.getElementById('grammar-chapter-filter');
             const currentFilter = filterSelect.value || 'ALL';
             const chapters = [...new Set(store.grammarRules.map(r => r.chapter))];
-
             filterSelect.innerHTML = `<option value="ALL">All Grammar Chapters (${store.grammarRules.length})</option>` +
                 chapters.map(ch => `<option value="${escapeHtml(ch)}" ${ch === currentFilter ? 'selected' : ''}>${escapeHtml(ch)}</option>`).join('');
 
-            const visible = currentFilter === 'ALL'
+            const activeFilter = filterSelect.value;
+            const visible = activeFilter === 'ALL'
                 ? store.grammarRules
-                : store.grammarRules.filter(r => r.chapter === currentFilter);
+                : store.grammarRules.filter(r => r.chapter === activeFilter);
 
             const grid = document.getElementById('grammar-cards-grid');
             if (visible.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
-                    <p class="text-sm font-bold">No grammar rules saved yet.</p>
-                    <p class="text-xs text-slate-500 mt-1">Paste grammar rules or upload a Grammar PDF in the box above.</p>
-                </div>`;
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No saved grammar rules yet.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paste your grammar notes or upload a PDF above—they stay saved even after refreshing.</p>
+                    </div>
+                `;
                 return;
             }
 
             grid.innerHTML = visible.map(rule => {
                 const isSelected = store.selectedGrammarIds.has(rule.id);
                 return `
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isSelected ? 'border-brand-600 ring-1 ring-brand-600' : 'border-slate-200 dark:border-slate-800'} p-5 shadow-sm flex flex-col justify-between space-y-3">
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border ${isSelected ? 'border-brand-600 ring-2 ring-brand-500/20' : 'border-slate-200 dark:border-slate-800'} p-5 shadow-sm flex flex-col justify-between space-y-3">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-2">
                                 <div class="flex items-center space-x-2">
-                                    <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleGrammarRuleCheck('${rule.id}')" class="rounded border-slate-300 text-brand-600">
-                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${escapeHtml(rule.chapter)}</span>
+                                    <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleGrammarRuleSelection('${rule.id}')" class="rounded border-slate-300 text-brand-600 cursor-pointer">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-900">
+                                        ${escapeHtml(rule.chapter)}
+                                    </span>
+                                    <span class="text-[11px] font-extrabold text-slate-400">#${escapeHtml(rule.num)}</span>
                                 </div>
-                                <span class="text-[11px] font-mono font-bold text-slate-400">#${escapeHtml(String(rule.num))}</span>
+                                <button type="button" onclick="deleteGrammarRule('${rule.id}')" class="text-[11px] font-semibold text-rose-500 hover:underline">Remove</button>
                             </div>
-                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(rule.title)}</h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-800 max-h-36 overflow-y-auto">${escapeHtml(rule.body)}</p>
+                            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(rule.title)}</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-100 dark:border-slate-800 max-h-40 overflow-y-auto">${escapeHtml(rule.body)}</p>
                         </div>
-                        <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-                            <button type="button" onclick="deleteGrammarRule('${rule.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
-                            <button type="button" onclick="drillSingleGrammarRule('${rule.id}', this)" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">
+                        <div class="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+                            <button type="button" onclick="drillSingleGrammarRule('${rule.id}')" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold shadow-sm">
                                 Drill Only This Rule &rarr;
                             </button>
                         </div>
@@ -1646,138 +2235,179 @@ CRITICAL RULES:
             }).join('');
         };
 
-        window.toggleGrammarRuleCheck = function (id) {
-            if (store.selectedGrammarIds.has(id)) store.selectedGrammarIds.delete(id);
-            else store.selectedGrammarIds.add(id);
-            renderGrammarLibrary();
-        };
-
-        window.deleteGrammarRule = function (id) {
-            store.grammarRules = store.grammarRules.filter(r => r.id !== id);
-            store.selectedGrammarIds.delete(id);
-            refreshAllViews();
-            persistEverything();
-        };
-
-        window.drillSingleGrammarRule = async function (id, btnEl) {
-            const rule = store.grammarRules.find(r => r.id === id);
-            if (!rule) return;
-            const count = Math.max(1, Math.min(200, Number(document.getElementById('grammar-mcq-count').value) || 10));
-            const diff = document.getElementById('grammar-difficulty').value;
-            const isMains = diff.includes('Tier-2');
-
-            const origText = btnEl ? btnEl.innerHTML : '';
-            if (btnEl) {
-                btnEl.disabled = true;
-                btnEl.innerHTML = `<span class="animate-pulse">Generating ${count} Qs...</span>`;
-            }
-            showToast(`AI is generating ${count} unique MCQs strictly on Rule #${rule.num}: ${rule.title}...`, 'info');
-
-            try {
-                let mcqs = await generateGrammarMCQsWithAI([rule], count, diff);
-                if (!mcqs || mcqs.length === 0) {
-                    mcqs = generateGrammarMCQsFallback([rule], count, diff);
-                }
-                startCbtExam({
-                    title: isMains ? 'TIER-2 MAINS DRILL' : 'TIER-1 GRAMMAR DRILL',
-                    subtitle: `Isolated Rule #${rule.num}: ${rule.title}`,
-                    posMark: isMains ? 3 : 2,
-                    negMark: isMains ? 1 : 0.5,
-                    questions: mcqs,
-                    returnView: 'grammar'
-                });
-            } finally {
-                if (btnEl) {
-                    btnEl.disabled = false;
-                    btnEl.innerHTML = origText;
-                }
-            }
-        };
-
-        window.drillFilteredOrSelectedGrammar = async function () {
-            const count = Math.max(1, Math.min(200, Number(document.getElementById('grammar-mcq-count').value) || 15));
-            const diff = document.getElementById('grammar-difficulty').value;
-            const isMains = diff.includes('Tier-2');
-            const filter = document.getElementById('grammar-chapter-filter').value;
-
-            let targetRules = store.selectedGrammarIds.size > 0
-                ? store.grammarRules.filter(r => store.selectedGrammarIds.has(r.id))
-                : (filter === 'ALL' ? store.grammarRules : store.grammarRules.filter(r => r.chapter === filter));
-
-            if (targetRules.length === 0) {
-                showToast('Add grammar rules above first.', 'error');
+        function renderVocabLibrary() {
+            const grid = document.getElementById('vocab-cards-grid');
+            if (store.vocabItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No saved vocabulary items yet.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paste "Word - Meaning" lines or upload a Vocab PDF above.</p>
+                    </div>
+                `;
                 return;
             }
+            grid.innerHTML = store.vocabItems.map(item => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between space-y-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${escapeHtml(item.category || 'Vocabulary')}</span>
+                            <button type="button" onclick="deleteVocabItem('${item.id}')" class="text-[11px] font-semibold text-rose-500 hover:underline">Remove</button>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.term)}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(item.meaning)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-            const btn = document.getElementById('btn-practice-grammar');
-            const origText = btn ? btn.innerHTML : '';
-            if (btn) {
-                btn.disabled = true;
-                btn.innerHTML = `<span class="animate-pulse">AI Generating ${count} MCQs...</span>`;
+        function renderPassagesLibrary() {
+            const list = document.getElementById('rc-cards-list');
+            if (store.passages.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">No saved passages yet.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Paste an editorial or upload a passage PDF above.</p>
+                    </div>
+                `;
+                return;
             }
-            showToast(`AI is generating ${count} unique MCQs from ${targetRules.length} selected rule(s)...`, 'info');
+            list.innerHTML = store.passages.map(p => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="text-base font-extrabold text-slate-900 dark:text-white">${escapeHtml(p.title)}</h4>
+                        <div class="flex items-center space-x-2">
+                            <button type="button" onclick="deletePassageItem('${p.id}')" class="text-xs font-semibold text-rose-500 hover:underline">Remove</button>
+                            <button type="button" onclick="drillSinglePassage('${p.id}')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm">
+                                Practice RC & Cloze &rarr;
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">${escapeHtml(p.text)}</p>
+                </div>
+            `).join('');
+        }
 
-            try {
-                let mcqs = await generateGrammarMCQsWithAI(targetRules, count, diff);
-                if (!mcqs || mcqs.length === 0) {
-                    mcqs = generateGrammarMCQsFallback(targetRules, count, diff);
-                }
-                startCbtExam({
-                    title: isMains ? 'TIER-2 MAINS DRILL' : 'TIER-1 GRAMMAR DRILL',
-                    subtitle: `${targetRules.length} Rule(s) • ${filter === 'ALL' ? 'Mixed Chapters' : filter}`,
-                    posMark: isMains ? 3 : 2,
-                    negMark: isMains ? 1 : 0.5,
-                    questions: mcqs,
-                    returnView: 'grammar'
-                });
-            } finally {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = origText;
-                }
+        function renderMistakesView() {
+            const container = document.getElementById('mistakes-container');
+            if (store.mistakes.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Zero pending traps!</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Any wrong answer or bookmarked question automatically appears here.</p>
+                    </div>
+                `;
+                return;
             }
-        };
-        window.launchSectionalMock = async function (tier) {
-            const isTier2 = tier === 'tier2';
-            const totalQ = isTier2 ? 45 : 25;
-            const gCount = Math.ceil(totalQ * 0.5);
-            const vCount = Math.ceil(totalQ * 0.3);
-            const rCount = totalQ - gCount - vCount;
-            const diffLabel = isTier2 ? 'Tier-2 Mains' : 'Tier-1 Prelims';
+            container.innerHTML = store.mistakes.map(m => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300">${escapeHtml(m.topic || 'Trap')} &bull; ${escapeHtml(m.ruleTitle || '')}</span>
+                        <button type="button" onclick="removeSavedMistake('${m.id}')" class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                            Mark Mastered ✓
+                        </button>
+                    </div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white bg-slate-50 dark:bg-slate-800/70 p-3 rounded-xl">${escapeHtml(m.prompt)}</p>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(m.explanation)}</p>
+                </div>
+            `).join('');
+        }
 
-            showToast(`Generating ${totalQ}-question ${diffLabel} Mock from your saved libraries...`, 'info');
-            let gQs = await generateGrammarMCQsWithAI(store.grammarRules, gCount, diffLabel);
-            if (!gQs || gQs.length === 0) gQs = generateGrammarMCQsFallback(store.grammarRules, gCount, diffLabel);
-            const vQs = generateVocabMCQs(store.vocabItems, vCount);
-            const rQs = generatePassageMCQs(store.passages[0], rCount);
-
-            const combined = [...gQs, ...vQs, ...rQs].slice(0, totalQ);
-            startCbtExam({
-                title: isTier2 ? 'TIER-2 MAINS FULL MOCK' : 'TIER-1 PRELIMS FULL MOCK',
-                subtitle: `${totalQ} Mixed Questions (${isTier2 ? '+3 / -1' : '+2 / -0.5'})`,
-                posMark: isTier2 ? 3 : 2,
-                negMark: isTier2 ? 1 : 0.5,
-                questions: combined,
-                returnView: 'mock'
+        function renderAnalyticsView() {
+            const tests = store.history.length;
+            let totalC = 0, totalW = 0, totalQ = 0, netSum = 0;
+            store.history.forEach(h => {
+                totalC += h.correct || 0;
+                totalW += h.wrong || 0;
+                totalQ += h.total || 0;
+                netSum += h.netScore || 0;
             });
-        };
+            const acc = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
 
-        window.launchMixedSmartDrill = async function () {
-            showToast('Building 10-Q Smart Daily Drill from your saved rules...', 'info');
-            let gQs = await generateGrammarMCQsWithAI(store.grammarRules, 5, 'Tier-1 Prelims');
-            if (!gQs || gQs.length === 0) gQs = generateGrammarMCQsFallback(store.grammarRules, 5, 'Tier-1 Prelims');
-            const vQs = generateVocabMCQs(store.vocabItems, 3);
-            const rQs = generatePassageMCQs(store.passages[0], 2);
-            startCbtExam({
-                title: 'SMART DAILY DRILL',
-                subtitle: '10 Mixed Grammar, Vocab & RC MCQs',
-                posMark: 2,
-                negMark: 0.5,
-                questions: [...gQs, ...vQs, ...rQs],
-                returnView: store.activeView
+            document.getElementById('stat-total-tests').textContent = tests;
+            document.getElementById('stat-overall-acc').textContent = `${acc}%`;
+            document.getElementById('stat-net-score').textContent = netSum.toFixed(1);
+            document.getElementById('stat-pending-traps').textContent = store.mistakes.length;
+
+            const topicCounts = {};
+            store.mistakes.forEach(m => {
+                const t = m.topic || 'General';
+                topicCounts[t] = (topicCounts[t] || 0) + 1;
             });
+            const sorted = Object.entries(topicCounts).sort((a, b) => b[1] - a[1]);
+            const barsEl = document.getElementById('analytics-weakness-bars');
+            if (sorted.length === 0) {
+                barsEl.innerHTML = '<p class="text-xs text-slate-500">Complete a drill to map weak topics.</p>';
+            } else {
+                const max = sorted[0][1];
+                barsEl.innerHTML = sorted.map(([topic, cnt]) => `
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>${escapeHtml(topic)}</span>
+                            <span class="text-rose-600">${cnt} trap(s)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full" style="width:${Math.round((cnt / max) * 100)}%"></div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const histEl = document.getElementById('analytics-history-list');
+            if (store.history.length === 0) {
+                histEl.innerHTML = '<p class="text-xs text-slate-500">No completed tests yet.</p>';
+            } else {
+                histEl.innerHTML = store.history.slice(0, 8).map(h => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 text-xs">
+                        <div>
+                            <p class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(h.title)}</p>
+                            <p class="text-slate-500 mt-0.5">${new Date(h.timestamp).toLocaleDateString()} &bull; ${h.correct}/${h.total} Correct</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg font-extrabold bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300">${Number(h.netScore).toFixed(1)} pts</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        const SAMPLE_GRAMMAR_TEXT = `1. Simple Present Tense
+- When the subject is 3rd person singular (he, she, it, name), the verb must be in the s, es form.
+2. Stative Verbs (Verbs not used in Continuous Tense)
+- Certain verbs (verbs of senses, feelings, thinking, possession) are not used in continuous tense; use Simple Present.
+3. Simple Past vs. Present Perfect (Time Expressions)
+- When a sentence has a past time expression (ago, yesterday, last month), use Simple Past instead of Present Perfect.
+20: If a sentence contains "either...or", "neither...nor", or "not only...but also", the verb must agree with the second subject (the subject nearest to the verb).
+21: When two subjects are connected by "with", "together with", "along with", or "as well as", the verb agrees with the first subject.
+Rule 25
+- Some nouns are always singular and take a singular verb: Scenery, luggage, furniture, information, advice, deer, sheep.`;
+
+        const SAMPLE_VOCAB_TEXT = `Ephemeral - Lasting for a very short time
+Ubiquitous - Present, appearing, or found everywhere
+A bolt from the blue - A complete and unexpected surprise
+Somnambulist - One who walks in sleep
+Fastidious - Very attentive to and concerned about accuracy and detail`;
+
+        const SAMPLE_PASSAGE_TEXT = `Digital public infrastructure has transformed financial inclusion across emerging economies. By creating interoperable payment rails and verifiable digital identity systems, governments have enabled millions of citizens to access credit and welfare transfers directly without intermediaries. However, sustaining public trust requires robust data protection frameworks and transparent algorithmic accountability.`;
+
+        window.loadSampleGrammar = function () {
+            document.getElementById('grammar-raw-input').value = SAMPLE_GRAMMAR_TEXT;
+            saveGrammarFromInput();
+        };
+        window.loadSampleVocab = function () {
+            document.getElementById('vocab-raw-input').value = SAMPLE_VOCAB_TEXT;
+            saveVocabFromInput();
+        };
+        window.loadSamplePassage = function () {
+            document.getElementById('rc-title-input').value = 'Digital Public Infrastructure Editorial';
+            document.getElementById('rc-raw-input').value = SAMPLE_PASSAGE_TEXT;
+            savePassageFromInput();
         };
 
+        window.toggleTheme = function () {
+            document.documentElement.classList.toggle('dark');
+        };
+        window.toggleSidebar = function () {
+            document.getElementById('left-sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+        };
         window.closeSidebarMobile = function () {
             if (window.innerWidth < 1024) {
                 document.getElementById('left-sidebar').classList.add('-translate-x-full');
@@ -1785,44 +2415,8 @@ CRITICAL RULES:
             }
         };
 
-        window.toggleTheme = function () {
-            document.documentElement.classList.toggle('dark');
-        };
-
-        window.loadSampleGrammar = function () {
-            document.getElementById('grammar-raw-input').value = `Subject-Verb Agreement
-1. Simple Present Tense: When the subject is 3rd person singular (he, she, it, name), the verb takes -s/-es.
-2. Stative Verbs: Verbs of senses, feelings, and possession (know, own, believe) are not used in continuous tense.
-20: If a sentence contains "either...or" or "neither...nor", the verb agrees with the nearest subject.
-21: When two subjects are connected by "with", "together with", or "as well as", the verb agrees with the first subject.
-22: "One of", "each of", or "neither of" is followed by a plural noun and a singular verb.
-Rule 25: Nouns like Deer, sheep, scenery, luggage, furniture, information, and advice are always singular and take a singular verb.
-Rule 27: Subjects like Mathematics, Physics, Economics, and diseases like Measles are plural in form but singular in meaning.
-Rule 28: Cattle, poultry, peasantry, gentry, and police are singular in form but plural in function and take a plural verb.`;
-            switchSectionInput('g', 'paste');
-            saveGrammarFromInput();
-        };
-
-        window.loadSampleVocab = function () {
-            document.getElementById('vocab-raw-input').value = `Ephemeral - Lasting for a very short time
-Ubiquitous - Present, appearing, or found everywhere
-Perfidious - Deceitful and untrustworthy
-A bolt from the blue - A complete and unexpected surprise
-One who walks in sleep - Somnambulist
-Incorrigible - Incapable of being corrected or reformed`;
-            switchSectionInput('v', 'paste');
-            saveVocabFromInput();
-        };
-
-        window.loadSamplePassage = function () {
-            document.getElementById('rc-title-input').value = 'Digital Public Infrastructure & Governance';
-            document.getElementById('rc-raw-input').value = `Public digital infrastructure has transformed governance by enabling transparent welfare delivery, reducing intermediaries, and expanding financial inclusion across rural and urban households. Direct benefit transfers have minimized leakage while empowering citizens with verifiable digital identity and instant payment rails.`;
-            switchSectionInput('r', 'paste');
-            savePassageFromInput();
-        };
-
         function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
+            if (!str) return '';
             return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
@@ -1832,23 +2426,19 @@ Incorrigible - Incapable of being corrected or reformed`;
         }
 
         function showToast(msg, type = 'info') {
-            const host = document.getElementById('toast-container');
+            const container = document.getElementById('toast-container');
             const el = document.createElement('div');
-            const bg = type === 'error'
-                ? 'bg-rose-900 border-rose-700 text-white'
-                : type === 'success'
-                ? 'bg-slate-900 border-slate-700 text-white'
-                : 'bg-brand-900 border-brand-700 text-white';
-            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-opacity duration-300 ${bg}`;
+            const bg = type === 'error' ? 'bg-rose-900 border-rose-700' : type === 'success' ? 'bg-slate-900 border-slate-700' : 'bg-brand-900 border-brand-700';
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-white shadow-lg text-xs font-semibold transition-all ${bg}`;
             el.textContent = msg;
-            host.appendChild(el);
+            container.appendChild(el);
             setTimeout(() => {
                 el.classList.add('opacity-0');
                 setTimeout(() => el.remove(), 300);
-            }, 3500);
+            }, 3200);
         }
 
-        // Boot Sequence: Restore saved data first so refresh never loses anything
+        // Boot Sequence: Restore from Local Storage immediately so refresh never loses data
         loadFromBrowserStorage();
         refreshAllViews();
         setupFirebaseClient();
